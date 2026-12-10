@@ -5,7 +5,7 @@
   <link href="https://www.sahwanlaw.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://www.sahwanlaw.com/knowledge.html" rel="alternate" type="text/html"/>
   <id>https://www.sahwanlaw.com/</id>
-  <updated>2026-04-24T15:36:48Z</updated>
+  <updated>2026-12-10T23:22:00Z</updated>
   <icon>https://www.sahwanlaw.com/images/favicon-32x32.png</icon>
   <logo>https://www.sahwanlaw.com/images/logo.png</logo>
   <rights>© 2026 Salman A. Sahwan Attorneys &amp; Legal Consultants. All rights reserved.</rights>
@@ -15,6 +15,18 @@
     <uri>https://www.sahwanlaw.com</uri>
     <email>info@sahwanlaw.com</email>
   </author>
+
+  <entry xml:lang="en">
+    <title>Bahrain Commercial Registrations: Late-Renewal Fines Now Keep Running, and Fixed Fines Begin in 2027</title>
+    <link href="https://www.sahwanlaw.com/blog/cr-renewal-fines-bahrain-2027.html" rel="alternate" type="text/html"/>
+    <id>https://www.sahwanlaw.com/blog/cr-renewal-fines-bahrain-2027.html</id>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <published>2026-12-11T00:00:00Z</published>
+    <author><name>Abdulla Sahwan</name></author>
+    <category term="corporate"/>
+    <category term="update"/>
+    <summary type="text">The fine for late renewal of a commercial registration now continues after the third year (BD 500 a year, ceiling BD 5,000), and Resolution 47 of 2026 sets fixed fines for register and beneficial-owner violations.</summary>
+  </entry>
 
   <entry xml:lang="en">
     <title>AI Legal Slop and the Illusion of Legal Safety</title>
