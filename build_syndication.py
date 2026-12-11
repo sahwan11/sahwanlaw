@@ -51,6 +51,49 @@ STATIC_URLS: list[tuple[str, str, str, str]] = [
     ("/knowledge.html",              "",         "weekly",  "0.8"),
     ("/lawyer/abdulla-sahwan/",      "2025-01-24", "monthly", "0.8"),
     ("/ar/blog/",                    "",         "weekly",  "0.8"),
+    # Legal library (indexable pages only) and Arabic article mirrors
+    ("/laws/", "2026-05-17", "monthly", "0.6"),
+    ("/ar/laws/", "2026-05-17", "monthly", "0.6"),
+    ("/laws/K0915.html", "2026-05-17", "yearly", "0.5"),
+    ("/laws/K2218.html", "2026-05-17", "yearly", "0.5"),
+    ("/laws/L0924.html", "2026-05-17", "yearly", "0.5"),
+    ("/laws/L2219.html", "2026-05-17", "yearly", "0.5"),
+    ("/laws/L2221.html", "2026-05-17", "yearly", "0.5"),
+    ("/laws/L4202.html", "2026-05-17", "yearly", "0.5"),
+    ("/laws/NYC1958.html", "2026-05-17", "yearly", "0.5"),
+    ("/laws/RJIW12619.html", "2026-05-17", "yearly", "0.5"),
+    ("/laws/RJIW3020.html", "2026-05-17", "yearly", "0.5"),
+    ("/laws/RJIW3520.html", "2026-05-17", "yearly", "0.5"),
+    ("/laws/SGCONV2018.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/GCC1996.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/K0710.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/K0915.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/K2218.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/K3210.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L0372.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L0787.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L0924.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L1271.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L1496.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L1576.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L1901.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L2101.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L2196.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L2219.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L2221.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L3009.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L4202.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L4810.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/L5418.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/NYC1958.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/RAC1983.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/RJIW12619.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/RJIW13421.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/RJIW3020.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/RJIW3520.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/laws/SGCONV2018.html", "2026-05-17", "yearly", "0.5"),
+    ("/ar/blog/ai-legal-slop-illusion-of-legal-safety.html", "2026-04-24", "monthly", "0.7"),
+    ("/ar/blog/force-majeure-bahrain-practitioners-framework.html", "2026-04-12", "monthly", "0.7"),
 ]
 
 
@@ -149,9 +192,16 @@ def write_sitemap(cards: list[dict]) -> None:
         lines.append(f"    <priority>{prio}</priority>")
         lines.append("  </url>")
 
-    # Article URLs (from knowledge.html)
+    # Article URLs (from knowledge.html); skip pages marked noindex and URLs already listed
+    seen = {f"{BASE_URL}{path}" for path, *_ in STATIC_URLS}
     for c in cards:
         loc = to_abs_url(c["href"])
+        local = ROOT / loc.replace(BASE_URL + "/", "", 1)
+        if local.is_dir():
+            local = local / "index.html"
+        if loc in seen or (local.exists() and 'content="noindex' in local.read_text(encoding="utf-8", errors="ignore")):
+            continue
+        seen.add(loc)
         lines.append("  <url>")
         lines.append(f"    <loc>{loc}</loc>")
         lines.append(f"    <lastmod>{c['date']}</lastmod>")
