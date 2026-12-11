@@ -695,7 +695,7 @@ def render_index(laws: list[dict], lang: str) -> str:
         alt_head="",
         fontclass=fontclass,
         relpath=relpath,
-    ) + render_nav(lang, relpath).replace("{EN_SLUG}", "").replace("{AR_SLUG}", "") + f"""
+    ) + render_nav(lang, relpath).replace("{EN_SLUG}", "index").replace("{AR_SLUG}", "index") + f"""
     <main class="pt-32 pb-24" dir="{dir_attr}">
       <div class="container mx-auto px-6 md:px-12 max-w-5xl">
         <header class="mb-10">
