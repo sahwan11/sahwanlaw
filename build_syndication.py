@@ -51,6 +51,18 @@ STATIC_URLS: list[tuple[str, str, str, str]] = [
     ("/knowledge.html",              "",         "weekly",  "0.8"),
     ("/lawyer/abdulla-sahwan/",      "2025-01-24", "monthly", "0.8"),
     ("/ar/blog/",                    "",         "weekly",  "0.8"),
+    # English practice-area (service) pages
+    ("/practice-areas/", "2026-12-11", "monthly", "0.9"),
+    ("/practice-areas/corporate-commercial/", "2026-12-11", "monthly", "0.9"),
+    ("/practice-areas/company-formation/", "2026-12-11", "monthly", "0.9"),
+    ("/practice-areas/litigation/", "2026-12-11", "monthly", "0.9"),
+    ("/practice-areas/debt-collection/", "2026-12-11", "monthly", "0.9"),
+    ("/practice-areas/arbitration/", "2026-12-11", "monthly", "0.9"),
+    ("/practice-areas/banking-finance/", "2026-12-11", "monthly", "0.9"),
+    ("/practice-areas/real-estate/", "2026-12-11", "monthly", "0.9"),
+    ("/practice-areas/owners-associations/", "2026-12-11", "monthly", "0.9"),
+    ("/practice-areas/notary/", "2026-12-11", "monthly", "0.9"),
+    ("/practice-areas/employment/", "2026-12-11", "monthly", "0.9"),
     # Legal library (indexable pages only) and Arabic article mirrors
     ("/laws/", "2026-05-17", "monthly", "0.6"),
     ("/ar/laws/", "2026-05-17", "monthly", "0.6"),
