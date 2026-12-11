@@ -183,7 +183,7 @@ def render_nav(lang: str, relpath: str) -> str:
         <div class="hidden lg:flex items-center gap-10">
           <ul class="flex gap-8">
             <li><a href="{root}index.html" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">Home<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
-            <li><a href="{root}index.html#services" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">Services<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="{root}practice-areas/" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">Services<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
             <li><a href="{root}index.html#legacy" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">About<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
             <li><a href="https://sijilat.sahwanlaw.com/" target="_blank" rel="noopener" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">Sijilat<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
             <li><a href="{root}knowledge.html" class="text-xs font-sans uppercase tracking-widest text-navy font-medium py-2 relative">Knowledge<span class="absolute bottom-0 left-0 h-px w-full bg-gold"></span></a></li>
@@ -210,7 +210,7 @@ def render_nav(lang: str, relpath: str) -> str:
       <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute w-full inset-x-0 top-full shadow-lg">
         <ul class="flex flex-col p-6 space-y-4">
           <li><a href="{root}index.html" class="block text-sm font-medium text-navy/60 hover:text-navy">Home</a></li>
-          <li><a href="{root}index.html#services" class="block text-sm font-medium text-navy/60 hover:text-navy">Services</a></li>
+          <li><a href="{root}practice-areas/" class="block text-sm font-medium text-navy/60 hover:text-navy">Services</a></li>
           <li><a href="{root}index.html#legacy" class="block text-sm font-medium text-navy/60 hover:text-navy">About Us</a></li>
           <li><a href="https://sijilat.sahwanlaw.com/" target="_blank" rel="noopener" class="block text-sm font-medium text-navy/60 hover:text-navy">Sijilat</a></li>
           <li><a href="{root}knowledge.html" class="block text-sm font-medium text-navy hover:text-gold">Knowledge</a></li>
@@ -262,7 +262,7 @@ def render_footer(lang: str, relpath: str) -> str:
           </div>
           <div class="flex items-center gap-6">
             <a href="{root}index.html" class="text-sm text-white/60 hover:text-white transition-colors">Home</a>
-            <a href="{root}index.html#services" class="text-sm text-white/60 hover:text-white transition-colors">Services</a>
+            <a href="{root}practice-areas/" class="text-sm text-white/60 hover:text-white transition-colors">Services</a>
             <a href="https://sijilat.sahwanlaw.com/" target="_blank" rel="noopener" class="text-sm text-white/60 hover:text-white transition-colors">Sijilat</a>
             <a href="{root}knowledge.html" class="text-sm text-white/60 hover:text-white transition-colors">Knowledge</a>
             <a href="{root}index.html#contact" class="text-sm text-white/60 hover:text-white transition-colors">Contact</a>
@@ -287,8 +287,8 @@ HEAD_TEMPLATE = """<!DOCTYPE html>
   <meta name="theme-color" content="#1a2b3c">
   <title>{title}</title>
   <meta name="description" content="{description}">
-  <link rel="canonical" href="https://www.sahwanlaw.com/{canonical_path}">
-  <meta property="og:type" content="article">
+{seo_head}  <link rel="canonical" href="https://www.sahwanlaw.com/{canonical_path}">
+{alt_head}  <meta property="og:type" content="article">
   <meta property="og:title" content="{og_title}">
   <meta property="og:description" content="{description}">
   <meta property="og:url" content="https://www.sahwanlaw.com/{canonical_path}">
@@ -451,6 +451,41 @@ def render_articles(law: dict, lang: str) -> str:
     return "\n".join(items)
 
 
+# SEO (Dec 2026): English copies of laws with no English text are hidden from search
+# (noindex, follow) so they don't compete with the Arabic page as duplicates; laws with
+# real English text get reciprocal hreflang en/ar/x-default on both language versions.
+NOINDEX_EN = {"GCC1996","K0710","K3210","L0372","L0787","L1271","L1496","L1576","L1901",
+              "L2101","L2196","L3009","L4810","L5418","RAC1983","RJIW13421"}
+HREFLANG = {"K0915","K2218","L0924","L2219","L2221","L4202","NYC1958","RJIW12619",
+            "RJIW3020","RJIW3520","SGCONV2018"}
+
+
+def _has_english(law: dict) -> bool:
+    slug = law["slug"]
+    if slug in NOINDEX_EN:
+        return False
+    if slug in HREFLANG:
+        return True
+    arts = [a for a in (law.get("articles") or [])
+            if not str(a.get("article_number") or "").startswith("Preamble-")]
+    if not arts:
+        return False
+    with_en = sum(1 for a in arts if (a.get("text_en") or "").strip())
+    return with_en * 2 >= len(arts)
+
+
+def seo_heads(law: dict, lang: str) -> tuple[str, str]:
+    if _has_english(law):
+        base = "https://www.sahwanlaw.com"
+        alt = (f'  <link rel="alternate" hreflang="en" href="{base}/laws/{law["slug"]}.html">\n'
+               f'  <link rel="alternate" hreflang="ar" href="{base}/ar/laws/{law["slug"]}.html">\n'
+               f'  <link rel="alternate" hreflang="x-default" href="{base}/laws/{law["slug"]}.html">\n')
+        return "", alt
+    if lang == "en":
+        return '  <meta name="robots" content="noindex, follow">\n', ""
+    return "", ""
+
+
 def render_instrument_page(law: dict, lang: str) -> str:
     is_ar = lang == "ar"
     dir_attr = "rtl" if is_ar else "ltr"
@@ -485,6 +520,8 @@ def render_instrument_page(law: dict, lang: str) -> str:
         canonical_path=canonical_path,
         og_title=html.escape(title),
         jsonld=json_ld(law),
+        seo_head=seo_heads(law, lang)[0],
+        alt_head=seo_heads(law, lang)[1],
         fontclass=fontclass,
         relpath=relpath,
     ) + render_nav(lang, relpath).replace("{EN_SLUG}", law["slug"]).replace("{AR_SLUG}", law["slug"]) + f"""
@@ -654,6 +691,8 @@ def render_index(laws: list[dict], lang: str) -> str:
         canonical_path=("ar/laws/index.html" if is_ar else "laws/index.html"),
         og_title=title,
         jsonld="",
+        seo_head="",
+        alt_head="",
         fontclass=fontclass,
         relpath=relpath,
     ) + render_nav(lang, relpath).replace("{EN_SLUG}", "").replace("{AR_SLUG}", "") + f"""
