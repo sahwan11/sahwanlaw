@@ -247,7 +247,7 @@ def render_footer(lang: str, relpath: str) -> str:
           </div>
         </div>
         <div class="border-t border-white/10 mt-12 pt-8 text-center">
-          <p class="text-white/40 text-xs">© 2025 سلمان عبدالله سهوان للمحاماة والاستشارات القانونية. جميع الحقوق محفوظة.</p>
+          <p class="text-white/40 text-xs">© 2026 سلمان عبدالله سهوان للمحاماة والاستشارات القانونية. جميع الحقوق محفوظة.</p>
         </div>
       </div>
     </footer>
@@ -269,7 +269,7 @@ def render_footer(lang: str, relpath: str) -> str:
           </div>
         </div>
         <div class="border-t border-white/10 mt-12 pt-8 text-center">
-          <p class="text-white/40 text-xs">© 2025 Salman A. Sahwan - Attorneys & Legal Consultants. All rights reserved.</p>
+          <p class="text-white/40 text-xs">© 2026 Salman A. Sahwan - Attorneys & Legal Consultants. All rights reserved.</p>
         </div>
       </div>
     </footer>
