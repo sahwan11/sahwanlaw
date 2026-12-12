@@ -322,6 +322,7 @@ HEAD_TEMPLATE = """<!DOCTYPE html>
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   {jsonld}
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="b157b4f4-fdd4-44f6-8c6d-fed864e3e7e9"></script>
 </head>
 <body class="bg-pearl {fontclass} text-navy antialiased">
 """
