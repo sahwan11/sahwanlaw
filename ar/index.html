@@ -992,12 +992,9 @@
             <p class="text-white/60 text-sm">اشترك لتلقي التحديثات القانونية والرؤى.</p>
           </div>
           <!-- MAILCHIMP NEWSLETTER FORM -->
-          <form action="https://sahwanlaw.us22.list-manage.com/subscribe/post?u=e3e84da0828f045bc1170b864&id=fd29c2c332&f_id=0091c2e1f0" method="post" target="_blank" class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+          <form data-nl="1" method="post" target="_blank" class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
             <input type="email" name="EMAIL" required placeholder="البريد الإلكتروني" class="px-6 py-4 bg-white/10 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-gold transition-colors w-full sm:w-72">
-            <!-- Bot protection -->
-            <div style="display: none;" aria-hidden="true">
-              <input type="text" name="b_e3e84da0828f045bc1170b864_fd29c2c332" tabindex="-1" value="">
-            </div>
+            <div style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);" aria-hidden="true"><input type="text" name="b_e3e84da0828f045bc1170b864_fd29c2c332" tabindex="-1" value="" autocomplete="off"></div>
             <button type="submit" class="px-8 py-4 bg-gold text-navy text-xs font-bold uppercase tracking-widest hover:bg-gold-light transition-colors whitespace-nowrap" data-umami-event="newsletter-signup">اشترك</button>
           </form>
         </div>
@@ -1055,5 +1052,14 @@
     </footer>
     </div><!-- end wrapper -->
 
+    <script>
+    /* Newsletter spam guard: the Mailchimp address is only attached on a real, unhurried submit. */
+    (function(){var t0=Date.now(),act=['https://sahwanlaw.us22','list-manage.com/subscribe/post?u=e3e84da0828f045bc1170b864&id=fd29c2c332&f_id=0091c2e1f0'].join('.');
+    document.querySelectorAll('form[data-nl]').forEach(function(f){var used=false;
+    ['pointerdown','keydown','touchstart'].forEach(function(e){f.addEventListener(e,function(){used=true;},{passive:true});});
+    f.addEventListener('submit',function(ev){var hp=f.querySelector('input[name^="b_"]');
+    if(!used||Date.now()-t0<1500||(hp&&hp.value)){ev.preventDefault();return;}
+    f.setAttribute('action',act);});});})();
+    </script>
 </body>
 </html>
