@@ -276,6 +276,11 @@ def render_footer(lang: str, relpath: str) -> str:
 """
 
 
+# Share card (og:image) text per language.
+OG_LOCALE = {"en": "en_US", "ar": "ar_BH"}
+OG_ALT = {"en": "Sahwan Law: Salman Abdulla Sahwan, Attorneys and Legal Consultants, since 1975",
+          "ar": "سهوان للمحاماة، منذ 1975"}
+
 HEAD_TEMPLATE = """<!DOCTYPE html>
 <html lang="{lang}" dir="{dir}">
 <head>
@@ -292,6 +297,14 @@ HEAD_TEMPLATE = """<!DOCTYPE html>
   <meta property="og:title" content="{og_title}">
   <meta property="og:description" content="{description}">
   <meta property="og:url" content="https://www.sahwanlaw.com/{canonical_path}">
+  <meta property="og:locale" content="{og_locale}">
+  <meta property="og:site_name" content="Sahwan Law">
+  <meta property="og:image" content="https://www.sahwanlaw.com/images/og-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{og_alt}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.sahwanlaw.com/images/og-share.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {{
@@ -514,6 +527,8 @@ def render_instrument_page(law: dict, lang: str) -> str:
 
     return HEAD_TEMPLATE.format(
         lang=lang,
+        og_locale=OG_LOCALE[lang],
+        og_alt=OG_ALT[lang],
         dir=dir_attr,
         title=html.escape(title) + " | Sahwan Law Legal Library",
         description=html.escape((summary or title)[:160]),
@@ -685,6 +700,8 @@ def render_index(laws: list[dict], lang: str) -> str:
 
     return HEAD_TEMPLATE.format(
         lang=lang,
+        og_locale=OG_LOCALE[lang],
+        og_alt=OG_ALT[lang],
         dir=dir_attr,
         title=title + " | Sahwan Law",
         description=html.escape(intro),
