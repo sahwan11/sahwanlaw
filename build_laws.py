@@ -706,7 +706,7 @@ def render_index(laws: list[dict], lang: str) -> str:
         dir=dir_attr,
         title=title + " | Sahwan Law",
         description=html.escape(intro),
-        canonical_path=("ar/laws/index.html" if is_ar else "laws/index.html"),
+        canonical_path=("ar/laws/" if is_ar else "laws/"),
         og_title=title,
         jsonld="",
         seo_head="",
