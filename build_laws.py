@@ -127,7 +127,7 @@ def render_nav(lang: str, relpath: str) -> str:
     <nav class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md py-4 shadow-sm border-b border-gray-100" dir="rtl">
       <div class="container mx-auto px-6 md:px-12 flex items-center justify-between">
         <a href="{root}index.html" class="flex items-center gap-4 relative z-50 group">
-          <img src="{root}images/logo.png" alt="سهوان للمحاماة" class="h-14 md:h-16 w-auto object-contain">
+          <img src="{root}images/logo.png" alt="سهوان للمحاماة" width="343" height="140" class="h-14 md:h-16 w-auto object-contain">
         </a>
         <div class="hidden lg:flex items-center gap-10">
           <ul class="flex gap-8">
@@ -178,7 +178,7 @@ def render_nav(lang: str, relpath: str) -> str:
     <nav class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md py-4 shadow-sm border-b border-gray-100">
       <div class="container mx-auto px-6 md:px-12 flex items-center justify-between">
         <a href="{root}index.html" class="flex items-center gap-4 relative z-50 group">
-          <img src="{root}images/logo.png" alt="Sahwan Law - Leading Law Firm in Bahrain Since 1975 - Logo" class="h-14 md:h-16 w-auto object-contain">
+          <img src="{root}images/logo.png" alt="Sahwan Law - Leading Law Firm in Bahrain Since 1975 - Logo" width="343" height="140" class="h-14 md:h-16 w-auto object-contain">
         </a>
         <div class="hidden lg:flex items-center gap-10">
           <ul class="flex gap-8">
@@ -235,7 +235,7 @@ def render_footer(lang: str, relpath: str) -> str:
       <div class="container mx-auto px-6 md:px-12">
         <div class="flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <img src="{root}images/logo.png" alt="سهوان للمحاماة" class="h-12 w-auto object-contain brightness-0 invert opacity-80">
+            <img src="{root}images/logo.png" alt="سهوان للمحاماة" width="343" height="140" class="h-12 w-auto object-contain brightness-0 invert opacity-80">
             <p class="text-white/50 text-sm mt-2">تأسست 1975 • المنامة، البحرين</p>
           </div>
           <div class="flex items-center gap-6">
@@ -257,7 +257,7 @@ def render_footer(lang: str, relpath: str) -> str:
       <div class="container mx-auto px-6 md:px-12">
         <div class="flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <img src="{root}images/logo.png" alt="Sahwan Law" class="h-12 w-auto object-contain brightness-0 invert opacity-80">
+            <img src="{root}images/logo.png" alt="Sahwan Law" width="343" height="140" class="h-12 w-auto object-contain brightness-0 invert opacity-80">
             <p class="text-white/50 text-sm mt-2">Established 1975 • Manama, Bahrain</p>
           </div>
           <div class="flex items-center gap-6">
