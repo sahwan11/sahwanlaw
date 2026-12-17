@@ -367,6 +367,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.sahwanlaw.com/ar/blog/rera-resolution-2-2026-common-parts-management.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.sahwanlaw.com/ar/blog/cr-renewal-fines-bahrain-2027.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -429,6 +435,12 @@
   <url>
     <loc>https://www.sahwanlaw.com/ar/real-estate/</loc>
     <lastmod>2025-01-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/blog/rera-resolution-2-2026-common-parts-management.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
