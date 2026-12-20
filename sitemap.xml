@@ -2,19 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.sahwanlaw.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.sahwanlaw.com/ar/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.sahwanlaw.com/knowledge.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -26,8 +26,44 @@
   </url>
   <url>
     <loc>https://www.sahwanlaw.com/ar/blog/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/updates/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/ar/updates/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/privacy-policy/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/ar/privacy-policy/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/ar/practice-areas/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/ar/employment/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
@@ -343,36 +379,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.sahwanlaw.com/ar/blog/cheque-regulations-law-23-2025.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.sahwanlaw.com/ar/blog/alternative-sentencing-law-20-2025.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.sahwanlaw.com/ar/blog/amiable-compositeur-arbitration.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.sahwanlaw.com/ar/blog/expat-employees-mechanism.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.sahwanlaw.com/ar/blog/cr-renewal-fines-bahrain-2027.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.sahwanlaw.com/ar/blog/force-majeure-bahrain-practitioners-framework.html</loc>
     <lastmod>2026-04-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -433,10 +439,64 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.sahwanlaw.com/blog/rera-licensed-manager-common-parts-2026.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/ar/blog/rera-licensed-manager-common-parts-2026.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/blog/social-insurance-actual-wages-2027.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/ar/blog/social-insurance-actual-wages-2027.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/blog/cloud-computing-greece-2026.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/ar/blog/cloud-computing-greece-2026.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/blog/planning-traffic-zoning-fees-2026.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/ar/blog/planning-traffic-zoning-fees-2026.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/ar/blog/cr-renewal-fines-bahrain-2027.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.sahwanlaw.com/blog/cr-renewal-fines-bahrain-2027.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.sahwanlaw.com/blog/corporate-commercial-bahrain.html</loc>
@@ -505,7 +565,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.sahwanlaw.com/ar/blog/cheque-regulations-law-23-2025.html</loc>
+    <lastmod>2025-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.sahwanlaw.com/blog/cheque-regulations-law-23-2025.html</loc>
+    <lastmod>2025-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/ar/blog/amiable-compositeur-arbitration.html</loc>
     <lastmod>2025-05-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -517,8 +589,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.sahwanlaw.com/ar/blog/alternative-sentencing-law-20-2025.html</loc>
+    <lastmod>2025-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.sahwanlaw.com/blog/alternative-sentencing-law-20-2025.html</loc>
     <lastmod>2025-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sahwanlaw.com/ar/blog/expat-employees-mechanism.html</loc>
+    <lastmod>2023-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -527,29 +611,5 @@
     <lastmod>2023-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.sahwanlaw.com/privacy-policy/</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://www.sahwanlaw.com/ar/privacy-policy/</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://www.sahwanlaw.com/ar/practice-areas/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sahwanlaw.com/ar/employment/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>

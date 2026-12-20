@@ -51,6 +51,14 @@ STATIC_URLS: list[tuple[str, str, str, str]] = [
     ("/knowledge.html",              "",         "weekly",  "0.8"),
     ("/lawyer/abdulla-sahwan/",      "2025-01-24", "monthly", "0.8"),
     ("/ar/blog/",                    "",         "weekly",  "0.8"),
+    # Law updates (Official Gazette), EN + AR index pages
+    ("/updates/", "2026-12-20", "weekly", "0.8"),
+    ("/ar/updates/", "2026-12-20", "weekly", "0.8"),
+    # Already in the live sitemap, kept on regeneration
+    ("/privacy-policy/", "2026-12-11", "yearly", "0.3"),
+    ("/ar/privacy-policy/", "2026-12-11", "yearly", "0.3"),
+    ("/ar/practice-areas/", "2026-12-12", "monthly", "0.8"),
+    ("/ar/employment/", "2026-12-12", "monthly", "0.8"),
     # English practice-area (service) pages
     ("/practice-areas/", "2026-12-11", "monthly", "0.9"),
     ("/practice-areas/corporate-commercial/", "2026-12-11", "monthly", "0.9"),
