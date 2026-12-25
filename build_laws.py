@@ -126,17 +126,17 @@ def render_nav(lang: str, relpath: str) -> str:
         return f"""
     <nav class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md py-4 shadow-sm border-b border-gray-100" dir="rtl">
       <div class="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <a href="{root}index.html" class="flex items-center gap-4 relative z-50 group">
+        <a href="{root}ar/" class="flex items-center gap-4 relative z-50 group">
           <img src="{root}images/logo.png" alt="سهوان للمحاماة" width="343" height="140" class="h-14 md:h-16 w-auto object-contain">
         </a>
         <div class="hidden lg:flex items-center gap-10">
           <ul class="flex gap-8">
-            <li><a href="{root}index.html" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">الرئيسية<span class="absolute bottom-0 right-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
-            <li><a href="{root}index.html#services" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">الخدمات<span class="absolute bottom-0 right-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
-            <li><a href="{root}index.html#legacy" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">من نحن<span class="absolute bottom-0 right-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
-            <li><a href="https://sijilat.sahwanlaw.com/" target="_blank" rel="noopener" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">سجلات<span class="absolute bottom-0 right-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="{root}ar/" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">الرئيسية<span class="absolute bottom-0 right-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="{root}ar/#services" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">الخدمات<span class="absolute bottom-0 right-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="{root}ar/#legacy" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">من نحن<span class="absolute bottom-0 right-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="https://sijilat.sahwanlaw.com/ar" target="_blank" rel="noopener" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">سجلات<span class="absolute bottom-0 right-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
             <li><a href="{root}ar/blog/" class="text-xs font-sans uppercase tracking-widest text-navy font-medium py-2 relative">المعرفة<span class="absolute bottom-0 right-0 h-px w-full bg-gold"></span></a></li>
-            <li><a href="{root}index.html#contact" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">الوظائف<span class="absolute bottom-0 right-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="{root}ar/#contact" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">الوظائف<span class="absolute bottom-0 right-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
           </ul>
           <div class="flex items-center gap-4">
             <a href="https://sas-team.vercel.app" target="_blank" rel="nofollow noopener" class="text-navy/30 hover:text-gold transition-colors duration-300" title="بوابة الموظفين">
@@ -144,7 +144,7 @@ def render_nav(lang: str, relpath: str) -> str:
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
               </svg>
             </a>
-            <a href="{root}index.html#contact" class="text-[10px] font-bold uppercase tracking-[0.2em] px-6 py-3 bg-navy text-white hover:bg-gold transition-colors duration-300">تواصل</a>
+            <a href="{root}ar/#contact" class="text-[10px] font-bold uppercase tracking-[0.2em] px-6 py-3 bg-navy text-white hover:bg-gold transition-colors duration-300">تواصل</a>
             <a href="{root}laws/{{EN_SLUG}}.html" class="text-[10px] font-medium uppercase tracking-[0.2em] px-3 py-2 border border-navy/20 text-navy/60 hover:text-gold hover:border-gold transition-colors duration-300">EN</a>
           </div>
         </div>
@@ -158,12 +158,12 @@ def render_nav(lang: str, relpath: str) -> str:
       </div>
       <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute w-full inset-x-0 top-full shadow-lg" dir="rtl">
         <ul class="flex flex-col p-6 space-y-4">
-          <li><a href="{root}index.html" class="block text-sm font-medium text-navy/60 hover:text-navy">الرئيسية</a></li>
-          <li><a href="{root}index.html#services" class="block text-sm font-medium text-navy/60 hover:text-navy">الخدمات</a></li>
-          <li><a href="{root}index.html#legacy" class="block text-sm font-medium text-navy/60 hover:text-navy">من نحن</a></li>
-          <li><a href="https://sijilat.sahwanlaw.com/" target="_blank" rel="noopener" class="block text-sm font-medium text-navy/60 hover:text-navy">سجلات</a></li>
+          <li><a href="{root}ar/" class="block text-sm font-medium text-navy/60 hover:text-navy">الرئيسية</a></li>
+          <li><a href="{root}ar/#services" class="block text-sm font-medium text-navy/60 hover:text-navy">الخدمات</a></li>
+          <li><a href="{root}ar/#legacy" class="block text-sm font-medium text-navy/60 hover:text-navy">من نحن</a></li>
+          <li><a href="https://sijilat.sahwanlaw.com/ar" target="_blank" rel="noopener" class="block text-sm font-medium text-navy/60 hover:text-navy">سجلات</a></li>
           <li><a href="{root}ar/blog/" class="block text-sm font-medium text-navy hover:text-gold">المعرفة</a></li>
-          <li><a href="{root}index.html#contact" class="block text-sm font-medium text-navy/60 hover:text-navy">تواصل</a></li>
+          <li><a href="{root}ar/#contact" class="block text-sm font-medium text-navy/60 hover:text-navy">تواصل</a></li>
         </ul>
       </div>
     </nav>
@@ -177,17 +177,17 @@ def render_nav(lang: str, relpath: str) -> str:
     return f"""
     <nav class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md py-4 shadow-sm border-b border-gray-100">
       <div class="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <a href="{root}index.html" class="flex items-center gap-4 relative z-50 group">
+        <a href="{root}" class="flex items-center gap-4 relative z-50 group">
           <img src="{root}images/logo.png" alt="Sahwan Law - Leading Law Firm in Bahrain Since 1975 - Logo" width="343" height="140" class="h-14 md:h-16 w-auto object-contain">
         </a>
         <div class="hidden lg:flex items-center gap-10">
           <ul class="flex gap-8">
-            <li><a href="{root}index.html" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">Home<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="{root}" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">Home<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
             <li><a href="{root}practice-areas/" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">Services<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
-            <li><a href="{root}index.html#legacy" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">About<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="{root}#legacy" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">About<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
             <li><a href="https://sijilat.sahwanlaw.com/" target="_blank" rel="noopener" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">Sijilat<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
             <li><a href="{root}knowledge.html" class="text-xs font-sans uppercase tracking-widest text-navy font-medium py-2 relative">Knowledge<span class="absolute bottom-0 left-0 h-px w-full bg-gold"></span></a></li>
-            <li><a href="{root}index.html#contact" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">Careers<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="{root}#contact" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">Careers<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
           </ul>
           <div class="flex items-center gap-4">
             <a href="https://sas-team.vercel.app" target="_blank" rel="nofollow noopener" class="text-navy/30 hover:text-gold transition-colors duration-300" title="Staff Portal">
@@ -195,7 +195,7 @@ def render_nav(lang: str, relpath: str) -> str:
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
               </svg>
             </a>
-            <a href="{root}index.html#contact" class="text-[10px] font-bold uppercase tracking-[0.2em] px-6 py-3 bg-navy text-white hover:bg-gold transition-colors duration-300">Contact</a>
+            <a href="{root}#contact" class="text-[10px] font-bold uppercase tracking-[0.2em] px-6 py-3 bg-navy text-white hover:bg-gold transition-colors duration-300">Contact</a>
             <a href="{root}ar/laws/{{AR_SLUG}}.html" class="text-[10px] font-medium uppercase tracking-[0.2em] px-3 py-2 border border-navy/20 text-navy/60 hover:text-gold hover:border-gold transition-colors duration-300">العربية</a>
           </div>
         </div>
@@ -209,12 +209,12 @@ def render_nav(lang: str, relpath: str) -> str:
       </div>
       <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute w-full inset-x-0 top-full shadow-lg">
         <ul class="flex flex-col p-6 space-y-4">
-          <li><a href="{root}index.html" class="block text-sm font-medium text-navy/60 hover:text-navy">Home</a></li>
+          <li><a href="{root}" class="block text-sm font-medium text-navy/60 hover:text-navy">Home</a></li>
           <li><a href="{root}practice-areas/" class="block text-sm font-medium text-navy/60 hover:text-navy">Services</a></li>
-          <li><a href="{root}index.html#legacy" class="block text-sm font-medium text-navy/60 hover:text-navy">About Us</a></li>
+          <li><a href="{root}#legacy" class="block text-sm font-medium text-navy/60 hover:text-navy">About Us</a></li>
           <li><a href="https://sijilat.sahwanlaw.com/" target="_blank" rel="noopener" class="block text-sm font-medium text-navy/60 hover:text-navy">Sijilat</a></li>
           <li><a href="{root}knowledge.html" class="block text-sm font-medium text-navy hover:text-gold">Knowledge</a></li>
-          <li><a href="{root}index.html#contact" class="block text-sm font-medium text-navy/60 hover:text-navy">Contact</a></li>
+          <li><a href="{root}#contact" class="block text-sm font-medium text-navy/60 hover:text-navy">Contact</a></li>
         </ul>
       </div>
     </nav>
@@ -239,11 +239,11 @@ def render_footer(lang: str, relpath: str) -> str:
             <p class="text-white/50 text-sm mt-2">تأسست 1975 • المنامة، البحرين</p>
           </div>
           <div class="flex items-center gap-6">
-            <a href="{root}index.html" class="text-sm text-white/60 hover:text-white transition-colors">الرئيسية</a>
-            <a href="{root}index.html#services" class="text-sm text-white/60 hover:text-white transition-colors">الخدمات</a>
-            <a href="https://sijilat.sahwanlaw.com/" target="_blank" rel="noopener" class="text-sm text-white/60 hover:text-white transition-colors">سجلات</a>
+            <a href="{root}ar/" class="text-sm text-white/60 hover:text-white transition-colors">الرئيسية</a>
+            <a href="{root}ar/#services" class="text-sm text-white/60 hover:text-white transition-colors">الخدمات</a>
+            <a href="https://sijilat.sahwanlaw.com/ar" target="_blank" rel="noopener" class="text-sm text-white/60 hover:text-white transition-colors">سجلات</a>
             <a href="{root}ar/blog/" class="text-sm text-white/60 hover:text-white transition-colors">المعرفة</a>
-            <a href="{root}index.html#contact" class="text-sm text-white/60 hover:text-white transition-colors">تواصل</a>
+            <a href="{root}ar/#contact" class="text-sm text-white/60 hover:text-white transition-colors">تواصل</a>
           </div>
         </div>
         <div class="border-t border-white/10 mt-12 pt-8 text-center">
@@ -261,11 +261,11 @@ def render_footer(lang: str, relpath: str) -> str:
             <p class="text-white/50 text-sm mt-2">Established 1975 • Manama, Bahrain</p>
           </div>
           <div class="flex items-center gap-6">
-            <a href="{root}index.html" class="text-sm text-white/60 hover:text-white transition-colors">Home</a>
+            <a href="{root}" class="text-sm text-white/60 hover:text-white transition-colors">Home</a>
             <a href="{root}practice-areas/" class="text-sm text-white/60 hover:text-white transition-colors">Services</a>
             <a href="https://sijilat.sahwanlaw.com/" target="_blank" rel="noopener" class="text-sm text-white/60 hover:text-white transition-colors">Sijilat</a>
             <a href="{root}knowledge.html" class="text-sm text-white/60 hover:text-white transition-colors">Knowledge</a>
-            <a href="{root}index.html#contact" class="text-sm text-white/60 hover:text-white transition-colors">Contact</a>
+            <a href="{root}#contact" class="text-sm text-white/60 hover:text-white transition-colors">Contact</a>
           </div>
         </div>
         <div class="border-t border-white/10 mt-12 pt-8 text-center">
@@ -341,7 +341,7 @@ def render_breadcrumbs(lang: str, title: str, relpath: str) -> str:
 """
     return f"""
         <nav class="mb-8 text-sm">
-          <a href="{relpath}../index.html" class="text-navy/50 hover:text-gold">Home</a>
+          <a href="{relpath}../" class="text-navy/50 hover:text-gold">Home</a>
           <span class="text-navy/30 mx-2">/</span>
           <a href="{relpath}../knowledge.html" class="text-navy/50 hover:text-gold">Knowledge</a>
           <span class="text-navy/30 mx-2">/</span>
@@ -713,7 +713,7 @@ def render_index(laws: list[dict], lang: str) -> str:
         alt_head="",
         fontclass=fontclass,
         relpath=relpath,
-    ) + render_nav(lang, relpath).replace("{EN_SLUG}", "index").replace("{AR_SLUG}", "index") + f"""
+    ) + render_nav(lang, relpath).replace("{EN_SLUG}.html", "").replace("{AR_SLUG}.html", "") + f"""
     <main class="pt-32 pb-24" dir="{dir_attr}">
       <div class="container mx-auto px-6 md:px-12 max-w-5xl">
         <header class="mb-10">
