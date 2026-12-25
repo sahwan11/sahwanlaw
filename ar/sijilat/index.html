@@ -200,15 +200,65 @@
 </head>
 <body class="bg-white text-navy font-sans">
 
-    <!-- Quick Navigation -->
-    <nav class="bg-navy text-white py-3 sticky top-0 z-50">
-        <div class="container mx-auto px-6">
-            <div class="flex items-center justify-between">
-                <a href="/ar/" class="font-serif text-xl">مكتب سهوان</a>
-                <a href="/ar/" class="text-sm text-gold hover:text-white">← العودة للرئيسية</a>
-            </div>
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md py-4 shadow-sm border-b border-gray-100">
+      <div class="container mx-auto px-6 md:px-12 flex flex-row-reverse items-center justify-between">
+        <a href="../" class="flex items-center gap-4 relative z-50 group">
+            <img src="../../images/logo.png" alt="مكتب سهوان للمحاماة - شركة محاماة رائدة في البحرين منذ 1975" width="343" height="140" class="h-14 md:h-16 w-auto object-contain">
+        </a>
+        <div class="hidden lg:flex items-center gap-10">
+          <ul class="flex gap-8">
+            <li><a href="../" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">الرئيسية<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="../#services" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">خدماتنا<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="../#legacy" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">من نحن<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="https://sijilat.sahwanlaw.com/" target="_blank" rel="noopener" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">سجلات<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="../blog/" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">المعرفة<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="../tools/" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">الأدوات<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+            <li><a href="../#contact" class="text-xs font-sans uppercase tracking-widest text-navy/60 hover:text-navy py-2 relative group">الوظائف<span class="absolute bottom-0 left-0 h-px bg-gold w-0 group-hover:w-full transition-all duration-300"></span></a></li>
+          </ul>
+          <div class="flex items-center gap-4">
+            <a href="https://sas-team.vercel.app" target="_blank" rel="nofollow noopener" class="text-navy/30 hover:text-gold transition-colors duration-300" title="بوابة الموظفين">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+              </svg>
+            </a>
+            <a href="../#contact" class="text-[10px] font-bold uppercase tracking-[0.2em] px-6 py-3 bg-navy text-white hover:bg-gold transition-colors duration-300">اتصل بنا</a>
+            <a href="../../blog/company-registration-bahrain-sijilat.html" class="text-[10px] font-medium uppercase tracking-[0.2em] px-3 py-2 border border-navy/20 text-navy/60 hover:text-gold hover:border-gold transition-colors duration-300">English</a>
+          </div>
         </div>
+
+        <!-- Mobile: Language Toggle + Hamburger -->
+        <div class="flex items-center gap-4 lg:hidden">
+          <a href="../../blog/company-registration-bahrain-sijilat.html" class="text-[10px] font-bold uppercase tracking-widest text-navy hover:text-gold border border-navy/20 px-2 py-1 rounded">EN</a>
+          <button id="mobile-menu-btn" class="text-navy focus:outline-none" aria-label="فتح القائمة">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute w-full inset-x-0 top-full shadow-lg">
+        <ul class="flex flex-col p-6 space-y-4">
+          <li><a href="../" class="block text-sm font-medium text-navy/60 hover:text-navy">الرئيسية</a></li>
+          <li><a href="../#services" class="block text-sm font-medium text-navy/60 hover:text-navy">خدماتنا</a></li>
+          <li><a href="../#legacy" class="block text-sm font-medium text-navy/60 hover:text-navy">من نحن</a></li>
+          <li><a href="https://sijilat.sahwanlaw.com/" target="_blank" rel="noopener" class="block text-sm font-medium text-navy/60 hover:text-navy">سجلات</a></li>
+          <li><a href="../blog/" class="block text-sm font-medium text-navy/60 hover:text-navy">المعرفة</a></li>
+          <li><a href="../tools/" class="block text-sm font-medium text-navy/60 hover:text-navy">الأدوات</a></li>
+          <li><a href="../#contact" class="block text-sm font-medium text-navy/60 hover:text-navy">الوظائف</a></li>
+          <li><a href="../#contact" class="block text-sm font-medium text-navy/60 hover:text-navy">اتصل بنا</a></li>
+        </ul>
+      </div>
     </nav>
+
+    <script>
+      const mBtn = document.getElementById('mobile-menu-btn');
+      const mMenu = document.getElementById('mobile-menu');
+      mBtn.addEventListener('click', () => { mMenu.classList.toggle('hidden'); });
+    </script>
+    <div class="h-24" aria-hidden="true"></div>
 
     <!-- Hero Section -->
     <section class="bg-pearl py-16 text-center">
@@ -312,6 +362,7 @@
             <section id="company-types">
                 <h2 class="font-serif text-2xl text-navy border-b border-navy/10 pb-3">2. أنواع الشركات في البحرين</h2>
                 
+                <div class="overflow-x-auto">
                 <table>
                     <thead>
                         <tr>
@@ -350,6 +401,7 @@
                         </tr>
                     </tbody>
                 </table>
+                </div>
 
                 <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-lg mt-6">
                     <p class="font-bold text-yellow-800">⚠️ ملاحظة مهمة:</p>
@@ -363,6 +415,7 @@
                 <p><strong>الحد الأدنى لرأس مال شركة WLL في البحرين هو 50 دينار بحريني فقط</strong> لمعظم الأنشطة التجارية العادية. هذا من أقل المتطلبات في المنطقة.</p>
                 
                 <h3 class="font-serif text-xl text-navy">استثناءات تتطلب رأس مال أعلى:</h3>
+                <div class="overflow-x-auto">
                 <table>
                     <thead>
                         <tr>
@@ -389,6 +442,7 @@
                         </tr>
                     </tbody>
                 </table>
+                </div>
             </section>
 
             <section id="steps">
@@ -474,6 +528,7 @@
             <section id="fees">
                 <h2 class="font-serif text-2xl text-navy border-b border-navy/10 pb-3">6. الرسوم والتكاليف</h2>
                 
+                <div class="overflow-x-auto">
                 <table>
                     <thead>
                         <tr>
@@ -508,6 +563,7 @@
                         </tr>
                     </tbody>
                 </table>
+                </div>
                 
                 <p class="text-sm text-navy/60 mt-4">* الرسوم تقديرية وقد تختلف حسب نوع النشاط والموقع. راجع سجلات للرسوم الدقيقة.</p>
             </section>
@@ -515,6 +571,7 @@
             <section id="timeline">
                 <h2 class="font-serif text-2xl text-navy border-b border-navy/10 pb-3">7. المدة الزمنية</h2>
                 
+                <div class="overflow-x-auto">
                 <table>
                     <thead>
                         <tr>
@@ -541,6 +598,7 @@
                         </tr>
                     </tbody>
                 </table>
+                </div>
             </section>
 
             <section id="mistakes">
@@ -641,6 +699,13 @@
     <!-- Footer -->
     <footer class="bg-navy-dark text-white py-12 mt-16">
         <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center gap-6 mb-6">
+                <a href="../" class="text-sm text-white/60 hover:text-white transition-colors">الرئيسية</a>
+                <a href="../#services" class="text-sm text-white/60 hover:text-white transition-colors">خدماتنا</a>
+                <a href="https://sijilat.sahwanlaw.com/" class="text-sm text-white/60 hover:text-white transition-colors" target="_blank" rel="noopener">سجلات</a>
+                <a href="../blog/" class="text-sm text-white/60 hover:text-white transition-colors">المعرفة</a>
+                <a href="../#contact" class="text-sm text-white/60 hover:text-white transition-colors">اتصل بنا</a>
+            </div>
             <p class="text-white/60 text-sm">© 2026 سلمان ع. سهوان - محامون ومستشارون قانونيون</p>
             <p class="text-white/40 text-xs mt-2">المعلومات الواردة في هذا الدليل للأغراض التعليمية ولا تشكل استشارة قانونية</p>
         </div>
