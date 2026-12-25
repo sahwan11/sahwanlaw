@@ -1,0 +1,3269 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-default-lang="en" data-force-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settle or sue | Sahwan Law</title>
+<meta name="description" content="Is a settlement offer better than taking the case through the courts? An estimate from your own figures, in today's money.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.sahwanlaw.com/tools/settle-or-sue/">
+<link rel="alternate" hreflang="en" href="https://www.sahwanlaw.com/tools/settle-or-sue/">
+<link rel="alternate" hreflang="ar" href="https://www.sahwanlaw.com/ar/tools/settle-or-sue/">
+<link rel="alternate" hreflang="x-default" href="https://www.sahwanlaw.com/tools/settle-or-sue/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sahwan Law">
+<meta property="og:title" content="Settle or sue | Sahwan Law">
+<meta property="og:description" content="Is a settlement offer better than taking the case through the courts? An estimate from your own figures, in today's money.">
+<meta property="og:url" content="https://www.sahwanlaw.com/tools/settle-or-sue/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_BH">
+<link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1a2b3c">
+
+<style>
+  /* ---------------------------------------------------------------------
+     Tokens. One fixed navy palette whatever the host theme says.
+     --------------------------------------------------------------------- */
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"] {
+    color-scheme: dark;
+    --ground: #0b1433;
+    --panel: #101b45;
+    --panel-raised: #15215a;
+    --field: #0a1230;
+    --line: rgba(169, 179, 217, 0.2);
+    --line-strong: rgba(169, 179, 217, 0.38);
+    --field-line: #6e78a6; /* field outlines: at least 3:1 against every panel and the hero */
+    --text: #f4f6ff;
+    --muted: #a9b3d9;
+    --accent: #f7e463;
+    --scale-blue: #3b4fd8;
+    --scale-teal: #4fc1c6;
+    --scale-yellow: #f7e463;
+    --scale-red: #e8452c;
+    --radius: 14px;
+    --radius-small: 9px;
+    --gutter: clamp(16px, 3vw, 32px);
+    --font-display: "Red Hat Display", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-text: "Red Hat Text", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--ground);
+    color: var(--text);
+  }
+  :root[lang="ar"] {
+    --font-text: "IBM Plex Sans Arabic", "Red Hat Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "IBM Plex Sans Arabic", "Red Hat Display", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; min-width: 0; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--font-text);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { margin: 0; font-weight: 700; }
+  p { margin: 0; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .figure, .num-figure { font-family: "Red Hat Display", "IBM Plex Sans Arabic", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------------------------------------------------------------------
+     Page frame
+     --------------------------------------------------------------------- */
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding: 28px var(--gutter) 20px;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .brand h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  :root[lang="ar"] .brand h1 { font-weight: 700; letter-spacing: 0; }
+  .brand p { color: var(--muted); margin-top: 8px; font-size: 17px; max-width: 46ch; }
+
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .toolbar label.inline { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; max-width: 100%; }
+  .toolbar .select { max-width: min(320px, 72vw); }
+  @media (max-width: 560px) {
+    .toolbar { flex: 1 1 100%; }
+    .toolbar label.inline { flex: 1 1 100%; }
+    .toolbar label.inline .select { flex: 1 1 auto; max-width: none; }
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    color: var(--text);
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--muted); background: var(--panel-raised); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn-primary { background: var(--accent); color: #0b1433; border-color: var(--accent); font-weight: 700; }
+  .btn-primary:hover { background: #fff08a; border-color: #fff08a; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  :root[dir="rtl"] .btn .flip { transform: scaleX(-1); }
+
+  .select, .text-field {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--field-line);
+    background: var(--field);
+    font-size: 16px;
+  }
+  .select { padding-inline-end: 32px; }
+  ::placeholder { color: var(--muted); opacity: 1; }
+
+  .load-error {
+    margin: 0 var(--gutter) 24px; padding: 16px 18px;
+    border-radius: var(--radius); border: 1px solid #ff9a85; background: var(--panel);
+    font-size: 17px; font-weight: 500;
+  }
+  .load-error span { display: block; }
+  .load-error span + span { margin-top: 8px; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 0 var(--gutter) 32px;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .results { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .jump {
+    justify-self: start;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .jump:hover { text-decoration: underline; }
+
+  @media (min-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 28px; }
+    .inputs {
+      grid-column: 1;
+      grid-row: 1;
+      position: sticky;
+      top: 16px;
+      align-self: start;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+    }
+    .results { grid-column: 2; grid-row: 1; position: relative; }
+    /* Beside the inputs the link is not needed to scroll, but keyboard users still use it to
+       skip the results: it stays out of sight until it has focus. */
+    .jump {
+      position: absolute; top: 0; inset-inline-start: 0; z-index: 3; opacity: 0; pointer-events: none;
+      padding: 0 16px; border-radius: 999px; background: var(--ground); box-shadow: 0 0 0 1px var(--line-strong);
+    }
+    .jump:focus { opacity: 1; pointer-events: auto; }
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(16px, 2.4vw, 28px);
+  }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 18px; }
+  .panel-head h2 { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.15; }
+  :root[lang="ar"] .panel-head h2 { font-weight: 700; }
+  .panel-head p { color: var(--muted); font-size: 15px; }
+
+  /* ---------------------------------------------------------------------
+     Hero: the settlement-zone picture
+     --------------------------------------------------------------------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid var(--line-strong);
+    padding: clamp(18px, 3vw, 36px);
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(59, 79, 216, 0.42) 0%, rgba(59, 79, 216, 0) 55%),
+      radial-gradient(90% 70% at 0% 100%, rgba(79, 193, 198, 0.16) 0%, rgba(79, 193, 198, 0) 60%),
+      linear-gradient(180deg, #111d4d 0%, #0d1740 100%);
+    box-shadow: 0 24px 60px rgba(3, 6, 20, 0.45);
+  }
+  :root[dir="rtl"] .hero {
+    background:
+      radial-gradient(120% 90% at 0% 0%, rgba(59, 79, 216, 0.42) 0%, rgba(59, 79, 216, 0) 55%),
+      radial-gradient(90% 70% at 100% 100%, rgba(79, 193, 198, 0.16) 0%, rgba(79, 193, 198, 0) 60%),
+      linear-gradient(180deg, #111d4d 0%, #0d1740 100%);
+  }
+
+  .hero-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+  .sample {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; color: var(--muted);
+    padding: 6px 12px; border-radius: 999px; border: 1px dashed var(--line-strong);
+  }
+  .sample::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .sample-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .btn-small { font-size: 14px; padding: 0 14px; }
+
+  .seg {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(5, 10, 32, 0.55);
+    border: 1px solid var(--line);
+  }
+  .seg label { position: relative; }
+  .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .seg span {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+    border-radius: 999px; color: var(--muted); font-weight: 500; font-size: 15px;
+  }
+  .seg input:checked + span { background: var(--text); color: #0b1433; font-weight: 700; }
+  .seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .hero-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: end; }
+  @media (min-width: 1100px) { .hero-main { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; } }
+
+  .walk { container-type: inline-size; }
+  .walk-label { font-size: 15px; font-weight: 500; color: var(--muted); }
+  /* The figure is two unbreakable pieces, currency and number (see bigMoney), and shrinks to
+     fit its column: --len is its width in em-wide characters, set by the script. */
+  .walk-value {
+    font-family: "Red Hat Display", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(40px, 6vw, 64px);
+    font-size: min(clamp(40px, 6vw, 64px), calc(100cqi / (var(--len, 9) * 0.66)));
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .walk-value .nw, .zl-val .nw { white-space: nowrap; }
+  .walk-value .cur { font-size: 0.42em; font-weight: 800; color: var(--muted); letter-spacing: 0.02em; margin-inline-end: 0.2em; vertical-align: 0.55em; }
+  .walk-value .frac { font-size: 0.45em; color: var(--muted); }
+  .walk-sub { color: var(--muted); font-size: 15px; margin-top: 8px; max-width: 52ch; }
+
+  .verdict {
+    position: relative;
+    padding: 16px 18px;
+    padding-inline-start: 22px;
+    border-radius: var(--radius);
+    background: rgba(5, 10, 32, 0.5);
+    border: 1px solid var(--line);
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .verdict::before {
+    content: ""; position: absolute; inset-block: 12px; inset-inline-start: 0;
+    width: 5px; border-radius: 0 5px 5px 0; background: var(--muted);
+  }
+  :root[dir="rtl"] .verdict::before { border-radius: 5px 0 0 5px; }
+  .verdict[data-tone="good"]::before { background: var(--scale-teal); }
+  .verdict[data-tone="bad"]::before { background: var(--scale-red); }
+  .verdict[data-tone="even"]::before { background: var(--scale-yellow); }
+  .verdict strong { font-family: "Red Hat Display", "IBM Plex Sans Arabic", sans-serif; font-weight: 800; white-space: nowrap; }
+  .verdict[data-tone="good"] strong { color: var(--scale-teal); }
+  .verdict[data-tone="bad"] strong { color: #ff7a5f; }
+  .verdict[data-tone="even"] strong { color: var(--scale-yellow); }
+  .verdict .loss strong, .verdict[data-tone] .loss strong { color: #ff7a5f; }
+
+  /* The bar */
+  .zone { margin-top: 30px; }
+  .zone-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+  .zl { display: grid; gap: 2px; }
+  .zl-ceil { text-align: end; justify-items: end; margin-inline-start: auto; }
+  .zl-name { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+  .zl-val { font-family: "Red Hat Display", "IBM Plex Sans Arabic", sans-serif; font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .you-badge {
+    display: none; font-size: 13px; font-weight: 700; color: #0b1433;
+    background: var(--text); border-radius: 999px; padding: 1px 8px;
+  }
+  .zl[data-you="true"] .you-badge { display: inline-block; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--text); flex: none; }
+  .dot-floor { background: var(--scale-teal); }
+  .dot-ceil { background: var(--scale-blue); }
+
+  .zone-rail { padding-inline: 13px; }
+  .zone-track {
+    position: relative;
+    height: 56px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .zone-heat {
+    position: absolute; inset: 0; border-radius: 12px; opacity: 0.78;
+  }
+  .zone-band {
+    position: absolute; top: 6px; bottom: 6px;
+    border-radius: 8px;
+    background:
+      repeating-linear-gradient(135deg, rgba(244, 246, 255, 0.16) 0 2px, rgba(244, 246, 255, 0) 2px 9px),
+      rgba(11, 20, 51, 0.55);
+    box-shadow: inset 0 0 0 2px var(--text);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .zone-band span { font-size: 13px; font-weight: 700; white-space: nowrap; padding: 0 6px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+  .zone-mid {
+    position: absolute; top: 6px; bottom: 6px; width: 2px; margin-inline-start: -1px;
+    background: linear-gradient(180deg, var(--text) 0 9px, transparent 9px calc(100% - 9px), var(--text) calc(100% - 9px));
+  }
+  .mk { position: absolute; top: -8px; bottom: -8px; width: 4px; margin-inline-start: -2px; border-radius: 2px; background: var(--text); }
+  .mk::before {
+    content: ""; position: absolute; top: -8px; left: 50%; width: 16px; height: 16px; margin-left: -8px;
+    border-radius: 50%; border: 3px solid var(--text);
+  }
+  .mk-floor::before { background: var(--scale-teal); }
+  .mk-ceil::before { background: var(--scale-blue); }
+  .mk-offer {
+    position: absolute; top: -12px; bottom: -16px; width: 4px; margin-inline-start: -2px;
+    background: var(--accent); border-radius: 2px;
+    box-shadow: 0 0 0 2px #0b1433, 0 0 18px rgba(247, 228, 99, 0.55);
+  }
+  .offer-tag-row { position: relative; height: 30px; margin-bottom: 12px; }
+  .offer-tag {
+    position: absolute; top: 0; white-space: nowrap;
+    background: var(--accent); color: #0b1433; font-weight: 700; font-size: 14px;
+    padding: 4px 10px; border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .zone-ticks { position: relative; height: 22px; margin-top: -2px; color: var(--muted); font-size: 13px; }
+  .zone-ticks span { position: absolute; top: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .zone-none {
+    display: none; margin-top: 10px; color: #ff9a85; font-weight: 500; font-size: 15px;
+  }
+  .zone[data-none="true"] .zone-none { display: block; }
+  .zone[data-none="true"] .zone-band, .zone[data-none="true"] .zone-mid { display: none; }
+
+  .offer-ctl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 220px);
+    justify-content: space-between;
+    gap: 10px 18px;
+    align-items: center;
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background: rgba(5, 10, 32, 0.45);
+    border: 1px solid var(--line);
+  }
+  .offer-ctl > label { font-weight: 700; font-size: 15px; }
+  @media (max-width: 380px) { .offer-ctl { grid-template-columns: minmax(0, 1fr); } }
+  .offer-ctl[data-off="true"] .num, .range:disabled { opacity: 0.45; }
+  .zone .range { display: block; margin-top: -4px; }
+
+  .range {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer;
+  }
+  .range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--line-strong); }
+  .range::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line-strong); }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 26px; height: 26px; margin-top: -10px;
+    border-radius: 50%; background: var(--accent); border: 3px solid #0b1433; box-shadow: 0 0 0 2px var(--accent);
+  }
+  .range::-moz-range-thumb {
+    box-sizing: border-box; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); border: 3px solid #0b1433; box-shadow: 0 0 0 2px var(--accent);
+  }
+  .range:focus-visible { outline: none; }
+  .range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px rgba(247, 228, 99, 0.45); }
+  .range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px rgba(247, 228, 99, 0.45); }
+  /* On touch screens the slider sits where a thumb lands to scroll: only its handle takes a
+     touch, so a swipe or a tap on the track scrolls the page instead of moving the offer. */
+  @media (pointer: coarse) {
+    .range { pointer-events: none; }
+    .range::-webkit-slider-thumb { pointer-events: auto; }
+    .range::-moz-range-thumb { pointer-events: auto; }
+  }
+
+  .why { margin-top: 16px; color: var(--muted); font-size: 15px; }
+  .why strong { color: var(--text); font-weight: 700; }
+
+  /* What the model leaves out: one short list under the verdict. */
+  .leaves { margin-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .leaves-title { display: inline; font-weight: 700; color: var(--text); margin-inline-end: 6px; }
+  .leaves ul { display: inline; margin: 0; padding: 0; list-style: none; }
+  .leaves li { display: inline; }
+  .leaves li + li::before { content: " · "; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 22px 0 0;
+  }
+  .stat {
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background: rgba(244, 246, 255, 0.05);
+    border: 1px solid var(--line);
+  }
+  .stat dt { color: var(--muted); font-size: 13px; font-weight: 500; }
+  .stat dd {
+    margin: 6px 0 0;
+    font-family: "Red Hat Display", "IBM Plex Sans Arabic", sans-serif;
+    font-weight: 800; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: break-word;
+  }
+  .stat dd .nw { white-space: nowrap; }
+  @media (max-width: 440px) { .stats { grid-template-columns: minmax(0, 1fr); } }
+  .stat dd small { display: block; margin-top: 4px; font-family: var(--font-text); font-weight: 500; font-size: 13px; color: var(--muted); }
+
+  /* ---------------------------------------------------------------------
+     Outcome paths
+     --------------------------------------------------------------------- */
+  .paths { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .path {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px 16px;
+    padding-inline-start: 22px;
+    border-radius: 12px;
+    background: rgba(5, 10, 32, 0.4);
+    border: 1px solid var(--line);
+  }
+  .path::before {
+    content: ""; position: absolute; inset-block: 10px; inset-inline-start: 0; width: 5px;
+    border-radius: 0 5px 5px 0; background: var(--tone, var(--muted));
+  }
+  :root[dir="rtl"] .path::before { border-radius: 5px 0 0 5px; }
+  /* Two columns only when the list itself is wide enough (it is narrow beside the inputs at 900-1150px). */
+  .paths { container: paths / inline-size; }
+  @container paths (min-width: 620px) { .path { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: center; } }
+  .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .chip {
+    display: inline-flex; align-items: center; min-height: 28px; padding: 2px 10px;
+    border-radius: 999px; background: rgba(244, 246, 255, 0.08); border: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .arrow { color: var(--muted); font-size: 14px; }
+  .final { width: 100%; color: var(--muted); font-size: 13px; }
+  .path-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; }
+  .path-meta .pbar { grid-column: 1 / -1; }
+  @media (min-width: 520px) {
+    .path-meta { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .path-meta .pbar { grid-column: auto; }
+  }
+  .pbar { display: grid; gap: 4px; }
+  .pbar-track { height: 8px; border-radius: 4px; background: rgba(244, 246, 255, 0.08); overflow: hidden; }
+  .pbar-fill { height: 100%; border-radius: 4px; background: var(--text); }
+  .pbar-label, .path-months { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pbar-label strong { color: var(--text); }
+  .path-net {
+    font-family: "Red Hat Display", "IBM Plex Sans Arabic", sans-serif; font-weight: 800; font-size: 18px;
+    font-variant-numeric: tabular-nums; white-space: nowrap; text-align: end; color: var(--tone, var(--text));
+  }
+  .paths-foot { margin-top: 14px; color: var(--muted); font-size: 14px; }
+  .scale-key { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .scale-key i {
+    display: inline-block; width: 120px; height: 8px; border-radius: 4px;
+    background: linear-gradient(90deg, var(--scale-red), var(--scale-yellow), var(--scale-teal));
+  }
+  :root[dir="rtl"] .scale-key i { background: linear-gradient(270deg, var(--scale-red), var(--scale-yellow), var(--scale-teal)); }
+
+  /* ---------------------------------------------------------------------
+     Tornado
+     --------------------------------------------------------------------- */
+  .tornado { display: grid; gap: 14px; container: tornado / inline-size; }
+  .tor-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  @container tornado (min-width: 600px) { .tor-row { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 16px; align-items: center; } }
+  .tor-name { font-weight: 500; font-size: 15px; }
+  .tor-range { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .tor-track { position: relative; height: 30px; border-radius: 6px; background: rgba(244, 246, 255, 0.04); }
+  .tor-axis { position: absolute; top: -4px; bottom: -4px; inset-inline-start: 50%; width: 2px; margin-inline-start: -1px; background: var(--text); opacity: 0.7; }
+  .tor-bar { position: absolute; top: 5px; bottom: 5px; border-radius: 4px; }
+  .tor-bar.low { background: var(--scale-blue); }
+  .tor-bar.high { background: var(--scale-teal); }
+  .tor-vals { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-top: 4px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .tor-vals .nw { white-space: nowrap; }
+  .tor-vals .tv-low { color: #8f9cff; }
+  .tor-vals .tv-high { color: var(--scale-teal); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 13px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+  .empty { color: var(--muted); font-size: 15px; }
+
+  /* ---------------------------------------------------------------------
+     Tools
+     --------------------------------------------------------------------- */
+  .tools { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1100px) { .tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .tool h3 { font-size: 17px; margin-bottom: 4px; }
+  .tool > p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row .text-field { flex: 1 1 160px; }
+  .row .select { flex: 1 1 240px; }
+  textarea.code {
+    width: 100%; min-height: 150px; margin-top: 10px; padding: 12px;
+    border-radius: var(--radius-small); border: 1px solid var(--field-line); background: var(--field);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; line-height: 1.45;
+    resize: vertical; direction: ltr; text-align: left;
+  }
+  textarea.plain { font-family: var(--font-text); font-size: 16px; direction: inherit; text-align: start; }
+  .tool-label { display: block; font-weight: 500; font-size: 15px; margin-bottom: 6px; }
+  .status { min-height: 1.5em; margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .status[data-tone="bad"] { color: #ff9a85; }
+  .status[data-tone="good"] { color: var(--scale-teal); }
+  .errors { margin: 8px 0 0; padding-inline-start: 20px; color: #ff9a85; font-size: 14px; }
+
+  /* ---------------------------------------------------------------------
+     Inputs
+     --------------------------------------------------------------------- */
+  .inputs { display: grid; gap: 14px; align-content: start; }
+  .inputs-title { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.15; padding: 4px 2px; }
+  :root[lang="ar"] .inputs-title { font-weight: 700; }
+  .group { padding: 16px 18px 8px; }
+  .group-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .group-head h3 { font-size: 17px; }
+  .group-note { color: var(--muted); font-size: 14px; margin: 2px 0 8px; }
+  .group[data-off="true"] .field { opacity: 0.45; }
+
+  .field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 150px);
+    gap: 4px 14px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .group-head + .field, .group-note + .field { border-top: 0; }
+  .inputs-note { color: var(--muted); font-size: 14px; padding: 0 2px; margin-top: -6px; }
+  .field-switch { justify-self: end; }
+  .field-label { font-weight: 500; font-size: 15px; line-height: 1.3; }
+  .field-hint { grid-column: 1 / -1; color: var(--muted); font-size: 13px; line-height: 1.4; }
+  .field-warn { grid-column: 1 / -1; color: #ff9a85; font-size: 13px; }
+  .field-warn:empty { display: none; }
+
+  .num {
+    display: flex; align-items: center;
+    border-radius: var(--radius-small); border: 1px solid var(--field-line); background: var(--field);
+    min-height: 44px; overflow: hidden;
+  }
+  .num:focus-within { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .num input {
+    flex: 1 1 auto; width: 100%; min-height: 42px; padding: 0 10px; border: 0; background: transparent;
+    font-size: 16px; font-variant-numeric: tabular-nums; text-align: end; direction: ltr;
+  }
+  .num input:focus { outline: none; }
+  .num input:disabled { opacity: 0.6; }
+  .num input[aria-invalid="true"] { color: #ff9a85; }
+  .num .unit { flex: none; padding-inline-end: 10px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .num input::-webkit-outer-spin-button, .num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .num input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  .field .select { width: 100%; }
+
+  .switch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: 14px; color: var(--muted); }
+  .switch input {
+    -webkit-appearance: none; appearance: none; margin: 0; flex: none;
+    width: 46px; height: 28px; border-radius: 999px; background: rgba(244, 246, 255, 0.18);
+    position: relative; cursor: pointer; transition: background 0.15s ease;
+  }
+  .switch input::after {
+    content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--text); transition: inset-inline-start 0.15s ease;
+  }
+  .switch input:checked { background: var(--scale-teal); }
+  .switch input:checked::after { inset-inline-start: 21px; }
+  .switch input:disabled { opacity: 0.45; cursor: default; }
+
+  .foot {
+    max-width: 1320px; margin: 0 auto; padding: 8px var(--gutter) 40px;
+    color: var(--muted); font-size: 14px;
+  }
+  .foot p { max-width: 90ch; border-top: 1px solid var(--line); padding-top: 16px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    .zone-band, .mk, .mk-offer, .zone-mid, .offer-tag, .pbar-fill, .tor-bar { transition: all 0.18s ease-out; }
+  }
+</style>
+<style id="sl-chrome-css">
+/* Sahwan Law website chrome. Every rule is scoped under .sl-chrome so the tool is not touched. */
+.sl-chrome{--sl-navy:#1a3a5c;--sl-gold:#c9a962;--sl-pearl:#f8f7f4;--sl-sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;--sl-serif:"Playfair Display",Georgia,serif;
+  font-family:var(--sl-sans);font-size:16px;line-height:1.5;color:var(--sl-navy);text-align:start;letter-spacing:normal;-webkit-font-smoothing:antialiased;}
+.sl-chrome[lang="ar"]{--sl-sans:"Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;--sl-serif:"Amiri","Noto Sans Arabic",Georgia,serif;}
+.sl-chrome,.sl-chrome *,.sl-chrome *::before,.sl-chrome *::after{box-sizing:border-box;}
+.sl-chrome a{color:inherit;text-decoration:none;}
+.sl-chrome ul{list-style:none;margin:0;padding:0;}
+.sl-chrome p,.sl-chrome h2{margin:0;}
+.sl-chrome img{display:block;max-width:100%;}
+.sl-chrome :focus-visible{outline:2px solid var(--sl-navy);outline-offset:3px;}
+.sl-chrome .sl-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+.sl-chrome .sl-wrap{width:100%;margin:0 auto;padding:0 24px;}
+@media (min-width:640px){.sl-chrome .sl-wrap{max-width:640px;}}
+@media (min-width:768px){.sl-chrome .sl-wrap{max-width:768px;padding:0 48px;}}
+@media (min-width:1024px){.sl-chrome .sl-wrap{max-width:1024px;}}
+@media (min-width:1280px){.sl-chrome .sl-wrap{max-width:1280px;}}
+@media (min-width:1536px){.sl-chrome .sl-wrap{max-width:1536px;}}
+/* header */
+.sl-chrome .sl-header{position:relative;z-index:50;background:#fff;padding:16px 0;border-bottom:1px solid #f3f4f6;box-shadow:0 1px 2px rgba(0,0,0,.05);}
+.sl-chrome .sl-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.sl-chrome[dir="rtl"] .sl-bar{flex-direction:row-reverse;}
+.sl-chrome .sl-logo{flex:none;display:block;}
+.sl-chrome .sl-logo img{height:56px;width:auto;}
+@media (min-width:768px){.sl-chrome .sl-logo img{height:64px;}}
+.sl-chrome .sl-right{display:flex;align-items:center;gap:40px;}
+.sl-chrome .sl-links{display:flex;gap:32px;}
+.sl-chrome .sl-link{position:relative;display:block;padding:8px 0;font-size:12px;line-height:16px;text-transform:uppercase;letter-spacing:.1em;color:rgba(26,58,92,.6);transition:color .3s;}
+.sl-chrome[lang="ar"] .sl-link{font-size:13px;letter-spacing:0;}
+.sl-chrome .sl-link:hover,.sl-chrome .sl-link[aria-current]{color:var(--sl-navy);}
+.sl-chrome .sl-link[aria-current]{font-weight:500;}
+.sl-chrome .sl-ul{position:absolute;bottom:0;inset-inline-start:0;height:1px;width:0;background:var(--sl-gold);transition:width .3s;}
+.sl-chrome .sl-link:hover .sl-ul,.sl-chrome .sl-link[aria-current] .sl-ul{width:100%;}
+.sl-chrome .sl-actions{display:flex;align-items:center;gap:16px;}
+.sl-chrome .sl-contact{display:inline-block;padding:12px 24px;background:var(--sl-navy);color:#fff;font-size:10px;line-height:15px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;transition:background-color .3s;}
+.sl-chrome .sl-contact:hover{background:var(--sl-gold);}
+.sl-chrome .sl-lang{display:inline-block;padding:8px 12px;border:1px solid rgba(26,58,92,.2);color:rgba(26,58,92,.6);font-size:10px;line-height:15px;font-weight:500;text-transform:uppercase;letter-spacing:.2em;transition:color .3s,border-color .3s;}
+.sl-chrome .sl-lang[lang="ar"]{font-family:"Noto Sans Arabic",system-ui,sans-serif;font-size:12px;letter-spacing:0;}
+.sl-chrome .sl-lang[lang="en"]{font-family:"Outfit",system-ui,sans-serif;}
+.sl-chrome .sl-lang:hover{color:var(--sl-gold);border-color:var(--sl-gold);}
+.sl-chrome .sl-menu{display:none;}
+.sl-chrome .sl-menu-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--sl-navy);cursor:pointer;list-style:none;}
+.sl-chrome .sl-menu-btn::-webkit-details-marker{display:none;}
+.sl-chrome .sl-menu-btn::marker{content:"";}
+.sl-chrome .sl-panel{position:absolute;inset-inline:0;top:100%;background:#fff;border-top:1px solid #f3f4f6;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);}
+.sl-chrome .sl-panel ul{padding:12px 24px;}
+.sl-chrome .sl-mlink{display:block;padding:12px 0;font-size:14px;line-height:20px;font-weight:500;color:rgba(26,58,92,.6);}
+.sl-chrome .sl-mlink:hover,.sl-chrome .sl-mlink[aria-current]{color:var(--sl-navy);}
+@media (max-width:1023.98px){
+  .sl-chrome .sl-nav,.sl-chrome .sl-contact{display:none;}
+  .sl-chrome .sl-menu{display:block;}
+  .sl-chrome .sl-right{gap:8px;}
+  .sl-chrome .sl-actions{gap:8px;}
+}
+/* intro band */
+.sl-chrome .sl-intro{background:var(--sl-pearl);border-bottom:1px solid rgba(26,58,92,.08);padding:18px 0;}
+.sl-chrome .sl-intro-text{max-width:80ch;font-size:15px;line-height:1.6;color:rgba(26,58,92,.85);}
+.sl-chrome .sl-disclaimer{font-weight:400;color:#14283f;}
+.sl-chrome .sl-disclaimer a{color:var(--sl-navy);text-decoration:underline;text-underline-offset:3px;}
+.sl-chrome .sl-intro-note{max-width:80ch;margin-top:8px;font-size:14px;line-height:1.5;color:var(--sl-navy);font-weight:500;}
+/* contact band */
+.sl-chrome .sl-cta{background:var(--sl-pearl);padding:48px 0;border-top:1px solid rgba(26,58,92,.08);}
+.sl-chrome .sl-cta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;}
+.sl-chrome .sl-cta-title{font-family:var(--sl-serif);font-weight:400;font-size:clamp(24px,3.2vw,34px);line-height:1.25;color:var(--sl-navy);}
+.sl-chrome[lang="ar"] .sl-cta-title{font-weight:700;}
+.sl-chrome .sl-btn{display:inline-block;padding:14px 28px;background:var(--sl-navy);color:#fff;font-size:11px;line-height:16px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;transition:background-color .3s;}
+.sl-chrome[lang="ar"] .sl-btn{font-size:14px;letter-spacing:0;}
+.sl-chrome .sl-btn:hover{background:var(--sl-gold);}
+/* footer */
+.sl-chrome .sl-footer{background:var(--sl-navy);color:#fff;padding:64px 0;}
+.sl-chrome .sl-footer :focus-visible{outline-color:var(--sl-gold);}
+.sl-chrome .sl-foot-row{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:32px;text-align:center;}
+@media (min-width:768px){.sl-chrome .sl-foot-row{flex-direction:row;text-align:start;}}
+.sl-chrome .sl-foot-logo{height:48px;width:auto;filter:brightness(0) invert(1);opacity:.8;}
+@media (max-width:767.98px){.sl-chrome .sl-foot-logo{margin:0 auto;}}
+.sl-chrome .sl-foot-tag{margin-top:8px;font-size:14px;color:rgba(255,255,255,.6);}
+.sl-chrome .sl-foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 32px;font-size:14px;}
+.sl-chrome .sl-foot-nav a{color:rgba(255,255,255,.65);padding:4px 0;transition:color .2s;}
+.sl-chrome .sl-foot-nav a:hover{color:var(--sl-gold);}
+.sl-chrome .sl-copy{border-top:1px solid rgba(255,255,255,.1);margin-top:48px;padding-top:32px;text-align:center;font-size:13px;color:rgba(255,255,255,.55);}
+/* tools index */
+.sl-chrome .sl-index{background:var(--sl-pearl);padding:56px 0 64px;}
+.sl-chrome .sl-index h1{margin:0;font-family:var(--sl-serif);font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.15;color:var(--sl-navy);}
+.sl-chrome[lang="ar"] .sl-index h1{font-weight:700;}
+.sl-chrome .sl-lead{margin-top:14px;max-width:62ch;font-size:17px;line-height:1.6;color:rgba(26,58,92,.8);}
+.sl-chrome .sl-gold-rule{width:64px;height:1px;background:var(--sl-gold);margin-top:24px;}
+.sl-chrome .sl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px;margin-top:40px;}
+.sl-chrome .sl-card{display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid rgba(26,58,92,.1);padding:28px;}
+.sl-chrome .sl-card h2{font-family:var(--sl-serif);font-weight:400;font-size:26px;line-height:1.25;color:var(--sl-navy);}
+.sl-chrome[lang="ar"] .sl-card h2{font-weight:700;}
+.sl-chrome .sl-card p{font-size:15px;line-height:1.6;color:rgba(26,58,92,.8);flex:1;}
+.sl-chrome .sl-card .sl-btn{align-self:flex-start;}
+@media (prefers-reduced-motion:reduce){.sl-chrome *{transition:none !important;}}
+</style>
+<style id="sl-skin">
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@300..700&family=Outfit:wght@300..600&family=Playfair+Display:ital,wght@0,400..600;1,400&display=swap");
+
+/* ===========================================================================
+   Settle or sue - firm website skin.
+   An override stylesheet: appended as the last <style> in <head>. It does not
+   change the tool's markup or script. Light only; square corners; navy + gold.
+   =========================================================================== */
+
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ground: #f8f7f4;
+  --panel: #ffffff;
+  --panel-raised: #f3f1ec;
+  --field: #ffffff;
+  --line: #e3e1da;
+  --line-strong: #cfcabd;
+  --field-line: #6f7b8b;          /* 4.3:1 on white, 4.0:1 on pearl */
+  --text: #14283f;
+  --muted: #5d6b7c;               /* 5.4:1 on white */
+  --accent: #1a3a5c;              /* navy: focus rings, primary buttons, offer marker */
+  --scale-blue: #1a3a5c;
+  --scale-teal: #1f6f4a;
+  --scale-yellow: #d9cfae;
+  --scale-red: #b3261e;
+  --radius: 2px;
+  --radius-small: 2px;
+  --font-display: "Playfair Display", "Amiri", Georgia, "Times New Roman", serif;
+  --font-text: "Outfit", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-figure: "Outfit", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --skin-navy: #1a3a5c;
+  --skin-gold: #c9a962;
+  --skin-gold-text: #8a6a24;      /* gold as small text on white: 5.0:1 */
+  --skin-sand: #d9cfae;
+  --skin-btn-line: #6c8199;       /* secondary button outline: 4.0:1 on white */
+  background: var(--ground);
+  color: var(--text);
+}
+html:root[lang="ar"],
+html:root[lang="ar"][data-theme] {
+  --font-display: "Amiri", "Playfair Display", "Times New Roman", serif;
+  --font-text: "Noto Sans Arabic", "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-figure: "Outfit", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body { background: var(--ground); color: var(--text); -webkit-font-smoothing: antialiased; }
+
+/* Figures: tabular sans everywhere a number is shown. */
+.figure, .num-figure, .walk-value, .verdict strong, .zl-val, .stat dd, .path-net, .offer-tag {
+  font-family: var(--font-figure);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+:focus-visible { outline: 3px solid var(--skin-navy); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------------------
+   Headings: Playfair / Amiri, regular weight, navy.
+   --------------------------------------------------------------------------- */
+h1, h2, h3 { color: var(--skin-navy); }
+.brand h1,
+:root[lang="ar"] .brand h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--skin-navy);
+}
+.brand h1::after {
+  content: ""; display: block; width: 56px; height: 2px; margin-top: 14px; background: var(--skin-gold);
+}
+.panel-head h2, :root[lang="ar"] .panel-head h2,
+.inputs-title, :root[lang="ar"] .inputs-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--skin-navy);
+}
+.panel-head h2::after, .inputs-title::after {
+  content: ""; display: block; width: 40px; height: 2px; margin-top: 10px; background: var(--skin-gold);
+}
+.tool h3, .group-head h3 {
+  font-family: var(--font-display); font-weight: 400; font-size: 19px; color: var(--skin-navy);
+}
+:root[lang="ar"] .tool h3, :root[lang="ar"] .group-head h3 { font-weight: 700; font-size: 18px; }
+.walk-label { color: var(--muted); font-weight: 400; }
+
+/* ---------------------------------------------------------------------------
+   Header
+   --------------------------------------------------------------------------- */
+.top { border-bottom: 1px solid var(--line); margin-bottom: 28px; padding-bottom: 24px; }
+
+/* ---------------------------------------------------------------------------
+   Buttons: square; primary navy, gold on hover; secondary thin navy-tinted line.
+   English labels small capitals with wide spacing; Arabic never spaced.
+   --------------------------------------------------------------------------- */
+.btn {
+  border-radius: 0;
+  border: 1px solid var(--skin-btn-line);
+  background: #ffffff;
+  color: var(--skin-navy);
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn:not(:lang(ar)) {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 13px;
+}
+.btn:lang(ar) { text-transform: none; letter-spacing: 0; font-size: 15px; }
+.btn:hover { background: #ffffff; border-color: var(--skin-gold); color: var(--text); box-shadow: inset 0 -2px 0 var(--skin-gold); }
+.btn:disabled:hover { border-color: var(--skin-btn-line); box-shadow: none; }
+.btn-primary { background: var(--skin-navy); color: #ffffff; border-color: var(--skin-navy); font-weight: 600; }
+.btn-primary:hover { background: var(--skin-gold); border-color: var(--skin-gold); color: var(--text); box-shadow: none; }
+.btn-small:not(:lang(ar)) { font-size: 13px; }
+
+.select, .text-field, textarea.code, .num {
+  border-radius: 0;
+  border: 1px solid var(--field-line);
+  background: #ffffff;
+  color: var(--text);
+}
+.select { color: var(--text); }
+.num:focus-within { outline: 3px solid var(--skin-navy); outline-offset: 1px; }
+.num input { color: var(--text); }
+.num input[aria-invalid="true"] { color: #b3261e; }
+::placeholder { color: var(--muted); }
+
+.load-error { border-radius: 0; border: 1px solid #b3261e; background: #ffffff; color: var(--text); }
+
+.jump { color: var(--skin-navy); }
+@media (min-width: 900px) {
+  .jump { border-radius: 0; background: #ffffff; box-shadow: 0 0 0 1px var(--skin-btn-line); }
+}
+
+/* ---------------------------------------------------------------------------
+   Cards
+   --------------------------------------------------------------------------- */
+.panel {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(20, 40, 63, 0.04);
+}
+.panel-head p, .panel-sub { color: var(--muted); }
+
+/* ---------------------------------------------------------------------------
+   Hero
+   --------------------------------------------------------------------------- */
+.hero,
+:root[dir="rtl"] .hero {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--skin-gold);
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(20, 40, 63, 0.05);
+}
+.sample {
+  border-radius: 0; border: 1px dashed var(--skin-btn-line); color: var(--muted);
+}
+.sample::before { border-radius: 0; background: var(--skin-gold); }
+
+/* Claimant / defendant switch */
+.seg {
+  border-radius: 0;
+  background: #ffffff;
+  border: 1px solid var(--skin-btn-line);
+}
+.seg span { border-radius: 0; color: var(--skin-navy); }
+.seg label:not(:lang(ar)) span { text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; }
+.seg label:lang(ar) span { text-transform: none; letter-spacing: 0; }
+.seg label:hover span { box-shadow: inset 0 -2px 0 var(--skin-gold); }
+.seg input:checked + span { background: var(--skin-navy); color: #ffffff; font-weight: 600; box-shadow: inset 0 -3px 0 var(--skin-gold); }
+.seg input:focus-visible + span { outline: 3px solid var(--skin-navy); outline-offset: 2px; }
+
+.walk-value { font-weight: 500; letter-spacing: -0.01em; color: var(--skin-navy); }
+.walk-value .cur { font-weight: 500; color: var(--muted); }
+.walk-value .frac { color: var(--muted); }
+.walk-sub { color: var(--muted); }
+
+.verdict {
+  border-radius: 0;
+  background: #f8f7f4;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.verdict::before,
+:root[dir="rtl"] .verdict::before { border-radius: 0; inset-block: 0; width: 4px; background: var(--muted); }
+.verdict[data-tone="good"]::before { background: #1f6f4a; }
+.verdict[data-tone="bad"]::before { background: #b3261e; }
+.verdict[data-tone="even"]::before { background: var(--skin-gold); }
+.verdict strong { font-weight: 600; color: var(--skin-navy); }
+.verdict[data-tone="good"] strong { color: #1f6f4a; }
+.verdict[data-tone="bad"] strong { color: #b3261e; }
+.verdict[data-tone="even"] strong { color: var(--skin-gold-text); }
+.verdict .loss strong, .verdict[data-tone] .loss strong { color: #b3261e; }
+
+/* ---------------------------------------------------------------------------
+   Settlement bar: flat pearl track; navy claimant, gold defendant;
+   navy-outlined hatched zone; navy offer marker with a white ring.
+   --------------------------------------------------------------------------- */
+.zl-name { color: var(--muted); }
+.zl-val { font-weight: 600; color: var(--skin-navy); }
+.you-badge { color: #ffffff; background: var(--skin-navy); border-radius: 0; font-weight: 600; }
+.you-badge:not(:lang(ar)) { text-transform: uppercase; letter-spacing: 0.1em; }
+.dot { border-radius: 0; border: 2px solid var(--skin-navy); }
+.dot-floor { background: var(--skin-navy); }
+.dot-ceil { background: var(--skin-gold); }
+
+.zone-track {
+  border-radius: 0;
+  background: #f8f7f4;
+  box-shadow: inset 0 0 0 1px var(--field-line);
+}
+.zone-heat { display: none !important; }
+.zone-band {
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(135deg, rgba(26, 58, 92, 0.2) 0 2px, rgba(26, 58, 92, 0) 2px 8px),
+    rgba(26, 58, 92, 0.06);
+  box-shadow: inset 0 0 0 2px var(--skin-navy);
+}
+.zone-band span {
+  color: var(--skin-navy);
+  text-shadow: none;
+  background: #ffffff;
+  font-weight: 600;
+  padding: 1px 6px;
+}
+.zone-band span:not(:lang(ar)) { text-transform: uppercase; letter-spacing: 0.08em; }
+.zone-mid { background: linear-gradient(180deg, var(--skin-navy) 0 9px, transparent 9px calc(100% - 9px), var(--skin-navy) calc(100% - 9px)); }
+.mk { border-radius: 0; background: var(--skin-navy); }
+.mk::before { border-radius: 0; border: 3px solid var(--skin-navy); }
+.mk-floor::before { background: var(--skin-navy); border-color: var(--skin-navy); }
+.mk-ceil { background: var(--skin-gold-text); }
+.mk-ceil::before { background: var(--skin-gold); border-color: var(--skin-gold-text); }
+.mk-offer {
+  border-radius: 0;
+  background: var(--skin-navy);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px rgba(20, 40, 63, 0.35);
+}
+.offer-tag { background: var(--skin-navy); color: #ffffff; border-radius: 0; font-weight: 500; }
+.zone-ticks { color: var(--muted); }
+.zone-none { color: #b3261e; }
+
+.offer-ctl {
+  border-radius: 0;
+  background: #f8f7f4;
+  border: 1px solid var(--line);
+}
+.offer-ctl > label { color: var(--skin-navy); font-weight: 600; }
+
+.range::-webkit-slider-runnable-track { border-radius: 0; background: var(--skin-btn-line); height: 4px; }
+.range::-moz-range-track { border-radius: 0; background: var(--skin-btn-line); height: 4px; }
+.range::-webkit-slider-thumb {
+  border-radius: 0; background: var(--skin-navy); border: 3px solid #ffffff; box-shadow: 0 0 0 1px var(--skin-navy);
+  margin-top: -11px;
+}
+.range::-moz-range-thumb { border-radius: 0; background: var(--skin-navy); border: 3px solid #ffffff; box-shadow: 0 0 0 1px var(--skin-navy); }
+.range:hover::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--skin-navy), 0 0 0 4px var(--skin-gold); }
+.range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--skin-navy), 0 0 0 4px var(--skin-gold), 0 0 0 7px var(--skin-navy); }
+.range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px var(--skin-navy), 0 0 0 4px var(--skin-gold), 0 0 0 7px var(--skin-navy); }
+
+.why { color: var(--muted); }
+.why strong, .leaves-title { color: var(--text); }
+.leaves { color: var(--muted); }
+
+.stat {
+  border-radius: 0;
+  background: #f8f7f4;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--skin-gold);
+}
+.stat dt { color: var(--muted); }
+.stat dd { font-weight: 500; color: var(--skin-navy); }
+.stat dd small { color: var(--muted); font-weight: 400; }
+
+/* ---------------------------------------------------------------------------
+   Outcome paths. The page sets --tone inline in its old colours; the skin
+   remaps it onto red - sand - green with relative colour syntax (fallback: the
+   bar keeps the page's tone and the figure is navy).
+   --------------------------------------------------------------------------- */
+.path {
+  border-radius: 0;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+.path::before,
+:root[dir="rtl"] .path::before {
+  border-radius: 0; inset-block: 0; width: 4px;
+  background: var(--tone, var(--muted));
+  background: rgb(from var(--tone, rgb(247, 228, 99))
+    calc(217 - 38 * clamp(0, (99 - b) / 55, 1) - 186 * clamp(0, (b - 99) / 99, 1))
+    calc(207 - 169 * clamp(0, (99 - b) / 55, 1) - 96 * clamp(0, (b - 99) / 99, 1))
+    calc(174 - 144 * clamp(0, (99 - b) / 55, 1) - 100 * clamp(0, (b - 99) / 99, 1)));
+}
+.path-net {
+  font-weight: 600;
+  color: var(--skin-navy);
+  /* text tone: dark sand #6b6142 at break-even, #b3261e at the worst loss, #1f6f4a at the best gain */
+  color: rgb(from var(--tone, rgb(247, 228, 99))
+    calc(107 + 72 * clamp(0, (99 - b) / 55, 1) - 76 * clamp(0, (b - 99) / 99, 1))
+    calc(97 - 59 * clamp(0, (99 - b) / 55, 1) + 14 * clamp(0, (b - 99) / 99, 1))
+    calc(66 - 36 * clamp(0, (99 - b) / 55, 1) + 8 * clamp(0, (b - 99) / 99, 1)));
+}
+.chip { border-radius: 0; background: #f8f7f4; border: 1px solid var(--line); color: var(--text); }
+.arrow, .final { color: var(--muted); }
+.pbar-track { border-radius: 0; background: #ece9e1; }
+.pbar-fill { border-radius: 0; background: var(--skin-navy); }
+.pbar-label, .path-months { color: var(--muted); }
+.pbar-label strong { color: var(--text); }
+.paths-foot { color: var(--muted); }
+.scale-key { color: var(--muted); }
+.scale-key i,
+:root[dir="rtl"] .scale-key i { border-radius: 0; }
+.scale-key i { background: linear-gradient(90deg, #b3261e, #d9cfae, #1f6f4a); }
+:root[dir="rtl"] .scale-key i { background: linear-gradient(270deg, #b3261e, #d9cfae, #1f6f4a); }
+
+/* ---------------------------------------------------------------------------
+   Tornado: lower figure navy, higher figure gold.
+   --------------------------------------------------------------------------- */
+.tor-name { color: var(--text); }
+.tor-range { color: var(--muted); }
+.tor-track { border-radius: 0; background: #f3f1ec; }
+.tor-axis { background: var(--skin-navy); opacity: 1; }
+.tor-bar { border-radius: 0; }
+.tor-bar.low { background: var(--skin-navy); }
+.tor-bar.high { background: var(--skin-gold); box-shadow: inset 0 0 0 1px var(--skin-gold-text); }
+.tor-vals { color: var(--muted); }
+.tor-vals .tv-low { color: var(--skin-navy); }
+.tor-vals .tv-high { color: var(--skin-gold-text); }
+.legend { color: var(--muted); }
+.legend i { border-radius: 0; }
+.legend span:first-child > i { background: var(--skin-navy) !important; }
+.legend span:last-child > i { background: var(--skin-gold) !important; box-shadow: inset 0 0 0 1px var(--skin-gold-text); }
+.empty { color: var(--muted); }
+
+/* ---------------------------------------------------------------------------
+   Tools
+   --------------------------------------------------------------------------- */
+.tool > p, .status { color: var(--muted); }
+.status[data-tone="bad"], .errors, .field-warn { color: #b3261e; }
+.status[data-tone="good"] { color: #1f6f4a; }
+.tool-label { color: var(--text); }
+
+/* ---------------------------------------------------------------------------
+   Inputs
+   --------------------------------------------------------------------------- */
+.inputs { scrollbar-color: var(--line-strong) transparent; }
+.group-note, .inputs-note, .field-hint { color: var(--muted); }
+.field { border-top: 1px solid var(--line); }
+.field-label { color: var(--text); }
+.num .unit { color: var(--muted); }
+
+.switch { color: var(--muted); }
+.switch input {
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--field-line);
+}
+.switch input::after { border-radius: 0; background: var(--muted); }
+.switch input:checked { background: var(--skin-navy); box-shadow: inset 0 0 0 1px var(--skin-navy); }
+.switch input:checked::after { background: #ffffff; }
+.switch:hover input { box-shadow: inset 0 0 0 1px var(--skin-navy), 0 0 0 2px var(--skin-gold); }
+
+.foot { color: var(--muted); }
+.foot p { border-top: 1px solid var(--line); }
+.foot p::before { content: ""; display: block; width: 40px; height: 2px; margin: -17px 0 15px; background: var(--skin-gold); }
+
+</style>
+</head>
+<body>
+<div id="site-top"><div class="sl-chrome sl-top" lang="en" dir="ltr"><header class="sl-header">
+<div class="sl-wrap sl-bar">
+<a class="sl-logo" href="/"><img src="/images/logo.png" alt="Sahwan Law, law firm in Bahrain since 1975" width="343" height="140"></a>
+<div class="sl-right">
+<nav class="sl-nav" aria-label="Main"><ul class="sl-links"><li><a class="sl-link" href="/">Home<span class="sl-ul" aria-hidden="true"></span></a></li><li><a class="sl-link" href="/#services">Services<span class="sl-ul" aria-hidden="true"></span></a></li><li><a class="sl-link" href="/#legacy">About<span class="sl-ul" aria-hidden="true"></span></a></li><li><a class="sl-link" href="/knowledge.html">Knowledge<span class="sl-ul" aria-hidden="true"></span></a></li><li><a class="sl-link" href="/tools/" aria-current="true">Tools<span class="sl-ul" aria-hidden="true"></span></a></li></ul></nav>
+<div class="sl-actions">
+<a class="sl-contact" href="/#contact">Contact</a>
+<a class="sl-lang" href="/ar/tools/settle-or-sue/" hreflang="ar" lang="ar" dir="rtl">العربية</a>
+<details class="sl-menu">
+<summary class="sl-menu-btn"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="sl-sr">Menu</span></summary>
+<nav class="sl-panel" aria-label="Main"><ul><li><a class="sl-mlink" href="/">Home</a></li><li><a class="sl-mlink" href="/#services">Services</a></li><li><a class="sl-mlink" href="/#legacy">About</a></li><li><a class="sl-mlink" href="/knowledge.html">Knowledge</a></li><li><a class="sl-mlink" href="/tools/" aria-current="true">Tools</a></li><li><a class="sl-mlink" href="/#contact">Contact</a></li></ul></nav>
+</details>
+</div></div></div></header><div class="sl-intro"><div class="sl-wrap"><p class="sl-intro-text">Enter the claim, your view of the chances at each stage of the courts, the costs still to be paid and the time each stage will take, and the calculator values the case in today's money, from first instance through appeal and cassation to collection. It then sets that value against the settlement offer, for the claimant or the defendant, and shows the range in which a settlement makes sense for both sides.</p><p class="sl-intro-note">The figures are an estimate from what you enter, not a forecast of what a court will decide.</p><p class="sl-intro-note sl-disclaimer">This tool is provided as is. You use it at your own risk, and our <a href="/terms/">Terms of Service</a> apply.</p></div></div></div></div>
+
+<header class="top">
+  <div class="brand">
+    <h1 data-i18n="title">Settle or sue</h1>
+    <p data-i18n="tagline">Is this settlement offer better than taking the case through the courts?</p>
+  </div>
+  <div class="toolbar">
+    <label class="inline" for="preset"><span data-i18n="presetLabel">Scenario</span>
+      <select class="select" id="preset"></select>
+    </label>
+    <button class="btn" type="button" id="undo" disabled>
+      <svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+      <span data-i18n="undo">Undo</span>
+    </button>
+    <button class="btn" type="button" id="reset"><span data-i18n="reset">Reset</span></button>
+    <button class="btn" type="button" id="lang" lang="ar">عربي</button>
+  </div>
+</header>
+
+<noscript><p class="load-error"><span>This calculator needs JavaScript. Turn it on and reload the page.</span><span lang="ar" dir="rtl">تحتاج هذه الحاسبة إلى تفعيل JavaScript في المتصفح، ففعّله ثم أعد تحميل الصفحة.</span></p></noscript>
+<p class="load-error" id="load-error" role="alert" hidden><span>The calculator could not load. Reload the page. If this message stays, the file engine.js is missing from the page’s folder or address.</span><span lang="ar" dir="rtl">تعذّر تحميل الحاسبة. أعد تحميل الصفحة، فإن بقيت هذه الرسالة فإن ملف engine.js غير موجود في مجلد الصفحة أو عنوانها.</span></p>
+
+<main class="layout">
+
+  <div class="results" id="results">
+    <a class="jump" href="#inputs" data-i18n="jump">Change the figures</a>
+
+    <!-- Hero: the settlement-zone picture -->
+    <section class="hero" aria-labelledby="walk-label">
+      <div class="hero-head">
+        <div class="sample-wrap" id="sample">
+          <p class="sample" data-i18n="sample">Sample figures — replace with your case</p>
+          <button class="btn btn-small" type="button" id="sample-mine" data-i18n="sampleMine">These are my figures</button>
+        </div>
+        <div class="seg" role="radiogroup" id="side-group" data-i18n-aria="viewAs" aria-label="View as">
+          <label><input type="radio" name="side" id="side-claimant" value="claimant"><span data-i18n="claimant">Claimant</span></label>
+          <label><input type="radio" name="side" id="side-defendant" value="defendant"><span data-i18n="defendant">Defendant</span></label>
+        </div>
+      </div>
+
+      <div class="hero-main">
+        <div class="walk">
+          <h2 class="walk-label" id="walk-label"></h2>
+          <p class="walk-value" id="walk-value"></p>
+          <p class="walk-sub" id="walk-sub"></p>
+        </div>
+        <p class="verdict" id="verdict"></p>
+        <p class="sr-only" id="verdict-live" aria-live="polite"></p>
+      </div>
+      <div class="leaves" id="leaves">
+        <p class="leaves-title" id="leaves-title" data-i18n="leavesTitle">What this leaves out:</p>
+        <ul id="leaves-list" aria-labelledby="leaves-title"></ul>
+      </div>
+
+      <div class="zone" id="zone">
+        <div class="zone-legend">
+          <div class="zl zl-floor" id="zl-floor">
+            <span class="zl-name"><i class="dot dot-floor" aria-hidden="true"></i><span id="zl-floor-name">Claimant’s expected value</span><span class="you-badge" data-i18n="you">You</span></span>
+            <span class="zl-val" id="zl-floor-val"></span>
+          </div>
+          <div class="zl zl-ceil" id="zl-ceil">
+            <span class="zl-name"><i class="dot dot-ceil" aria-hidden="true"></i><span id="zl-ceil-name">Defendant’s expected cost</span><span class="you-badge" data-i18n="you">You</span></span>
+            <span class="zl-val" id="zl-ceil-val"></span>
+          </div>
+        </div>
+        <div class="zone-rail">
+          <div class="offer-tag-row"><span class="offer-tag" id="offer-tag"></span></div>
+          <div class="zone-track" id="zone-track" role="img">
+            <div class="zone-heat" id="zone-heat"></div>
+            <div class="zone-band" id="zone-band"><span data-i18n="zoneShort">Zone of agreement</span></div>
+            <div class="zone-mid" id="zone-mid"></div>
+            <div class="mk mk-floor" id="mk-floor"></div>
+            <div class="mk mk-ceil" id="mk-ceil"></div>
+            <div class="mk-offer" id="mk-offer"></div>
+          </div>
+        </div>
+        <input class="range" type="range" id="offer-range" min="0" max="100000" step="100" data-i18n-aria="offerRange" aria-label="Offer on the settlement bar">
+        <div class="zone-rail"><div class="zone-ticks" id="zone-ticks" aria-hidden="true"></div></div>
+        <p class="zone-none" id="zone-none"></p>
+      </div>
+
+      <div class="offer-ctl" id="offer-ctl">
+        <label for="offer-amount" data-i18n="offerSlider">Settlement offer</label>
+        <div class="num">
+          <input type="text" id="offer-amount" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="offer-amount-warn">
+          <span class="unit unit-money">BHD</span>
+        </div>
+        <p class="field-warn" id="offer-amount-warn" aria-live="polite"></p>
+      </div>
+
+      <p class="why" id="why"></p>
+
+      <dl class="stats">
+        <div class="stat"><dt data-i18n="statZone">Zone of agreement</dt><dd id="stat-zone"></dd></div>
+        <div class="stat"><dt data-i18n="statWin">Claimant finally wins</dt><dd id="stat-win"></dd></div>
+        <div class="stat" id="tile-worse"><dt data-i18n="statWorse">Chance court ends worse than this offer</dt><dd id="stat-worse"></dd></div>
+        <div class="stat" id="tile-negative"><dt data-i18n="statNegative">Chance of ending out of pocket</dt><dd id="stat-negative"></dd></div>
+        <div class="stat"><dt data-i18n="statMonths">Expected time to final judgment</dt><dd id="stat-months"></dd></div>
+        <div class="stat"><dt data-i18n="statCosts">Your expected costs</dt><dd id="stat-costs"></dd></div>
+      </dl>
+    </section>
+
+    <!-- Outcome paths -->
+    <section class="panel" aria-labelledby="paths-title">
+      <div class="panel-head">
+        <h2 id="paths-title" data-i18n="pathsTitle">Outcome paths</h2>
+        <div class="scale-key"><span data-i18n="scaleLoss">Loss</span><i aria-hidden="true"></i><span data-i18n="scaleGain">Gain</span></div>
+      </div>
+      <p class="panel-sub" id="paths-sub" style="color:var(--muted);font-size:15px;margin:-6px 0 16px"></p>
+      <ol class="paths" id="paths"></ol>
+      <p class="paths-foot" id="paths-foot"></p>
+    </section>
+
+    <!-- Sensitivity -->
+    <section class="panel" aria-labelledby="sens-title">
+      <div class="panel-head">
+        <h2 id="sens-title" data-i18n="sensTitle">Your judgment calls, ranked by effect</h2>
+        <div class="legend">
+          <span><i style="background:var(--scale-blue)" aria-hidden="true"></i><span data-i18n="sensLow">Lower figure</span></span>
+          <span><i style="background:var(--scale-teal)" aria-hidden="true"></i><span data-i18n="sensHigh">Higher figure</span></span>
+        </div>
+      </div>
+      <p id="sens-sub" style="color:var(--muted);font-size:15px;margin:-6px 0 18px"></p>
+      <div class="tornado" id="tornado"></div>
+    </section>
+
+    <!-- Tools -->
+    <section class="panel" aria-labelledby="tools-title">
+      <div class="panel-head"><h2 id="tools-title" data-i18n="toolsTitle">Keep and share</h2></div>
+      <div class="tools">
+        <div class="tool">
+          <h3 data-i18n="summaryTitle">Summary for an email or note</h3>
+          <p data-i18n="summaryHint">Plain text in the current language.</p>
+          <div class="row"><button class="btn btn-primary" type="button" id="copy-summary" data-i18n="copySummary">Copy summary</button></div>
+          <p class="status" id="summary-status" aria-live="polite"></p>
+          <textarea class="code plain" id="summary-text" rows="10" readonly hidden data-i18n-aria="summaryTitle" aria-label="Summary"></textarea>
+        </div>
+
+        <div class="tool">
+          <h3 data-i18n="savedTitle">Saved scenarios</h3>
+          <p data-i18n="savedHint">Kept in this browser only.</p>
+          <label class="tool-label" for="scn-name" data-i18n="scnName">Scenario name</label>
+          <div class="row">
+            <input class="text-field" type="text" id="scn-name" maxlength="80" autocomplete="off">
+            <button class="btn" type="button" id="scn-save" data-i18n="save">Save</button>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <select class="select" id="scn-list" data-i18n-aria="savedTitle" aria-label="Saved scenarios"></select>
+            <button class="btn" type="button" id="scn-load" data-i18n="load">Load</button>
+            <button class="btn" type="button" id="scn-delete" data-i18n="delete">Delete</button>
+          </div>
+          <p class="status" id="scn-status" aria-live="polite"></p>
+        </div>
+
+        <div class="tool" style="grid-column:1/-1">
+          <h3 data-i18n="storageTitle">Kept in this browser</h3>
+          <p data-i18n="storageNote">The figures and scenario names you enter are kept in this browser only.</p>
+          <div class="row"><button class="btn" type="button" id="forget" data-i18n="forget">Forget everything</button></div>
+          <p class="status" id="forget-status" aria-live="polite"></p>
+        </div>
+
+        <div class="tool" style="grid-column:1/-1">
+          <h3 data-i18n="ioTitle">Export or import</h3>
+          <p data-i18n="ioHint">The figures as JSON. Paste a scenario here and press Import.</p>
+          <div class="row">
+            <button class="btn" type="button" id="io-export" data-i18n="ioExport">Show current figures</button>
+            <button class="btn" type="button" id="io-copy" data-i18n="copy">Copy</button>
+            <button class="btn btn-primary" type="button" id="io-import" data-i18n="ioImport">Import</button>
+          </div>
+          <textarea class="code" id="io-json" rows="8" spellcheck="false" data-i18n-aria="ioTitle" aria-label="Scenario JSON"></textarea>
+          <p class="status" id="io-status" aria-live="polite"></p>
+          <ul class="errors" id="io-errors"></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Inputs: groups are rendered from the GROUPS array below -->
+  <aside class="inputs" id="inputs" aria-labelledby="inputs-title">
+    <h2 class="inputs-title" id="inputs-title" data-i18n="inputsTitle">The figures</h2>
+    <p class="inputs-note" id="inputs-note" data-i18n="inputsNote">Enter the case as it stands today: costs still to be paid and time still to run. Leave out what is already spent.</p>
+    <div id="groups" style="display:grid;gap:14px"></div>
+  </aside>
+
+</main>
+
+<footer class="foot"><p data-i18n="footnote">Estimates from the figures entered, not legal advice. The model is simplified: a review court upholds or reverses, remands are not modelled, and costs recovery is a flat percentage.</p></footer>
+<div id="site-bottom"><div class="sl-chrome sl-bottom" lang="en" dir="ltr"><section class="sl-cta" aria-labelledby="sl-cta-title"><div class="sl-wrap sl-cta-row"><h2 class="sl-cta-title" id="sl-cta-title">Talk to us about your case</h2><a class="sl-btn" href="/#contact">Contact us</a></div></section><footer class="sl-footer"><div class="sl-wrap"><div class="sl-foot-row"><div class="sl-foot-brand"><img class="sl-foot-logo" src="/images/logo.png" alt="Sahwan Law" width="343" height="140"><p class="sl-foot-tag">Established 1975 • Manama, Bahrain</p></div><nav class="sl-foot-nav" aria-label="Footer"><a href="/">Home</a><a href="/#services">Services</a><a href="/sijilat/">Sijilat</a><a href="/#contact">Contact</a></nav></div><p class="sl-copy">© 2025 Salman A. Sahwan Attorneys &amp; Legal Consultants. All rights reserved.</p></div></footer></div><script>
+(function () {
+  "use strict";
+  var TITLE = "Settle or sue | Sahwan Law";
+  var FONTS = "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600;700&display=swap";
+  if (FONTS) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = FONTS; document.head.appendChild(l); }
+  function keep() { if (document.title !== TITLE) document.title = TITLE; }
+  keep();
+  if (window.MutationObserver) new MutationObserver(keep).observe(document.head, { childList: true, subtree: true, characterData: true });
+  var menus = document.querySelectorAll(".sl-chrome details.sl-menu");
+  Array.prototype.forEach.call(menus, function (d) {
+    var s = d.querySelector("summary");
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.open) { d.open = false; s.focus(); } });
+    d.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) d.open = false; });
+    document.addEventListener("click", function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  });
+})();
+</script></div>
+
+<script src="/tools/settle-or-sue/engine.js"></script>
+<script>
+'use strict';
+{
+  // The font stylesheet is added here rather than in <head>: a stylesheet added by script blocks
+  // neither drawing nor scripts, so a slow or silently blocked font server never holds the page up.
+  document.head.appendChild(el('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;500;700&display=swap' }));
+
+  // Framed (an iframe, perhaps sandboxed): say so on <html>. A cross-origin top that cannot be
+  // read counts as framed.
+  try {
+    if (window.self !== window.top) document.documentElement.setAttribute('data-embedded', '');
+  } catch (e) {
+    document.documentElement.setAttribute('data-embedded', '');
+  }
+
+  // Missing when engine.js could not be loaded (for example a page address without its folder):
+  // the start-up at the end then shows #load-error instead of an empty calculator.
+  const Engine = self.SettleEngine;
+
+  // -------------------------------------------------------------------------
+  // Words. Every label, hint, chip, verdict and the summary, in both languages.
+  // -------------------------------------------------------------------------
+  const I18N = {
+    en: {
+      title: 'Settle or sue',
+      tagline: 'Is this settlement offer better than taking the case through the courts?',
+      presetLabel: 'Scenario',
+      undo: 'Undo',
+      reset: 'Reset',
+      langButton: 'عربي',
+      jump: 'Change the figures ↓',
+      sample: 'Sample figures — replace with your case',
+      sampleMine: 'These are my figures',
+      viewAs: 'View as',
+      claimant: 'Claimant',
+      defendant: 'Defendant',
+      claimantLower: 'claimant',
+      defendantLower: 'defendant',
+      you: 'You',
+      'preset.balanced': 'Contract dispute, evenly balanced',
+      'preset.debt': 'Debt claim, weak debtor',
+      'preset.defence': 'Defending a damages claim',
+
+      walkLabelClaimant: 'Expected value of going to court',
+      walkLabelDefendant: 'Expected cost of going to court',
+      walkSubClaimant: 'This is an average over every outcome listed below, in today’s money after costs, delay, the chance of losing and the risk of not collecting; it is not a guaranteed minimum.',
+      walkSubDefendant: 'This is an average over every outcome listed below, in today’s money and with your own costs; it is not the most that court can cost you.',
+      lossSentence: 'On these figures the claim is expected to lose money: about {x}.',
+
+      verdictClaimantGood: 'This offer beats the expected value of going to court by {x} in today’s money.',
+      verdictClaimantBad: 'The expected value of going to court is {x} more than this offer, in today’s money.',
+      verdictDefendantGood: 'Paying this offer costs {x} less than the expected cost of going to court, in today’s money.',
+      verdictDefendantBad: 'The expected cost of going to court is {x} less than paying this offer, in today’s money.',
+      verdictClose: 'Too close to call: this offer and the expected value of going to court are within 2% of each other.',
+      verdictCloseDefendant: 'Too close to call: this offer and the expected cost of going to court are within 2% of each other.',
+      verdictNone: 'No offer entered. On average, going to court is worth {x} to you in today’s money.',
+      verdictNoneDefendant: 'No offer entered. On average, going to court is expected to cost you {x} in today’s money.',
+
+      floorName: 'Claimant’s expected value',
+      ceilName: 'Defendant’s expected cost',
+      onYourFigures: '{x}, on your figures',
+      zoneShort: 'Zone of agreement',
+      offerSlider: 'Settlement offer',
+      offerRange: 'Offer on the settlement bar',
+      offerAmount: 'Offer amount',
+      offerTag: 'Offer {x}',
+      offerNone: 'No offer',
+      trackLabel: 'Settlement bar: claimant’s expected value {a}, defendant’s expected cost {b}, offer {c}.',
+      zoneNone: 'There is no zone of agreement: the defendant should pay nothing.',
+      whyZone: 'The zone exists because settling saves both sides the litigation and collection cost of going on: {x} in today’s money between them.',
+      whyZoneBelowZero: 'Settling saves both sides the litigation and collection cost of going on: {x} in today’s money between them. The zone is narrower than that: the claimant’s expected value is below zero, because on these figures the claim costs it more than it is expected to bring in, so the zone shown starts at zero.',
+      whyNone: 'The defendant expects to come out ahead in court, so on these figures there is nothing it should pay to settle.',
+      whyOther: 'The other side may read the case differently: if each side is more hopeful than these figures by enough, the zone disappears.',
+      leavesTitle: 'What this leaves out:',
+      'leave.later': 'settling later, at another stage',
+      'leave.instalments': 'payment by instalments',
+      'leave.counterclaim': 'a counterclaim',
+      'leave.interim': 'interim measures',
+      'leave.uncollectable': 'a judgment that cannot be collected at all',
+      'leave.relationship': 'the value of the relationship or of a precedent',
+
+      statZone: 'Zone of agreement',
+      statWin: 'Claimant finally wins',
+      statMonths: 'Expected time to final judgment',
+      statCosts: 'Your expected costs',
+      statWorse: 'Chance court ends worse than this offer',
+      statNegative: 'Chance of ending out of pocket',
+      statZoneMid: 'Halfway point {x}, not a recommendation',
+      statNoZone: 'None',
+      statWinSub: 'Counting every appeal that is made',
+      statMonthsSub: 'Weighted by chance',
+      statCostsSub: 'Lawyers, court, experts and collection, not discounted',
+      statCostsSubDefendant: 'Lawyers, court and experts, not discounted',
+      statWorseSubClaimant: 'Outcomes where court brings you less than the offer',
+      statWorseSubDefendant: 'Outcomes where court costs you more than the offer',
+      statNegativeSub: 'Outcomes where court costs you more than it brings in',
+
+      pathsTitle: 'Outcome paths',
+      pathsSub: 'Every outcome in this model, most likely first. Net figures are the {side}’s, in today’s money.',
+      pathsFoot: 'Spread across outcomes (standard deviation): {x}.',
+      scaleLoss: 'Loss',
+      scaleGain: 'Gain',
+      chance: '{x} chance',
+      finalClaimant: 'Final: the claimant wins',
+      finalDefendant: 'Final: the defendant wins',
+      arrow: '→',
+      'step.W1': 'Claimant wins at first instance',
+      'step.L1': 'Claimant loses at first instance',
+      'step.A0': 'No appeal',
+      'step.AU': '{who} appeals, judgment upheld',
+      'step.AR': '{who} appeals, judgment reversed',
+      'step.C0': 'No cassation',
+      'step.CU': '{who} goes to cassation, judgment upheld',
+      'step.CR': '{who} goes to cassation, judgment reversed',
+
+      sensTitle: 'Your judgment calls, ranked by effect',
+      sensSub: 'Each bar moves one of your own estimates and holds the rest, the one with the largest effect first. The line is your expected value of going to court, {x}.',
+      sensSubDefendant: 'Each bar moves one of your own estimates and holds the rest, the one with the largest effect first. The line is your expected cost of going to court, {x}.',
+      sensAt: 'At {v}:',
+      sensLow: 'Lower figure',
+      sensHigh: 'Higher figure',
+      sensEmpty: 'No single figure moves the result on these inputs.',
+      'sens.first.pWin': 'Claimant wins at first instance',
+      'sens.appeal.pC': 'Claimant appeals a loss',
+      'sens.appeal.pD': 'Defendant appeals a loss',
+      'sens.appeal.pReverseC': 'Claimant’s appeal succeeds',
+      'sens.appeal.pReverseD': 'Defendant’s appeal succeeds',
+      'sens.cassation.pC': 'Claimant goes to cassation',
+      'sens.cassation.pD': 'Defendant goes to cassation',
+      'sens.cassation.pReverseC': 'Claimant’s cassation challenge succeeds',
+      'sens.cassation.pReverseD': 'Defendant’s cassation challenge succeeds',
+      'sens.awardPct': 'Expected award',
+      'sens.collect.ratePct': 'Share recovered',
+      'sens.interestPct': 'Interest',
+      'sens.shiftPct': 'Costs recovered',
+      'sens.collect.costPct': 'Collection cost',
+      'sens.discountPct': 'Discount rate',
+      'sens.first.months': 'Time at first instance',
+      'sens.appeal.months': 'Time on appeal',
+      'sens.cassation.months': 'Time at cassation',
+      'sens.collect.months': 'Time to collect',
+      'sens.first.costC': 'Your first-instance costs',
+      'sens.first.costD': 'Your first-instance costs',
+
+      inputsTitle: 'The figures',
+      inputsNote: 'Enter the case as it stands today: costs still to be paid and time still to run. Leave out what is already spent.',
+      'group.claim': 'The claim',
+      'group.first': 'First instance',
+      'group.appeal': 'Appeal',
+      'group.cassation': 'Cassation',
+      'group.collect': 'Collection',
+      'group.money': 'Money',
+      'group.offer': 'The offer',
+      includeStage: 'Include',
+      offerOn: 'On the table',
+      'switch.appeal': 'Include the appeal',
+      'switch.cassation': 'Include cassation',
+      'switch.offer': 'Offer on the table',
+      cassationNote: 'Turn on the appeal to model cassation.',
+      offerNote: 'You can also drag the marker under the settlement bar.',
+
+      'field.currency': 'Currency',
+      'hint.currency': 'For display only. Amounts are not converted.',
+      'field.claim': 'Amount claimed',
+      'hint.claim': 'The principal sought.',
+      'field.awardPct': 'Expected award',
+      'hint.awardPct': 'Share of the claim awarded if the claimant finally wins.',
+      'field.interestPct': 'Interest',
+      'hint.interestPct': 'Simple interest on the award, counted from today to the final judgment, or on until payment when the switch below is on.',
+      'field.interestToPayment': 'Interest runs until payment',
+      'hint.interestToPayment': 'On: interest runs on through collection until the money is paid. Off: it stops at the final judgment.',
+      'field.first.pWin': 'Claimant wins',
+      'hint.first.pWin': 'Chance the claimant wins at first instance.',
+      'field.first.months': 'Duration',
+      'hint.first.months': 'Time still to run until the first-instance judgment.',
+      'field.costC': 'Claimant’s costs',
+      'hint.costC': 'Lawyer, court fees and experts still to be paid for this stage. Leave out what is already spent.',
+      'field.costD': 'Defendant’s costs',
+      'hint.costD': 'Lawyer, court fees and experts still to be paid for this stage. Leave out what is already spent.',
+      'field.appeal.pC': 'Claimant appeals a loss',
+      'hint.appeal.pC': 'Chance the claimant appeals if it lost at first instance.',
+      'field.appeal.pD': 'Defendant appeals a loss',
+      'hint.appeal.pD': 'Chance the defendant appeals if it lost at first instance.',
+      'field.appeal.pReverseC': 'Reversed when the claimant challenges',
+      'hint.appeal.pReverseC': 'Chance the appeal court overturns the judgment when the claimant is the one appealing; otherwise it is upheld.',
+      'field.appeal.pReverseD': 'Reversed when the defendant challenges',
+      'hint.appeal.pReverseD': 'Chance the appeal court overturns the judgment when the defendant is the one appealing; otherwise it is upheld.',
+      'field.appeal.months': 'Duration',
+      'hint.appeal.months': 'Time still to run until the appeal judgment, counted from the first-instance judgment.',
+      'field.cassation.pC': 'Claimant goes to cassation',
+      'hint.cassation.pC': 'Chance the claimant challenges an appeal judgment it lost.',
+      'field.cassation.pD': 'Defendant goes to cassation',
+      'hint.cassation.pD': 'Chance the defendant challenges an appeal judgment it lost.',
+      'field.cassation.pReverseC': 'Reversed when the claimant challenges',
+      'hint.cassation.pReverseC': 'Chance the Court of Cassation overturns the appeal judgment when the claimant is the one challenging it; otherwise it stands.',
+      'field.cassation.pReverseD': 'Reversed when the defendant challenges',
+      'hint.cassation.pReverseD': 'Chance the Court of Cassation overturns the appeal judgment when the defendant is the one challenging it; otherwise it stands.',
+      'field.cassation.months': 'Duration',
+      'hint.cassation.months': 'Time still to run until the cassation judgment, counted from the appeal judgment.',
+      'field.collect.ratePct': 'Share recovered',
+      'hint.collect.ratePct': 'Share of the judgment debt actually collected.',
+      'field.collect.months': 'Time to collect',
+      'hint.collect.months': 'Time still to run from the final judgment until the money is received.',
+      'field.collect.costPct': 'Collection cost',
+      'hint.collect.costPct': 'Enforcement fees as a share of what is recovered.',
+      'field.collect.fixed': 'Fixed enforcement cost',
+      'hint.collect.fixed': 'Paid by the claimant when enforcement opens.',
+      'field.shiftPct': 'Costs recovered',
+      'hint.shiftPct': 'Share of the winner’s own costs the loser is ordered to pay.',
+      'field.discountPct': 'Discount rate',
+      'hint.discountPct': 'What waiting costs: money today against money later.',
+      'field.offer': 'Offer amount',
+      'hint.offer': 'Paid by the defendant to the claimant now.',
+      ownChoice: 'This one is your own choice: set it to 100 or 0 to see each course.',
+
+      unitPct: '%',
+      unitPctYear: '% a year',
+      unitMonths: 'months',
+      unitPctRecovered: '% of recovery',
+      warnPct: 'Kept between 0 and 100.',
+      warnNeg: 'Cannot be below zero.',
+      warnMax: 'The most this field takes is {x}.',
+      warnEmpty: 'Enter a number.',
+      warnBad: 'This is not a number, so the figures still use {x}.',
+
+      toolsTitle: 'Keep and share',
+      summaryTitle: 'Summary for an email or note',
+      summaryHint: 'Plain text in the current language.',
+      copySummary: 'Copy summary',
+      copied: 'Copied to the clipboard.',
+      copyBlocked: 'Copying was blocked. Select the text below and copy it.',
+      savedTitle: 'Saved scenarios',
+      savedHint: 'Kept in this browser only.',
+      scnName: 'Scenario name',
+      save: 'Save',
+      load: 'Load',
+      delete: 'Delete',
+      noSaved: 'No saved scenarios yet',
+      savedOk: 'Saved “{x}”.',
+      loadedOk: 'Loaded “{x}”.',
+      deletedOk: 'Deleted “{x}”.',
+      needName: 'Give the scenario a name first.',
+      noStorage: 'Saving is not available in this browser.',
+      storageTitle: 'Kept in this browser',
+      storageNote: 'The figures and scenario names you enter are kept in this browser only.',
+      forget: 'Forget everything',
+      forgetConfirm: 'Press again to forget everything',
+      forgetArmed: 'This removes the figures, saved scenarios and language choice kept in this browser, and goes back to the sample figures.',
+      forgotten: 'Everything this page kept in this browser has been removed.',
+      ioTitle: 'Export or import',
+      ioHint: 'The figures as JSON. Paste a scenario here and press Import.',
+      ioExport: 'Show current figures',
+      copy: 'Copy',
+      ioImport: 'Import',
+      ioBadJson: 'That is not valid JSON, so nothing was changed.',
+      ioNotScenario: 'That JSON is not a Settle or sue scenario, so nothing was changed.',
+      ioOk: 'Imported.',
+      ioAdjusted: 'Imported. Check these figures:',
+      ioMissingList: 'Not in the JSON, so the sample figure was used: {f}.',
+      listSep: ', ',
+      valueOn: 'included',
+      valueOff: 'not included',
+      yes: 'yes',
+      no: 'no',
+      ioCopied: 'Copied the JSON.',
+      ioCopyBlocked: 'Copying was blocked. The JSON is selected: copy it from the box.',
+      errClamped: '{f}: brought into range',
+      errDefaulted: '{f}: missing or not valid, so the default was used',
+
+      summaryHead: 'Settle or sue: {side} view',
+      sumDate: 'Prepared on {d}',
+      sumSample: 'These are the sample figures, not those of a real case.',
+      sumNotIncluded: '{g}: not included',
+      sumResults: 'Results',
+      sumAverages: 'Both figures are averages over every outcome, in today’s money, not guaranteed amounts.',
+      sumNegative: 'Chance the claimant ends out of pocket: {x}',
+      sumCosts: 'Your expected costs: {x}',
+      sumWorse: 'Chance court ends worse for you than this offer: {x}',
+      sumZone: 'Zone of agreement: {a} to {b}',
+      sumNoZone: 'Zone of agreement: none',
+      sumWin: 'Chance the claimant finally wins: {x}',
+      sumMonths: 'Expected time to final judgment: {x}',
+      sumOffer: 'Offer: {x}. {v}',
+      sumNoOffer: 'Offer: none entered.',
+      sumLikely: 'Most likely outcome ({p}): {x}',
+      sumMoves: 'Your judgment call that moves the result most: {x}.',
+      sumClosing: 'An estimate on the figures above. It is not a forecast of what the court will decide.',
+      footnote: 'Estimates from the figures entered, not legal advice. The model is simplified: a review court upholds or reverses, remands are not modelled, and costs recovery is a flat percentage.'
+    },
+
+    ar: {
+      title: 'التسوية أم التقاضي',
+      tagline: 'هل عرض التسوية هذا أفضل من السير في الدعوى أمام المحاكم؟',
+      presetLabel: 'السيناريو',
+      undo: 'تراجع',
+      reset: 'إعادة الضبط',
+      langButton: 'English',
+      jump: 'تعديل الأرقام ↓',
+      sample: 'أرقام توضيحية — استبدلها بأرقام دعواك',
+      sampleMine: 'هذه أرقامي',
+      viewAs: 'منظور الطرف',
+      claimant: 'المدعي',
+      defendant: 'المدعى عليه',
+      claimantLower: 'المدعي',
+      defendantLower: 'المدعى عليه',
+      you: 'أنت',
+      'preset.balanced': 'نزاع تعاقدي متقارب الفرص',
+      'preset.debt': 'مطالبة بدين على مدين ضعيف الملاءة',
+      'preset.defence': 'الدفاع في دعوى تعويض',
+
+      walkLabelClaimant: 'القيمة المتوقعة للسير في الدعوى',
+      walkLabelDefendant: 'الكلفة المتوقعة للسير في الدعوى',
+      walkSubClaimant: 'هذا الرقم متوسط لجميع مسارات الدعوى المبيّنة أدناه بالقيمة الحالية، بعد احتساب المصاريف وطول أمد التقاضي واحتمال خسارتها ومخاطر تعذّر التحصيل، وليس حدًا أدنى مضمونًا.',
+      walkSubDefendant: 'هذا الرقم متوسط لجميع مسارات الدعوى المبيّنة أدناه بالقيمة الحالية، بما في ذلك مصاريفك، وليس أقصى ما قد تكلّفك إياه الدعوى.',
+      lossSentence: 'وفق هذه الأرقام يُتوقع أن تعود الدعوى على المدعي بخسارة: نحو {x}.',
+
+      verdictClaimantGood: 'يزيد هذا العرض على القيمة المتوقعة للسير في الدعوى بمبلغ {x} بالقيمة الحالية.',
+      verdictClaimantBad: 'تزيد القيمة المتوقعة للسير في الدعوى على هذا العرض بمبلغ {x} بالقيمة الحالية.',
+      verdictDefendantGood: 'دفع هذا العرض أقل من الكلفة المتوقعة للسير في الدعوى بمبلغ {x} بالقيمة الحالية.',
+      verdictDefendantBad: 'الكلفة المتوقعة للسير في الدعوى أقل من دفع هذا العرض بمبلغ {x} بالقيمة الحالية.',
+      verdictClose: 'النتيجة أقرب من أن تُرجَّح: لا يتجاوز الفرق بين هذا العرض والقيمة المتوقعة للسير في الدعوى 2%.',
+      verdictCloseDefendant: 'النتيجة أقرب من أن تُرجَّح: لا يتجاوز الفرق بين هذا العرض والكلفة المتوقعة للسير في الدعوى 2%.',
+      verdictNone: 'لم يُدخَل عرض تسوية. تبلغ القيمة المتوقعة للسير في الدعوى بالنسبة إليك {x} بالقيمة الحالية.',
+      verdictNoneDefendant: 'لم يُدخَل عرض تسوية. تبلغ الكلفة المتوقعة للسير في الدعوى عليك {x} بالقيمة الحالية.',
+
+      floorName: 'القيمة المتوقعة للمدعي',
+      ceilName: 'الكلفة المتوقعة على المدعى عليه',
+      onYourFigures: '{x}، وفق أرقامك',
+      zoneShort: 'منطقة الاتفاق',
+      offerSlider: 'عرض التسوية',
+      offerRange: 'العرض على شريط التسوية',
+      offerAmount: 'مبلغ العرض',
+      offerTag: 'العرض {x}',
+      offerNone: 'لا يوجد عرض',
+      trackLabel: 'شريط التسوية: القيمة المتوقعة للمدعي {a}، والكلفة المتوقعة على المدعى عليه {b}، والعرض {c}.',
+      zoneNone: 'لا توجد منطقة اتفاق: لا ينبغي للمدعى عليه أن يدفع شيئًا.',
+      whyZone: 'تنشأ منطقة الاتفاق لأن التسوية توفّر على الطرفين مصاريف التقاضي والتنفيذ والتحصيل، ومجموعها عليهما {x} بالقيمة الحالية.',
+      whyZoneBelowZero: 'توفّر التسوية على الطرفين مصاريف التقاضي والتنفيذ والتحصيل، ومجموعها عليهما {x} بالقيمة الحالية. غير أن منطقة الاتفاق أضيق من ذلك: فالقيمة المتوقعة للمدعي دون الصفر، لأن الدعوى وفق هذه الأرقام تكلّفه أكثر مما يُتوقع أن تعود به عليه، ولذلك تبدأ المنطقة المعروضة من الصفر.',
+      whyNone: 'يتوقع المدعى عليه أن يخرج من الدعوى رابحًا، فلا مسوّغ وفق هذه الأرقام لأن يدفع شيئًا مقابل التسوية.',
+      whyOther: 'وقد يقدّر الطرف الآخر الدعوى تقديرًا مختلفًا، فإذا كان كل من الطرفين أكثر تفاؤلًا مما تفترضه هذه الأرقام بقدر كافٍ، زالت منطقة الاتفاق.',
+      leavesTitle: 'ما لا يحتسبه هذا التقدير:',
+      'leave.later': 'التسوية في مرحلة لاحقة من الدعوى',
+      'leave.instalments': 'السداد على أقساط',
+      'leave.counterclaim': 'الدعوى المتقابلة',
+      'leave.interim': 'الإجراءات الوقتية والتحفظية',
+      'leave.uncollectable': 'حكم يتعذّر تنفيذه كليًا',
+      'leave.relationship': 'قيمة العلاقة بين الطرفين أو قيمة السابقة القضائية',
+
+      statZone: 'منطقة الاتفاق',
+      statWin: 'احتمال صدور آخر حكم في الدعوى لصالح المدعي',
+      statMonths: 'المدة المتوقعة حتى آخر حكم في الدعوى',
+      statCosts: 'مصاريفك المتوقعة',
+      statWorse: 'احتمال أن تنتهي الدعوى بأسوأ من هذا العرض',
+      statNegative: 'احتمال الخروج من الدعوى بخسارة',
+      statZoneMid: 'نقطة المنتصف {x}، وهي ليست توصية',
+      statNoZone: 'لا توجد',
+      statWinSub: 'مع احتساب كل طعن يُقدَّم',
+      statMonthsSub: 'مرجّحة بالاحتمالات',
+      statCostsSub: 'أتعاب المحاماة والرسوم القضائية وأتعاب الخبرة ومصاريف التحصيل، بالقيمة الاسمية',
+      statCostsSubDefendant: 'أتعاب المحاماة والرسوم القضائية وأتعاب الخبرة، بالقيمة الاسمية',
+      statWorseSubClaimant: 'المسارات التي يقلّ فيها ما تعود به الدعوى عليك عن العرض',
+      statWorseSubDefendant: 'المسارات التي تكلّفك فيها الدعوى أكثر من العرض',
+      statNegativeSub: 'المسارات التي تزيد فيها كلفة الدعوى عليك على ما تعود به',
+
+      pathsTitle: 'مسارات الدعوى',
+      pathsSub: 'كل مسار يحتسبه هذا النموذج، الأرجح أولًا. الصافي محسوب من جهة {side} بالقيمة الحالية.',
+      pathsFoot: 'تفاوت النتائج بين المسارات (الانحراف المعياري): {x}.',
+      scaleLoss: 'خسارة',
+      scaleGain: 'ربح',
+      chance: 'احتمال {x}',
+      finalClaimant: 'النتيجة النهائية: يكسب المدعي',
+      finalDefendant: 'النتيجة النهائية: يكسب المدعى عليه',
+      arrow: '←',
+      'step.W1': 'الحكم لصالح المدعي أمام محكمة أول درجة',
+      'step.L1': 'رفض الدعوى أمام محكمة أول درجة',
+      'step.A0': 'لا استئناف',
+      'step.AU': 'يستأنف {who} ويُؤيَّد الحكم',
+      'step.AR': 'يستأنف {who} ويُلغى الحكم',
+      'step.C0': 'لا طعن بالتمييز',
+      'step.CU': 'يطعن {who} بالتمييز ويُرفض الطعن',
+      'step.CR': 'يطعن {who} بالتمييز ويُنقض الحكم',
+
+      sensTitle: 'تقديراتك مرتّبةً بحسب أثرها في النتيجة',
+      sensSub: 'يغيّر كل شريط تقديرًا واحدًا من تقديراتك مع تثبيت بقية الأرقام، والأكثر أثرًا في النتيجة أولًا. الخط الأوسط هو القيمة المتوقعة للسير في الدعوى بالنسبة إليك: {x}.',
+      sensSubDefendant: 'يغيّر كل شريط تقديرًا واحدًا من تقديراتك مع تثبيت بقية الأرقام، والأكثر أثرًا في النتيجة أولًا. الخط الأوسط هو الكلفة المتوقعة للسير في الدعوى عليك: {x}.',
+      sensAt: 'عند {v}:',
+      sensLow: 'رقم أدنى',
+      sensHigh: 'رقم أعلى',
+      sensEmpty: 'لا يوجد رقم منفرد يغيّر النتيجة وفق هذه المدخلات.',
+      'sens.first.pWin': 'كسب المدعي أمام أول درجة',
+      'sens.appeal.pC': 'استئناف المدعي إذا خسر',
+      'sens.appeal.pD': 'استئناف المدعى عليه إذا خسر',
+      'sens.appeal.pReverseC': 'نجاح استئناف المدعي',
+      'sens.appeal.pReverseD': 'نجاح استئناف المدعى عليه',
+      'sens.cassation.pC': 'طعن المدعي بالتمييز',
+      'sens.cassation.pD': 'طعن المدعى عليه بالتمييز',
+      'sens.cassation.pReverseC': 'نجاح طعن المدعي بالتمييز',
+      'sens.cassation.pReverseD': 'نجاح طعن المدعى عليه بالتمييز',
+      'sens.awardPct': 'المبلغ المتوقع الحكم به',
+      'sens.collect.ratePct': 'نسبة التحصيل',
+      'sens.interestPct': 'الفوائد التأخيرية',
+      'sens.shiftPct': 'المصروفات المستردة',
+      'sens.collect.costPct': 'مصاريف التحصيل',
+      'sens.discountPct': 'معدل الخصم',
+      'sens.first.months': 'مدة أول درجة',
+      'sens.appeal.months': 'مدة الاستئناف',
+      'sens.cassation.months': 'مدة التمييز',
+      'sens.collect.months': 'مدة التحصيل',
+      'sens.first.costC': 'مصاريفك أمام أول درجة',
+      'sens.first.costD': 'مصاريفك أمام أول درجة',
+
+      inputsTitle: 'الأرقام',
+      inputsNote: 'أدخل الدعوى على حالها اليوم: المصاريف التي لم تُدفع بعد والمدد المتبقية، دون ما سبق إنفاقه.',
+      'group.claim': 'المطالبة',
+      'group.first': 'أول درجة',
+      'group.appeal': 'الاستئناف',
+      'group.cassation': 'التمييز',
+      'group.collect': 'التنفيذ والتحصيل',
+      'group.money': 'استرداد المصروفات ومعدل الخصم',
+      'group.offer': 'عرض التسوية',
+      includeStage: 'احتساب المرحلة',
+      offerOn: 'يوجد عرض',
+      'switch.appeal': 'احتساب المرحلة: الاستئناف',
+      'switch.cassation': 'احتساب المرحلة: التمييز',
+      'switch.offer': 'يوجد عرض تسوية',
+      cassationNote: 'فعّل مرحلة الاستئناف لاحتساب الطعن بالتمييز.',
+      offerNote: 'يمكنك أيضًا تحريك المؤشر أسفل شريط التسوية.',
+
+      'field.currency': 'العملة',
+      'hint.currency': 'للعرض فقط، ولا تُحوَّل المبالغ.',
+      'field.claim': 'المبلغ المطالب به',
+      'hint.claim': 'أصل المبلغ محل المطالبة.',
+      'field.awardPct': 'المبلغ المتوقع الحكم به',
+      'hint.awardPct': 'نسبة ما يُحكم به من المطالبة إذا صدر آخر حكم في الدعوى لصالح المدعي.',
+      'field.interestPct': 'الفوائد التأخيرية',
+      'hint.interestPct': 'فائدة تأخيرية بسيطة على المبلغ المحكوم به، تُحتسب من اليوم حتى صدور آخر حكم في الدعوى، أو حتى تمام السداد إذا فُعّل الخيار أدناه.',
+      'field.interestToPayment': 'سريان الفوائد حتى تمام السداد',
+      'hint.interestToPayment': 'عند التفعيل تسري الفوائد خلال مدة التحصيل حتى تمام السداد، وإلا توقفت عند صدور آخر حكم في الدعوى.',
+      'field.first.pWin': 'كسب المدعي',
+      'hint.first.pWin': 'احتمال أن يكسب المدعي الدعوى أمام محكمة أول درجة.',
+      'field.first.months': 'المدة',
+      'hint.first.months': 'المدة المتبقية حتى صدور حكم أول درجة.',
+      'field.costC': 'مصاريف المدعي',
+      'hint.costC': 'أتعاب المحاماة والرسوم القضائية وأتعاب الخبرة التي لم تُدفع بعد في هذه المرحلة، دون ما سبق إنفاقه.',
+      'field.costD': 'مصاريف المدعى عليه',
+      'hint.costD': 'أتعاب المحاماة والرسوم القضائية وأتعاب الخبرة التي لم تُدفع بعد في هذه المرحلة، دون ما سبق إنفاقه.',
+      'field.appeal.pC': 'استئناف المدعي إذا خسر',
+      'hint.appeal.pC': 'احتمال أن يستأنف المدعي حكم أول درجة الصادر ضده.',
+      'field.appeal.pD': 'استئناف المدعى عليه إذا خسر',
+      'hint.appeal.pD': 'احتمال أن يستأنف المدعى عليه حكم أول درجة الصادر ضده.',
+      'field.appeal.pReverseC': 'إلغاء الحكم إذا استأنفه المدعي',
+      'hint.appeal.pReverseC': 'احتمال أن تلغي محكمة الاستئناف حكم أول درجة إذا كان المدعي هو المستأنف، وإلا أيّدته.',
+      'field.appeal.pReverseD': 'إلغاء الحكم إذا استأنفه المدعى عليه',
+      'hint.appeal.pReverseD': 'احتمال أن تلغي محكمة الاستئناف حكم أول درجة إذا كان المدعى عليه هو المستأنف، وإلا أيّدته.',
+      'field.appeal.months': 'المدة',
+      'hint.appeal.months': 'المدة المتبقية حتى صدور الحكم الاستئنافي، محسوبةً من صدور حكم أول درجة.',
+      'field.cassation.pC': 'طعن المدعي بالتمييز',
+      'hint.cassation.pC': 'احتمال أن يطعن المدعي بالتمييز في الحكم الاستئنافي الصادر ضده.',
+      'field.cassation.pD': 'طعن المدعى عليه بالتمييز',
+      'hint.cassation.pD': 'احتمال أن يطعن المدعى عليه بالتمييز في الحكم الاستئنافي الصادر ضده.',
+      'field.cassation.pReverseC': 'نقض الحكم إذا طعن فيه المدعي',
+      'hint.cassation.pReverseC': 'احتمال أن تنقض محكمة التمييز الحكم الاستئنافي إذا كان المدعي هو الطاعن، وإلا رفضت الطعن.',
+      'field.cassation.pReverseD': 'نقض الحكم إذا طعن فيه المدعى عليه',
+      'hint.cassation.pReverseD': 'احتمال أن تنقض محكمة التمييز الحكم الاستئنافي إذا كان المدعى عليه هو الطاعن، وإلا رفضت الطعن.',
+      'field.cassation.months': 'المدة',
+      'hint.cassation.months': 'المدة المتبقية حتى صدور حكم التمييز، محسوبةً من صدور الحكم الاستئنافي.',
+      'field.collect.ratePct': 'نسبة التحصيل',
+      'hint.collect.ratePct': 'نسبة ما يُحصَّل فعليًا من المبلغ المحكوم به.',
+      'field.collect.months': 'مدة التحصيل',
+      'hint.collect.months': 'المدة المتبقية من صدور آخر حكم في الدعوى حتى قبض المبلغ.',
+      'field.collect.costPct': 'مصاريف التحصيل',
+      'hint.collect.costPct': 'رسوم التنفيذ ومصاريفه منسوبةً إلى ما يُحصَّل.',
+      'field.collect.fixed': 'مصاريف التنفيذ الثابتة',
+      'hint.collect.fixed': 'يتحمّلها المدعي عند فتح ملف التنفيذ.',
+      'field.shiftPct': 'المصروفات المستردة',
+      'hint.shiftPct': 'نسبة ما تُلزِم المحكمةُ به المحكومَ عليه من مصروفات المحكوم له.',
+      'field.discountPct': 'معدل الخصم',
+      'hint.discountPct': 'كلفة الانتظار: قيمة المال اليوم مقابل المال لاحقًا.',
+      'field.offer': 'مبلغ العرض',
+      'hint.offer': 'يدفعه المدعى عليه إلى المدعي الآن.',
+      ownChoice: 'هذا قرارك أنت: اجعله 100 أو 0 لترى نتيجة كل خيار.',
+
+      unitPct: '%',
+      unitPctYear: '% سنويًا',
+      unitMonths: 'بالأشهر',
+      unitPctRecovered: '% من المحصَّل',
+      warnPct: 'تُحصر القيمة بين 0 و100.',
+      warnNeg: 'لا يجوز أن تقل عن صفر.',
+      warnMax: 'الحد الأقصى لهذا الحقل {x}.',
+      warnEmpty: 'أدخل رقمًا.',
+      warnBad: 'هذا ليس رقمًا، ولذلك ما زالت النتائج محسوبة على {x}.',
+
+      toolsTitle: 'الحفظ والمشاركة',
+      summaryTitle: 'ملخص لرسالة بريد إلكتروني أو ملاحظة',
+      summaryHint: 'نص عادي باللغة الحالية.',
+      copySummary: 'نسخ الملخص',
+      copied: 'تم النسخ إلى الحافظة.',
+      copyBlocked: 'تعذّر النسخ تلقائيًا. حدّد النص أدناه وانسخه.',
+      savedTitle: 'السيناريوهات المحفوظة',
+      savedHint: 'تُحفظ في هذا المتصفح فقط.',
+      scnName: 'اسم السيناريو',
+      save: 'حفظ',
+      load: 'فتح',
+      delete: 'حذف',
+      noSaved: 'لا توجد سيناريوهات محفوظة بعد',
+      savedOk: 'تم حفظ «{x}».',
+      loadedOk: 'تم فتح «{x}».',
+      deletedOk: 'تم حذف «{x}».',
+      needName: 'أدخل اسمًا للسيناريو أولًا.',
+      noStorage: 'الحفظ غير متاح في هذا المتصفح.',
+      storageTitle: 'ما يُحفظ في هذا المتصفح',
+      storageNote: 'تُحفظ الأرقام وأسماء السيناريوهات التي تُدخلها في هذا المتصفح فقط.',
+      forget: 'محو كل ما حُفظ',
+      forgetConfirm: 'اضغط مرة أخرى لمحو كل ما حُفظ',
+      forgetArmed: 'سيُمحى ما حُفظ في هذا المتصفح من أرقام وسيناريوهات واختيار اللغة، وتعود الصفحة إلى الأرقام التوضيحية.',
+      forgotten: 'مُحي كل ما حفظته هذه الصفحة في هذا المتصفح.',
+      ioTitle: 'التصدير والاستيراد',
+      ioHint: 'الأرقام بصيغة JSON. الصق سيناريو هنا ثم اضغط «استيراد».',
+      ioExport: 'إظهار الأرقام الحالية',
+      copy: 'نسخ',
+      ioImport: 'استيراد',
+      ioBadJson: 'هذا النص ليس JSON صالحًا، ولم يُغيَّر شيء.',
+      ioNotScenario: 'هذا النص ليس سيناريو صالحًا، ولم يُغيَّر شيء.',
+      ioOk: 'تم الاستيراد.',
+      ioAdjusted: 'تم الاستيراد. راجع هذه الأرقام:',
+      ioMissingList: 'لم ترد في JSON، فاستُخدم لها الرقم التوضيحي: {f}.',
+      listSep: '، ',
+      valueOn: 'محتسَب',
+      valueOff: 'غير محتسَب',
+      yes: 'نعم',
+      no: 'لا',
+      ioCopied: 'تم نسخ JSON.',
+      ioCopyBlocked: 'تعذّر النسخ تلقائيًا. النص محدّد، فانسخه من المربع.',
+      errClamped: '{f}: عُدّلت لتقع ضمن النطاق المسموح',
+      errDefaulted: '{f}: مفقودة أو غير صالحة، فاستُخدمت القيمة الافتراضية',
+
+      summaryHead: 'التسوية أم التقاضي: من جهة {side}',
+      sumDate: 'أُعدّ في {d}',
+      sumSample: 'هذه أرقام توضيحية، وليست أرقام دعوى فعلية.',
+      sumNotIncluded: '{g}: غير محتسَبة',
+      sumResults: 'النتائج',
+      sumAverages: 'كلا الرقمين متوسط لجميع مسارات الدعوى بالقيمة الحالية، وليس مبلغًا مضمونًا.',
+      sumNegative: 'احتمال خروج المدعي من الدعوى بخسارة: {x}',
+      sumCosts: 'مصاريفك المتوقعة: {x}',
+      sumWorse: 'احتمال أن تنتهي الدعوى بنتيجة أسوأ لك من هذا العرض: {x}',
+      sumZone: 'منطقة الاتفاق: من {a} إلى {b}',
+      sumNoZone: 'منطقة الاتفاق: لا توجد',
+      sumWin: 'احتمال صدور آخر حكم في الدعوى لصالح المدعي: {x}',
+      sumMonths: 'المدة المتوقعة حتى آخر حكم في الدعوى: {x}',
+      sumOffer: 'العرض: {x} — {v}',
+      sumNoOffer: 'العرض: لم يُدخَل عرض.',
+      sumLikely: 'المسار الأرجح ({p}): {x}',
+      sumMoves: 'التقدير الأكثر أثرًا في النتيجة: {x}.',
+      sumClosing: 'تقدير مبني على الأرقام الواردة أعلاه، وليس توقعًا لما ستقضي به المحكمة.',
+      footnote: 'تقديرات مبنية على الأرقام المُدخلة، وليست استشارة قانونية. النموذج مبسّط: محكمة الطعن إما أن تؤيد الحكم وإما أن تلغيه أو تنقضه، ولا تُحتسب الإحالة بعد النقض أو إعادة الدعوى، واسترداد المصروفات نسبة ثابتة.'
+    }
+  };
+
+  // -------------------------------------------------------------------------
+  // Input panels, rendered from data.
+  //   kind: money | pct | pctYear | pctRecovered | months | select | switch
+  // -------------------------------------------------------------------------
+  const GROUPS = [
+    {
+      id: 'claim',
+      fields: [
+        { key: 'currency', kind: 'select' },
+        { key: 'claim', kind: 'money' },
+        { key: 'awardPct', kind: 'pct' },
+        { key: 'interestPct', kind: 'pctYear' },
+        { key: 'interestToPayment', kind: 'switch' }
+      ]
+    },
+    {
+      id: 'first',
+      fields: [
+        { key: 'first.pWin', kind: 'pct' },
+        { key: 'first.months', kind: 'months' },
+        { key: 'first.costC', kind: 'money', label: 'costC' },
+        { key: 'first.costD', kind: 'money', label: 'costD' }
+      ]
+    },
+    {
+      id: 'appeal',
+      toggle: 'appeal.enabled',
+      fields: [
+        { key: 'appeal.pD', kind: 'pct' },
+        { key: 'appeal.pC', kind: 'pct' },
+        { key: 'appeal.pReverseC', kind: 'pct' },
+        { key: 'appeal.pReverseD', kind: 'pct' },
+        { key: 'appeal.months', kind: 'months' },
+        { key: 'appeal.costC', kind: 'money', label: 'costC' },
+        { key: 'appeal.costD', kind: 'money', label: 'costD' }
+      ]
+    },
+    {
+      id: 'cassation',
+      toggle: 'cassation.enabled',
+      note: 'cassationNote',
+      fields: [
+        { key: 'cassation.pD', kind: 'pct' },
+        { key: 'cassation.pC', kind: 'pct' },
+        { key: 'cassation.pReverseC', kind: 'pct' },
+        { key: 'cassation.pReverseD', kind: 'pct' },
+        { key: 'cassation.months', kind: 'months' },
+        { key: 'cassation.costC', kind: 'money', label: 'costC' },
+        { key: 'cassation.costD', kind: 'money', label: 'costD' }
+      ]
+    },
+    {
+      id: 'collect',
+      fields: [
+        { key: 'collect.ratePct', kind: 'pct' },
+        { key: 'collect.months', kind: 'months' },
+        { key: 'collect.costPct', kind: 'pctRecovered' },
+        { key: 'collect.fixed', kind: 'money' }
+      ]
+    },
+    {
+      id: 'money',
+      fields: [
+        { key: 'shiftPct', kind: 'pct' },
+        { key: 'discountPct', kind: 'pctYear' }
+      ]
+    },
+    {
+      id: 'offer',
+      toggle: 'offer.on',
+      toggleLabel: 'offerOn',
+      note: 'offerNote',
+      fields: [{ key: 'offer', kind: 'money' }]
+    }
+  ];
+
+  const UNIT_KEYS = { pct: 'unitPct', pctYear: 'unitPctYear', pctRecovered: 'unitPctRecovered', months: 'unitMonths' };
+  const PCT_KINDS = ['pct', 'pctYear', 'pctRecovered'];
+  const STORE_LAST = 'settle-or-sue:last';
+  const STORE_SAVED = 'settle-or-sue:saved';
+  const STORE_PREFIX = 'settle-or-sue:';
+  // What the model leaves out, in the order shown under the verdict and in the summary.
+  const LEAVES = ['leave.later', 'leave.instalments', 'leave.counterclaim', 'leave.interim', 'leave.uncollectable', 'leave.relationship'];
+  const PRESETS = Engine ? Engine.presets() : [];
+
+  // -------------------------------------------------------------------------
+  // Small helpers
+  // -------------------------------------------------------------------------
+  const $ = (id) => document.getElementById(id);
+  const fieldId = (key) => 'f-' + key.replace(/\./g, '-');
+  const clone = (v) => JSON.parse(JSON.stringify(v));
+
+  function getPath(obj, path) {
+    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+  }
+  function setPath(obj, path, value) {
+    const parts = path.split('.');
+    const last = parts.pop();
+    parts.reduce((o, k) => o[k], obj)[last] = value;
+  }
+
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === null || v === undefined || v === false) continue;
+        if (k === 'text') node.textContent = v;
+        else if (k === 'className') node.className = v;
+        else if (k === 'style') node.setAttribute('style', v);
+        else node.setAttribute(k, v === true ? '' : v);
+      }
+    }
+    (children || []).forEach((c) => c && node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+    return node;
+  }
+
+  // Safe in every browser: storage may be missing or refuse writes.
+  const storage = {
+    get(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    },
+    set(key, value) {
+      try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+    },
+    // Removes every key this page keeps (they all start with STORE_PREFIX), and only those.
+    clearAll() {
+      try {
+        const keys = [];
+        for (let i = 0; i < window.localStorage.length; i++) {
+          const k = window.localStorage.key(i);
+          if (k && k.startsWith(STORE_PREFIX)) keys.push(k);
+        }
+        keys.forEach((k) => window.localStorage.removeItem(k));
+        return true;
+      } catch (e) { return false; }
+    },
+    available() {
+      try {
+        const k = 'settle-or-sue:probe';
+        window.localStorage.setItem(k, '1');
+        window.localStorage.removeItem(k);
+        return true;
+      } catch (e) { return false; }
+    }
+  };
+
+  // -------------------------------------------------------------------------
+  // State
+  // -------------------------------------------------------------------------
+  const state = {
+    input: Engine ? Engine.defaults() : null,
+    preset: 'balanced',
+    lang: 'en',
+    lastOffer: 55000,
+    // True while the figures are a sample scenario's: the "Sample figures" notice shows. It is
+    // cleared by "These are my figures", by loading or importing a scenario, and set again by
+    // choosing a sample scenario (or Reset, or Forget everything). Editing a field leaves it.
+    sample: true
+  };
+  let result = null;
+  let sens = [];
+
+  // -------------------------------------------------------------------------
+  // Language and number formats
+  // -------------------------------------------------------------------------
+  function t(key, vars) {
+    let s = (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    if (vars) for (const [k, v] of Object.entries(vars)) s = s.split('{' + k + '}').join(v);
+    return s;
+  }
+  const locale = () => (state.lang === 'ar' ? 'ar-BH-u-nu-latn' : 'en-BH');
+
+  const fmtCache = new Map();
+  function formatter(kind) {
+    const cacheKey = state.lang + '|' + state.input.currency + '|' + kind;
+    if (!fmtCache.has(cacheKey)) {
+      let opts;
+      if (kind === 'money0') opts = { style: 'currency', currency: state.input.currency, minimumFractionDigits: 0, maximumFractionDigits: 0 };
+      else if (kind === 'moneyInput') {
+        // An input figure as typed: up to the currency's own decimals, none when it has none.
+        const digits = new Intl.NumberFormat('en', { style: 'currency', currency: state.input.currency }).resolvedOptions().maximumFractionDigits;
+        opts = { style: 'currency', currency: state.input.currency, minimumFractionDigits: 0, maximumFractionDigits: digits };
+      }
+      else if (kind === 'compact') opts = { style: 'currency', currency: state.input.currency, notation: 'compact', maximumFractionDigits: 1 };
+      else if (kind === 'pct') opts = { style: 'percent', maximumFractionDigits: 1 };
+      else opts = { maximumFractionDigits: 1 };
+      fmtCache.set(cacheKey, new Intl.NumberFormat(locale(), opts));
+    }
+    return fmtCache.get(cacheKey);
+  }
+  // Results are shown in whole currency units: no fils, no cents, and never "-BHD 0".
+  const whole = (v) => { const r = Math.round(v); return r === 0 ? 0 : r; };
+  const money = (v) => formatter('money0').format(whole(v));
+  const wholeMoney = money;
+  // Input figures (warnings, import messages, the summary's list of figures) keep their decimals.
+  const inputMoney = (v) => formatter('moneyInput').format(v === 0 ? 0 : v);
+  // Compact ("BHD 23.2K") only from a thousand up: below that it would show fils.
+  const compactMoney = (v) => (Math.abs(v) < 1000 ? money(v) : formatter('compact').format(v));
+  const pct = (fraction) => formatter('pct').format(fraction);
+  const plain = (v) => formatter('plain').format(v);
+
+  function months(n) {
+    const x = Math.round(n * 10) / 10;
+    if (state.lang === 'ar') {
+      if (x === 1) return 'شهر واحد';
+      if (x === 2) return 'شهران';
+      if (Number.isInteger(x) && x >= 3 && x <= 10) return plain(x) + ' أشهر';
+      return plain(x) + ' شهرًا';
+    }
+    return plain(x) + (x === 1 ? ' month' : ' months');
+  }
+
+  // Value of an input for display ("50% → 70%"); exact keeps a money figure's decimals.
+  function inputValueText(key, v, exact) {
+    if (/Pct$|^first\.pWin$|\.p[CD]$|\.pReverse[CD]$/.test(key)) return plain(v) + '%';
+    if (/months$/.test(key)) return months(v);
+    return exact ? inputMoney(v) : money(v);
+  }
+
+  // Large figure with the currency and the decimals set smaller. It is built as two unbreakable
+  // pieces, the currency (with a sign written before it) and the number, with the only line break
+  // allowed between them, so a figure never wraps inside itself. --len, its width in em-wide
+  // characters, lets the stylesheet shrink a long figure to fit its column.
+  function bigMoney(target, v) {
+    target.textContent = '';
+    const parts = formatter('money0').formatToParts(whole(v)).filter((p) => p.type !== 'literal');
+    const curPiece = el('span', { className: 'nw' });
+    const numPiece = el('span', { className: 'nw' });
+    let len = 0;
+    parts.forEach((part, i) => {
+      const beforeCurrency = (part.type === 'minusSign' || part.type === 'plusSign') && parts[i + 1] && parts[i + 1].type === 'currency';
+      if (part.type === 'currency') {
+        curPiece.appendChild(el('span', { className: 'cur', text: part.value }));
+        len += part.value.length * 0.42 + 0.2;
+      } else if (beforeCurrency) {
+        curPiece.appendChild(document.createTextNode(part.value));
+        len += 0.6;
+      } else if (part.type === 'fraction' || part.type === 'decimal') {
+        numPiece.appendChild(el('span', { className: 'frac', text: part.value }));
+        len += part.value.length * 0.45;
+      } else {
+        numPiece.appendChild(document.createTextNode(part.value));
+        len += part.type === 'group' ? 0.5 : part.value.length;
+      }
+    });
+    const currencyFirst = parts.findIndex((p) => p.type === 'currency') < parts.findIndex((p) => p.type === 'integer');
+    target.append(currencyFirst ? curPiece : numPiece, el('wbr'), currencyFirst ? numPiece : curPiece);
+    target.style.setProperty('--len', len.toFixed(2));
+  }
+
+  // Money as nowrap pieces, so a line can break only between the currency and the number.
+  function moneyPieces(target, v) {
+    let buf = '';
+    const flush = () => {
+      if (buf) target.appendChild(el('span', { className: 'nw', text: buf }));
+      buf = '';
+    };
+    formatter('money0').formatToParts(whole(v)).forEach((part) => {
+      if (part.type === 'literal' && !part.value.trim()) {
+        flush();
+        target.appendChild(document.createTextNode(' '));
+      } else {
+        buf += part.value;
+      }
+    });
+    flush();
+  }
+
+  // The unit shown beside money fields: the ISO code in English, the local symbol in Arabic.
+  function moneyUnit() {
+    if (state.lang !== 'ar') return state.input.currency;
+    const part = formatter('money0').formatToParts(0).find((q) => q.type === 'currency');
+    return part ? part.value : state.input.currency;
+  }
+  function syncMoneyUnits() {
+    const unit = moneyUnit();
+    document.querySelectorAll('.unit-money').forEach((u) => { u.textContent = unit; });
+  }
+
+  // A sentence from a template with {x} set in bold; append adds it after what is there.
+  function sentence(target, template, value, append) {
+    if (!append) target.textContent = '';
+    const [before, after] = template.split('{x}');
+    target.appendChild(document.createTextNode(before));
+    if (after !== undefined) {
+      target.appendChild(el('strong', { text: value }));
+      target.appendChild(document.createTextNode(after));
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Outcome colour scale: loss red, around zero yellow, gain teal.
+  // -------------------------------------------------------------------------
+  const SCALE = { blue: [59, 79, 216], teal: [79, 193, 198], yellow: [247, 228, 99], red: [232, 69, 44] };
+  const mix = (a, b, f) => a.map((c, i) => Math.round(c + (b[i] - c) * f));
+  const rgb = (c) => 'rgb(' + c.join(',') + ')';
+  // Losses are scaled against the worst loss and gains against the best gain,
+  // eased so that a real loss reads red rather than near-yellow.
+  function toneFor(value, worstLoss, bestGain) {
+    if (value < 0 && worstLoss > 0) return rgb(mix(SCALE.yellow, SCALE.red, Math.pow(Math.min(1, -value / worstLoss), 0.5)));
+    if (value > 0 && bestGain > 0) return rgb(mix(SCALE.yellow, SCALE.teal, Math.pow(Math.min(1, value / bestGain), 0.5)));
+    return rgb(SCALE.yellow);
+  }
+
+  // -------------------------------------------------------------------------
+  // Build the input panels from GROUPS
+  // -------------------------------------------------------------------------
+  function buildCurrencySelect(id) {
+    const select = el('select', { className: 'select', id: id });
+    Engine.CURRENCIES.forEach((c) => select.appendChild(el('option', { value: c, text: c })));
+    return select;
+  }
+
+  function buildField(field) {
+    const id = fieldId(field.key);
+    const labelKey = 'field.' + (field.label || field.key);
+    const hintKey = 'hint.' + (field.label || field.key);
+    if (field.kind === 'switch') {
+      // A yes/no figure: its own label names it and turns it on or off.
+      return el('div', { className: 'field' }, [
+        el('label', { className: 'field-label', for: id, 'data-i18n': labelKey }),
+        // The switch's own box is a (textless) label too, so the whole 44px row height takes the tap.
+        el('label', { className: 'switch field-switch', for: id }, [
+          el('input', { type: 'checkbox', id: id, role: 'switch', 'aria-describedby': id + '-hint' })
+        ]),
+        el('p', { className: 'field-hint', id: id + '-hint', 'data-i18n': hintKey })
+      ]);
+    }
+    let control;
+    if (field.kind === 'select') {
+      control = buildCurrencySelect(id);
+    } else {
+      // A text field read by parseFigure(), not type="number": number fields in Safari and
+      // Firefox report "" for "120,000", and no browser accepts Arabic-Indic digits.
+      const input = el('input', {
+        type: 'text', id: id, inputmode: 'decimal', autocomplete: 'off', spellcheck: 'false',
+        'aria-describedby': id + '-hint ' + id + '-warn', 'data-key': field.key
+      });
+      const unit = field.kind === 'money'
+        ? el('span', { className: 'unit unit-money', text: state.input.currency })
+        : el('span', { className: 'unit', 'data-i18n': UNIT_KEYS[field.kind], text: '' });
+      control = el('div', { className: 'num' }, [input, unit]);
+    }
+    return el('div', { className: 'field' }, [
+      el('label', { className: 'field-label', for: id, 'data-i18n': labelKey }),
+      control,
+      el('p', { className: 'field-hint', id: id + '-hint', 'data-i18n': hintKey }),
+      el('p', { className: 'field-warn', id: id + '-warn', 'aria-live': 'polite' })
+    ]);
+  }
+
+  function buildGroups() {
+    const root = $('groups');
+    GROUPS.forEach((group) => {
+      const head = el('div', { className: 'group-head' }, [el('h3', { id: 'group-' + group.id + '-title', 'data-i18n': 'group.' + group.id })]);
+      if (group.toggle) {
+        const id = fieldId(group.toggle);
+        head.appendChild(el('label', { className: 'switch', for: id }, [
+          el('span', { 'data-i18n': group.toggleLabel || 'includeStage' }),
+          el('input', { type: 'checkbox', id: id, role: 'switch', 'data-i18n-aria': 'switch.' + group.id })
+        ]));
+      }
+      const section = el('section', { className: 'panel group', id: 'group-' + group.id, role: 'group', 'aria-labelledby': 'group-' + group.id + '-title' }, [head]);
+      if (group.note) section.appendChild(el('p', { className: 'group-note', id: 'note-' + group.id, 'data-i18n': group.note }));
+      group.fields.forEach((f) => section.appendChild(buildField(f)));
+      root.appendChild(section);
+    });
+  }
+
+  function buildPresetSelect() {
+    const select = $('preset');
+    select.textContent = '';
+    PRESETS.forEach((p) => select.appendChild(el('option', { value: p.id, text: t('preset.' + p.id) })));
+    select.value = state.preset;
+  }
+
+  // -------------------------------------------------------------------------
+  // State <-> fields
+  // -------------------------------------------------------------------------
+  const ALL_FIELDS = GROUPS.flatMap((g) => g.fields);
+
+  function syncFields(skipId) {
+    const x = state.input;
+    ALL_FIELDS.forEach((f) => {
+      const node = $(fieldId(f.key));
+      if (!node || node.id === skipId) return;
+      if (f.kind === 'select') { node.value = getPath(x, f.key); return; }
+      if (f.kind === 'switch') { node.checked = getPath(x, f.key) === true; return; }
+      node.value = String(currentFigure(f.key));
+      clearWarn(node);
+    });
+    $('f-appeal-enabled').checked = x.appeal.enabled;
+    $('f-cassation-enabled').checked = x.cassation.enabled;
+    $('f-offer-on').checked = x.offer !== null;
+    $('side-claimant').checked = x.side === 'claimant';
+    $('side-defendant').checked = x.side === 'defendant';
+    if (skipId !== 'offer-amount') {
+      $('offer-amount').value = String(currentFigure('offer'));
+      clearWarn($('offer-amount'));
+    }
+    $('preset').value = state.preset;
+    // A field with focus starts a new edit from the value it now shows.
+    editOrigin.clear();
+    const active = keyOf(document.activeElement);
+    if (active) editOrigin.set(active, currentFigure(active));
+    syncEnabledState();
+    syncMoneyUnits();
+  }
+
+  // Disable a control without dropping keyboard focus onto the page: if it has focus,
+  // focus moves first to the neighbour that can bring it back (or does the same job).
+  function setDisabled(node, disabled, fallback) {
+    if (disabled && fallback && document.activeElement === node) fallback.focus();
+    node.disabled = disabled;
+  }
+
+  function syncEnabledState() {
+    const x = state.input;
+    const appealOn = x.appeal.enabled;
+    const cassOn = appealOn && x.cassation.enabled;
+    const offerOn = x.offer !== null;
+    $('group-appeal').dataset.off = String(!appealOn);
+    $('group-cassation').dataset.off = String(!cassOn);
+    setDisabled($('f-cassation-enabled'), !appealOn, $('f-appeal-enabled'));
+    $('note-cassation').hidden = appealOn;
+    $('group-offer').dataset.off = String(!offerOn);
+    $('offer-ctl').dataset.off = String(!offerOn);
+    ['f-offer', 'offer-amount', 'offer-range'].forEach((id) => setDisabled($(id), !offerOn, $('f-offer-on')));
+  }
+
+  function isPresetUnchanged() {
+    const p = PRESETS.find((q) => q.id === state.preset);
+    return !!p && JSON.stringify(p.input) === JSON.stringify(state.input);
+  }
+
+  // A typed figure. Accepts Arabic-Indic and Persian digits, the Arabic decimal sign "٫",
+  // thousands separators ("," "٬" or a space) in proper groups of three ("120,000"), and an
+  // exponent ("1e6"). Anything else, "12,5" included, is NaN rather than a guess.
+  function parseFigure(raw) {
+    const s = String(raw)
+      .replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, '')
+      .replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) & 0xf))
+      .replace(/\u066b/g, '.')
+      .replace(/\u2212/g, '-')
+      .replace(/[\s\u00a0\u202f\u2009]+/g, ' ')
+      .trim();
+    const m = /^([-+]?)(\d+|\d{1,3}(?:[,\u066c ]\d{3})+)?(?:\.(\d*))?$/.exec(s);
+    if (m && (m[2] || m[3])) return Number(m[1] + (m[2] || '0').replace(/\D/g, '') + '.' + (m[3] || '0'));
+    if (/^[-+]?(\d+\.?\d*|\.\d+)e[-+]?\d+$/i.test(s)) return Number(s);
+    return NaN;
+  }
+
+  // The figure a field shows and edits ("offer" is the last offer even while it is switched off).
+  const keyOf = (node) => (node && node.dataset && node.dataset.key) || (node && node.id === 'offer-amount' ? 'offer' : null);
+  function currentFigure(key) {
+    return key === 'offer' ? (state.input.offer === null ? state.lastOffer : state.input.offer) : getPath(state.input, key);
+  }
+  function setFigure(key, value) {
+    if (key === 'offer') {
+      state.lastOffer = value;
+      if (state.input.offer !== null) state.input.offer = value;
+    } else {
+      setPath(state.input, key, value);
+    }
+  }
+  // The value each field had when the current edit began (set on focus).
+  const editOrigin = new Map();
+  const originOf = (key) => (editOrigin.has(key) ? editOrigin.get(key) : currentFigure(key));
+
+  function clearWarn(node) {
+    node.removeAttribute('aria-invalid');
+    const warn = $(node.id + '-warn');
+    if (warn) warn.textContent = '';
+  }
+
+  // Read one number field into the state. Text that is not a number (yet) never leaves part of
+  // itself behind: the figure goes back to the value from before this edit, and the field says so.
+  function readNumberField(node, key) {
+    const raw = node.value.trim();
+    const warn = $(node.id + '-warn');
+    const value = parseFigure(raw);
+    if (!Number.isFinite(value)) {
+      const origin = originOf(key);
+      setFigure(key, origin);
+      node.setAttribute('aria-invalid', 'true');
+      if (warn) warn.textContent = raw === '' ? t('warnEmpty') : t('warnBad', { x: inputValueText(key, origin, true) });
+      return false;
+    }
+    const kind = (ALL_FIELDS.find((f) => f.key === key) || {}).kind;
+    const isPct = PCT_KINDS.includes(kind);
+    // The engine's caps: 100 for a percentage, 600 months for a duration, 1e12 for money.
+    const cap = isPct ? 100 : kind === 'months' ? Engine.LIMITS.months : Engine.LIMITS.money;
+    const kept = Math.min(cap, Math.max(0, value));
+    if (warn) warn.textContent = kept === value ? '' : isPct ? t('warnPct') : value < 0 ? t('warnNeg') : t('warnMax', { x: inputValueText(key, cap, true) });
+    if (kept !== value) node.setAttribute('aria-invalid', 'true');
+    else node.removeAttribute('aria-invalid');
+    setFigure(key, kept);
+    return true;
+  }
+
+  // -------------------------------------------------------------------------
+  // Undo (debounced commits), memory and recompute
+  // -------------------------------------------------------------------------
+  const undoStack = [];
+  let committed = '';
+  let commitTimer = null;
+  let computeTimer = null;
+  let sliding = false; // true while the slider's own input event is being rendered
+
+  const snapshotText = () => JSON.stringify({ input: state.input, preset: state.preset, lastOffer: state.lastOffer, sample: state.sample });
+
+  function commit() {
+    clearTimeout(commitTimer);
+    commitTimer = null;
+    const now = snapshotText();
+    if (now !== committed) {
+      if (committed) undoStack.push(committed);
+      if (undoStack.length > 100) undoStack.shift();
+      committed = now;
+    }
+    setDisabled($('undo'), undoStack.length === 0, $('reset'));
+    remember();
+  }
+  function scheduleCommit() {
+    clearTimeout(commitTimer);
+    commitTimer = setTimeout(commit, 700);
+  }
+
+  function undo() {
+    commit();
+    if (!undoStack.length) return;
+    const previous = JSON.parse(undoStack.pop());
+    committed = JSON.stringify(previous);
+    state.input = Engine.validate(previous.input).input;
+    state.preset = previous.preset;
+    state.lastOffer = previous.lastOffer;
+    if (typeof previous.sample === 'boolean') state.sample = previous.sample;
+    syncFields();
+    recompute();
+    setDisabled($('undo'), undoStack.length === 0, $('reset'));
+    remember();
+  }
+
+  function remember() {
+    // Only a language the user chose (or chose before) is remembered, never one forced by the page.
+    storage.set(STORE_LAST, JSON.stringify({ input: state.input, preset: state.preset, lang: rememberedLang, lastOffer: state.lastOffer, sample: state.sample }));
+  }
+
+  function scheduleRecompute() {
+    clearTimeout(computeTimer);
+    computeTimer = setTimeout(recompute, 40);
+  }
+
+  // Replace the whole input (preset, reset, load, import), with an undo step. sample says
+  // whether the new figures are a sample scenario's (preset, reset) or the user's (load, import).
+  function replaceInput(input, presetId, sample) {
+    commit();
+    state.input = Engine.validate(input).input;
+    if (presetId) state.preset = presetId;
+    state.sample = sample;
+    if (state.input.offer !== null) state.lastOffer = state.input.offer;
+    syncFields();
+    recompute();
+    commit();
+  }
+
+  // -------------------------------------------------------------------------
+  // Rendering
+  // -------------------------------------------------------------------------
+  function niceCeil(v) {
+    if (!(v > 0)) return 1000;
+    const mag = Math.pow(10, Math.floor(Math.log10(v)));
+    const steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    for (const s of steps) if (s * mag >= v - 1e-9) return s * mag;
+    return 10 * mag;
+  }
+  function niceStep(v) {
+    if (!(v > 0)) return 1;
+    const mag = Math.pow(10, Math.floor(Math.log10(v)));
+    for (const s of [1, 2, 2.5, 5, 10]) if (s * mag >= v) return s * mag;
+    return 10 * mag;
+  }
+
+  function sideWalkAway() {
+    return state.input.side === 'claimant' ? result.floor : result.ceiling;
+  }
+
+  // The gap between the offer and the side's walk-away value (positive = offer is better).
+  function offerGap() {
+    if (!result.offer) return null;
+    return state.input.side === 'claimant' ? result.offer.forClaimant : result.offer.forDefendant;
+  }
+
+  // Too close to call: the gap is within 2% of the larger of the offer and the side's figure
+  // (or under half a currency unit, which shows as zero).
+  function tooClose(gap) {
+    return Math.abs(gap) < 0.5 || Math.abs(gap) <= 0.02 * Math.max(Math.abs(state.input.offer), Math.abs(sideWalkAway()));
+  }
+  // The claim is expected to lose money: the claimant's expected value, in whole units, is below zero.
+  const claimLoses = () => whole(result.floor) < 0;
+
+  // The verdict, plus (when the claim is expected to lose money) the sentence that says so.
+  function verdictText() {
+    const side = state.input.side;
+    const gap = offerGap();
+    const loss = claimLoses() ? { template: t('lossSentence'), value: money(-result.floor) } : null;
+    if (gap === null) return { tone: 'none', template: t(side === 'claimant' ? 'verdictNone' : 'verdictNoneDefendant'), value: money(sideWalkAway()), loss };
+    if (tooClose(gap)) return { tone: 'even', template: t(side === 'claimant' ? 'verdictClose' : 'verdictCloseDefendant'), value: '', loss };
+    const good = gap > 0;
+    const key = (side === 'claimant' ? 'verdictClaimant' : 'verdictDefendant') + (good ? 'Good' : 'Bad');
+    return { tone: good ? 'good' : 'bad', template: t(key), value: money(Math.abs(gap)), loss };
+  }
+  const fillIn = (template, value) => template.split('{x}').join(value);
+  const verdictPlain = (v) => fillIn(v.template, v.value) + (v.loss ? ' ' + fillIn(v.loss.template, v.loss.value) : '');
+
+  let axisMax = 100000;
+
+  function renderHero() {
+    const x = state.input;
+    const side = x.side;
+    const walk = sideWalkAway();
+
+    $('sample').hidden = !state.sample;
+    $('walk-label').textContent = t(side === 'claimant' ? 'walkLabelClaimant' : 'walkLabelDefendant');
+    bigMoney($('walk-value'), walk);
+    // The figure is an average, said in one sentence; for the claimant a claim expected to lose
+    // money is said plainly as well.
+    $('walk-sub').textContent = t(side === 'claimant' ? 'walkSubClaimant' : 'walkSubDefendant')
+      + (side === 'claimant' && claimLoses() ? ' ' + t('lossSentence', { x: money(-result.floor) }) : '');
+
+    const v = verdictText();
+    const verdict = $('verdict');
+    verdict.dataset.tone = v.tone;
+    sentence(verdict, v.template, v.value);
+    if (v.loss) {
+      verdict.appendChild(document.createTextNode(' '));
+      const loss = el('span', { className: 'loss' });
+      sentence(loss, v.loss.template, v.loss.value);
+      verdict.appendChild(loss);
+    }
+    scheduleAnnounce();
+
+    // What the model leaves out, under the verdict.
+    const leaves = $('leaves-list');
+    leaves.textContent = '';
+    LEAVES.forEach((k) => leaves.appendChild(el('li', { text: t(k) })));
+
+    // Axis from 0 to a round figure above the ceiling (or the offer, if larger).
+    const top = Math.max(result.ceiling, result.floor, 0);
+    axisMax = niceCeil(top * 1.25 || x.claim || 1000);
+    if (x.offer !== null && x.offer > axisMax) axisMax = niceCeil(x.offer * 1.05);
+    if (document.activeElement === $('offer-range')) axisMax = Math.max(axisMax, Number($('offer-range').max) || 0);
+    const pos = (value) => Math.max(0, Math.min(100, (value / axisMax) * 100));
+    const at = (node, value) => { node.style.insetInlineStart = pos(value) + '%'; };
+
+    const zone = result.zone;
+    $('zone').dataset.none = String(!zone.exists);
+    $('zl-floor-val').textContent = '';
+    moneyPieces($('zl-floor-val'), result.floor);
+    $('zl-ceil-val').textContent = '';
+    moneyPieces($('zl-ceil-val'), result.ceiling);
+    $('zl-floor').dataset.you = String(side === 'claimant');
+    $('zl-ceil').dataset.you = String(side === 'defendant');
+    // The other side's figure is only what these figures say it should think.
+    $('zl-floor-name').textContent = side === 'claimant' ? t('floorName') : t('onYourFigures', { x: t('floorName') });
+    $('zl-ceil-name').textContent = side === 'defendant' ? t('ceilName') : t('onYourFigures', { x: t('ceilName') });
+
+    at($('mk-floor'), result.floor);
+    at($('mk-ceil'), result.ceiling);
+    if (zone.exists) {
+      const band = $('zone-band');
+      band.style.insetInlineStart = pos(zone.low) + '%';
+      band.style.width = Math.max(0.6, pos(zone.high) - pos(zone.low)) + '%';
+      const trackWidth = $('zone-track').clientWidth || 600;
+      band.firstElementChild.hidden = ((pos(zone.high) - pos(zone.low)) / 100) * trackWidth < 150;
+      at($('zone-mid'), zone.mid);
+    }
+    $('zone-none').textContent = t('zoneNone');
+
+    // The track is tinted on the outcome scale for the chosen side:
+    // amounts worse than its walk-away run to red, better ones to teal and blue.
+    const w = pos(walk);
+    const dir = document.documentElement.dir === 'rtl' ? 'to left' : 'to right';
+    const stops = side === 'claimant'
+      ? ['#e8452c 0%', '#f7e463 ' + w + '%', '#4fc1c6 ' + (w + (100 - w) * 0.55) + '%', '#3b4fd8 100%']
+      : ['#3b4fd8 0%', '#4fc1c6 ' + (w * 0.45) + '%', '#f7e463 ' + w + '%', '#e8452c 100%'];
+    $('zone-heat').style.background = 'linear-gradient(' + dir + ', ' + stops.join(', ') + ')';
+
+    // Offer marker and its tag (kept inside the bar at the edges).
+    const offerOn = x.offer !== null;
+    const mk = $('mk-offer');
+    const tag = $('offer-tag');
+    mk.hidden = !offerOn;
+    tag.hidden = !offerOn;
+    if (offerOn) {
+      const p = pos(x.offer);
+      at(mk, x.offer);
+      tag.textContent = t('offerTag', { x: money(x.offer) });
+      tag.style.insetInlineStart = p + '%';
+      tag.style.transform = p < 18 ? 'none' : p > 82 ? 'translateX(' + (document.documentElement.dir === 'rtl' ? '100%' : '-100%') + ')' : 'translateX(' + (document.documentElement.dir === 'rtl' ? '50%' : '-50%') + ')';
+    }
+    $('zone-track').setAttribute('aria-label', t('trackLabel', {
+      a: money(result.floor), b: money(result.ceiling), c: offerOn ? money(x.offer) : t('offerNone')
+    }));
+
+    // Ticks
+    const ticks = $('zone-ticks');
+    ticks.textContent = '';
+    const tickSteps = ($('zone-track').clientWidth || 600) < 440 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1];
+    tickSteps.forEach((f) => {
+      const span = el('span', { text: compactMoney(axisMax * f) });
+      span.style.insetInlineStart = f * 100 + '%';
+      span.style.transform = f === 0 ? 'none' : f === 1 ? 'translateX(' + (document.documentElement.dir === 'rtl' ? '100%' : '-100%') + ')' : 'translateX(' + (document.documentElement.dir === 'rtl' ? '50%' : '-50%') + ')';
+      ticks.appendChild(span);
+    });
+
+    // Slider
+    const range = $('offer-range');
+    range.max = String(axisMax);
+    range.step = String(niceStep(axisMax / 400));
+    if (!sliding) range.value = String(offerOn ? x.offer : state.lastOffer);
+    range.setAttribute('aria-valuetext', money(offerOn ? x.offer : state.lastOffer));
+
+    // Why the zone exists. Ceiling minus floor is the cost both sides save; when the floor is
+    // below zero the zone shown starts at zero and is narrower than that, and the line says why.
+    const why = $('why');
+    if (zone.exists) {
+      sentence(why, t(zone.low > result.floor + 1e-9 ? 'whyZoneBelowZero' : 'whyZone'), money(result.ceiling - result.floor));
+      why.appendChild(document.createTextNode(' ' + t('whyOther')));
+    } else {
+      why.textContent = t('whyNone');
+    }
+
+    // Stats
+    const statZone = $('stat-zone');
+    statZone.textContent = '';
+    if (zone.exists) {
+      statZone.appendChild(el('span', { className: 'nw', text: compactMoney(zone.low) }));
+      statZone.appendChild(document.createTextNode(' '));
+      statZone.appendChild(el('span', { className: 'nw', text: '– ' + compactMoney(zone.high) }));
+      statZone.appendChild(el('small', { text: t('statZoneMid', { x: wholeMoney(zone.mid) }) }));
+    } else {
+      statZone.appendChild(document.createTextNode(t('statNoZone')));
+    }
+    const setStat = (id, value, sub) => {
+      const node = $(id);
+      node.textContent = value;
+      node.appendChild(el('small', { text: sub }));
+    };
+    setStat('stat-win', pct(result.pWin), t('statWinSub'));
+    // The chance court ends worse than the offer, for the side viewed (no offer, no tile), and
+    // for the claimant the chance of ending out of pocket.
+    $('tile-worse').hidden = !result.offer;
+    if (result.offer) {
+      setStat('stat-worse', pct(side === 'claimant' ? result.offer.pCourtWorseForClaimant : result.offer.pCourtWorseForDefendant),
+        t(side === 'claimant' ? 'statWorseSubClaimant' : 'statWorseSubDefendant'));
+    }
+    $('tile-negative').hidden = side !== 'claimant';
+    if (side === 'claimant') setStat('stat-negative', pct(result.claimant.pNegative), t('statNegativeSub'));
+    setStat('stat-months', months(result.expMonths), t('statMonthsSub'));
+    const statCosts = $('stat-costs');
+    statCosts.textContent = '';
+    moneyPieces(statCosts, result[side].expCosts);
+    statCosts.appendChild(el('small', { text: t(side === 'claimant' ? 'statCostsSub' : 'statCostsSubDefendant') }));
+  }
+
+  function stepText(step, path, index) {
+    // Who sought review at a stage = the side that lost at the level below.
+    let winner = path.steps[0] === 'W1' ? 'claimant' : 'defendant';
+    for (let i = 1; i < index; i++) if (path.steps[i].endsWith('R')) winner = winner === 'claimant' ? 'defendant' : 'claimant';
+    const loser = winner === 'claimant' ? 'defendant' : 'claimant';
+    return t('step.' + step, { who: t(loser) });
+  }
+
+  function renderPaths() {
+    const side = state.input.side;
+    const list = $('paths');
+    list.textContent = '';
+    const shown = result.paths.filter((p) => p.prob > 1e-12).sort((a, b) => b.prob - a.prob);
+    const worstLoss = Math.max(...shown.map((p) => -p[side].npv), 0);
+    const bestGain = Math.max(...shown.map((p) => p[side].npv), 0);
+    const maxProb = Math.max(...shown.map((p) => p.prob), 0);
+
+    shown.forEach((p) => {
+      const steps = el('div', { className: 'steps' });
+      p.steps.forEach((s, i) => {
+        if (i) steps.appendChild(el('span', { className: 'arrow', 'aria-hidden': 'true', text: t('arrow') }));
+        steps.appendChild(el('span', { className: 'chip', text: stepText(s, p, i) }));
+      });
+      steps.appendChild(el('span', { className: 'final', text: t(p.winner === 'claimant' ? 'finalClaimant' : 'finalDefendant') }));
+
+      const fill = el('div', { className: 'pbar-fill' });
+      fill.style.width = (maxProb ? (p.prob / maxProb) * 100 : 0) + '%';
+        const tone = toneFor(p[side].npv, worstLoss, bestGain);
+      const row = el('li', { className: 'path' }, [
+        steps,
+        el('div', { className: 'path-meta' }, [
+          el('div', { className: 'pbar' }, [
+            el('div', { className: 'pbar-track' }, [fill]),
+            el('span', { className: 'pbar-label' }, [el('strong', { text: pct(p.prob) })])
+          ]),
+          el('span', { className: 'path-months', text: months(p.months) }),
+          el('span', { className: 'path-net', text: money(p[side].npv) })
+        ])
+      ]);
+      row.style.setProperty('--tone', tone);
+      list.appendChild(row);
+    });
+
+    $('paths-sub').textContent = t('pathsSub', { side: t(side + 'Lower') });
+    $('paths-foot').textContent = t('pathsFoot', { x: money(result[side].sd) });
+  }
+
+  function renderTornado() {
+    const side = state.input.side;
+    const base = result[side].expNPV;
+    const rows = sens.filter((r) => r.swing > 1e-6).slice(0, 8);
+    const root = $('tornado');
+    root.textContent = '';
+    $('sens-sub').textContent = t(side === 'claimant' ? 'sensSub' : 'sensSubDefendant', { x: money(side === 'claimant' ? base : -base) });
+    if (!rows.length) {
+      root.appendChild(el('p', { className: 'empty', text: t('sensEmpty') }));
+      return;
+    }
+    // Shown in the side's own terms: for the defendant, cost is a positive number.
+    const view = (v) => (side === 'claimant' ? v : -v);
+    const maxDev = Math.max(...rows.map((r) => Math.max(Math.abs(r.lowNPV - base), Math.abs(r.highNPV - base))));
+
+    rows.forEach((r) => {
+      const track = el('div', { className: 'tor-track' }, [el('span', { className: 'tor-axis' })]);
+      [['low', r.lowNPV], ['high', r.highNPV]].forEach(([cls, v]) => {
+        const dev = view(v) - view(base);
+        const bar = el('span', { className: 'tor-bar ' + cls });
+        const width = maxDev ? (Math.abs(dev) / maxDev) * 50 : 0;
+        bar.style.width = width + '%';
+        if (dev >= 0) bar.style.insetInlineStart = '50%';
+        else bar.style.insetInlineEnd = '50%';
+        track.appendChild(bar);
+      });
+      root.appendChild(el('div', { className: 'tor-row' }, [
+        el('div', {}, [
+          el('div', { className: 'tor-name', text: t('sens.' + r.key) }),
+          el('div', { className: 'tor-range', text: inputValueText(r.key, r.lowValue) + ' ' + t('arrow') + ' ' + inputValueText(r.key, r.highValue) })
+        ]),
+        el('div', {}, [
+          track,
+          // Lower result first, under the bar that points that way; each says which input gave it,
+          // so the pairing does not rest on colour alone.
+          el('div', { className: 'tor-vals' }, [['low', r.lowValue, view(r.lowNPV)], ['high', r.highValue, view(r.highNPV)]]
+            .sort((a, b) => a[2] - b[2])
+            .map(([cls, input, v]) => el('span', { className: 'tv-' + cls }, [
+              el('span', { className: 'nw', text: t('sensAt', { v: inputValueText(r.key, input) }) }),
+              ' ',
+              el('span', { className: 'nw', text: money(v) })
+            ])))
+        ])
+      ]));
+    });
+  }
+
+  function recompute() {
+    clearTimeout(computeTimer);
+    result = Engine.compute(state.input);
+    sens = Engine.sensitivity(state.input, state.input.side);
+    renderHero();
+    renderPaths();
+    renderTornado();
+    syncOwnHints();
+    // Nothing on the page may keep showing figures from before this change: the summary shown
+    // after a refused copy is rewritten (in the current language), and the JSON box follows the
+    // figures unless the user has typed or pasted into it.
+    const box = $('summary-text');
+    if (!box.hidden) {
+      box.value = summaryText();
+      status('summary-status', t('copyBlocked'), 'bad');
+    } else {
+      status('summary-status', '');
+    }
+    if (!ioDirty) exportJson();
+  }
+
+  // The side's own appeal and cassation challenge are its own choice, and their hints say so.
+  function syncOwnHints() {
+    const own = state.input.side === 'claimant' ? 'C' : 'D';
+    ['appeal', 'cassation'].forEach((stage) => ['C', 'D'].forEach((who) => {
+      const node = $(fieldId(stage + '.p' + who) + '-hint');
+      if (node) node.textContent = t('hint.' + stage + '.p' + who) + (who === own ? ' ' + t('ownChoice') : '');
+    }));
+  }
+
+  // The verdict is read out by a hidden live region, once the figures have settled and only
+  // when its words change, so that typing or dragging the slider is not a stream of announcements.
+  let announceTimer = null;
+  let announced = null;
+  function scheduleAnnounce() {
+    clearTimeout(announceTimer);
+    announceTimer = setTimeout(() => {
+      const text = $('verdict').textContent;
+      if (text === announced) return;
+      announced = text;
+      $('verdict-live').textContent = text;
+    }, 800);
+  }
+
+  // -------------------------------------------------------------------------
+  // Language
+  // -------------------------------------------------------------------------
+  function applyLang() {
+    const html = document.documentElement;
+    html.lang = state.lang;
+    html.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach((node) => { node.textContent = t(node.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-aria]').forEach((node) => node.setAttribute('aria-label', t(node.dataset.i18nAria)));
+    document.querySelectorAll('[data-i18n-ph]').forEach((node) => node.setAttribute('placeholder', t(node.dataset.i18nPh)));
+    const langBtn = $('lang');
+    langBtn.textContent = t('langButton');
+    langBtn.lang = state.lang === 'ar' ? 'en' : 'ar';
+    document.title = t('title');
+    buildPresetSelect();
+    renderSavedList();
+    fmtCache.clear();
+    syncMoneyUnits();
+    // A warning left on a field that could not be read is said again in the new language.
+    document.querySelectorAll('input[aria-invalid="true"]').forEach((node) => { if (keyOf(node)) readNumberField(node, keyOf(node)); });
+    $('verdict-live').textContent = '';
+    announced = null;
+    disarmForget();
+    if (result) recompute();
+  }
+
+  // -------------------------------------------------------------------------
+  // Summary
+  // -------------------------------------------------------------------------
+  // Today's date in Bahrain, in the page's language.
+  function todayText() {
+    const opts = { day: 'numeric', month: 'long', year: 'numeric' };
+    try {
+      return new Intl.DateTimeFormat(locale(), Object.assign({ timeZone: 'Asia/Bahrain' }, opts)).format(new Date());
+    } catch (e) {
+      return new Intl.DateTimeFormat(locale(), opts).format(new Date());
+    }
+  }
+
+  function summaryText() {
+    const x = state.input;
+    const r = result;
+    const side = x.side;
+    const lines = [];
+    lines.push(t('summaryHead', { side: t(side + 'Lower') }));
+    lines.push(t('sumDate', { d: todayText() }));
+    if (state.sample) lines.push(t('sumSample'));
+
+    // Every figure, grouped as on the page; a stage that is not included is said once.
+    lines.push('');
+    lines.push(t('inputsTitle'));
+    GROUPS.forEach((g) => {
+      if (g.id === 'offer') {
+        lines.push(x.offer === null ? t('sumNoOffer') : t('group.offer') + ': ' + inputMoney(x.offer));
+        return;
+      }
+      const off = (g.id === 'appeal' && !x.appeal.enabled) || (g.id === 'cassation' && !(x.appeal.enabled && x.cassation.enabled));
+      if (off) { lines.push(t('sumNotIncluded', { g: t('group.' + g.id) })); return; }
+      lines.push(t('group.' + g.id));
+      g.fields.forEach((f) => lines.push('  ' + t('field.' + (f.label || f.key)) + ': ' + settingText(f.key, getPath(x, f.key))));
+    });
+
+    // The results, in whole units and in the terms the page uses.
+    lines.push('');
+    lines.push(t('sumResults'));
+    const name = (key, own) => (own ? t(key) : t('onYourFigures', { x: t(key) }));
+    lines.push(name('floorName', side === 'claimant') + ': ' + money(r.floor));
+    lines.push(name('ceilName', side === 'defendant') + ': ' + money(r.ceiling));
+    lines.push(t('sumAverages'));
+    lines.push(r.zone.exists ? t('sumZone', { a: money(r.zone.low), b: money(r.zone.high) }) : t('sumNoZone'));
+    lines.push(t('sumWin', { x: pct(r.pWin) }));
+    lines.push(t('sumNegative', { x: pct(r.claimant.pNegative) }));
+    lines.push(t('sumMonths', { x: months(r.expMonths) }));
+    lines.push(t('sumCosts', { x: money(r[side].expCosts) }));
+    if (r.offer) lines.push(t('sumWorse', { x: pct(side === 'claimant' ? r.offer.pCourtWorseForClaimant : r.offer.pCourtWorseForDefendant) }));
+    lines.push('');
+    const v = verdictText();
+    lines.push(r.offer ? t('sumOffer', { x: money(x.offer), v: verdictPlain(v) }) : verdictPlain(v));
+    const likely = r.paths.slice().sort((a, b) => b.prob - a.prob)[0];
+    if (likely) {
+      // The steps, then who finally wins: read alone, the steps do not say how the case ends.
+      const words = likely.steps.map((step, i) => stepText(step, likely, i))
+        .concat(t(likely.winner === 'claimant' ? 'finalClaimant' : 'finalDefendant'))
+        .join(' ' + t('arrow') + ' ');
+      lines.push(t('sumLikely', { p: pct(likely.prob), x: words }));
+    }
+    const top = sens.find((row) => row.swing > 1e-6);
+    if (top) lines.push(t('sumMoves', { x: t('sens.' + top.key) }));
+
+    lines.push('');
+    lines.push(t('leavesTitle'));
+    LEAVES.forEach((k) => lines.push('- ' + t(k)));
+    lines.push('');
+    lines.push(t('sumClosing'));
+    return lines.join('\n');
+  }
+
+  // -------------------------------------------------------------------------
+  // Saved scenarios
+  // -------------------------------------------------------------------------
+  function readSaved() {
+    try {
+      const parsed = JSON.parse(storage.get(STORE_SAVED) || '{}');
+      return Object.assign(Object.create(null), parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {});
+    } catch (e) { return Object.create(null); }
+  }
+  function writeSaved(all) {
+    return storage.set(STORE_SAVED, JSON.stringify(all));
+  }
+  function renderSavedList(selected) {
+    const select = $('scn-list');
+    const names = Object.keys(readSaved()).sort((a, b) => a.localeCompare(b));
+    select.textContent = '';
+    if (!names.length) select.appendChild(el('option', { value: '', text: t('noSaved') }));
+    names.forEach((n) => select.appendChild(el('option', { value: n, text: n })));
+    if (selected && names.includes(selected)) select.value = selected;
+    setDisabled($('scn-load'), !names.length, $('scn-list'));
+    setDisabled($('scn-delete'), !names.length, $('scn-list'));
+  }
+  function status(id, text, tone) {
+    const node = $(id);
+    node.textContent = text;
+    if (tone) node.dataset.tone = tone; else delete node.dataset.tone;
+  }
+
+  // -------------------------------------------------------------------------
+  // Export / import
+  // -------------------------------------------------------------------------
+  // True once the user has typed or pasted into the JSON box; until then the box follows the figures.
+  let ioDirty = false;
+  function exportJson() {
+    $('io-json').value = JSON.stringify({ app: 'settle-or-sue', version: 2, input: state.input }, null, 2);
+    ioDirty = false;
+  }
+
+  function fieldName(path) {
+    const field = ALL_FIELDS.find((f) => f.key === path);
+    if (field) {
+      const group = GROUPS.find((g) => g.fields.includes(field));
+      const label = t('field.' + (field.label || field.key));
+      return group && ['first', 'appeal', 'cassation', 'collect'].includes(group.id) ? t('group.' + group.id) + ' · ' + label : label;
+    }
+    if (path === 'side') return t('viewAs');
+    if (/\.enabled$/.test(path)) return t('group.' + path.split('.')[0]);
+    return path;
+  }
+
+  // A field's value in words, for the import messages.
+  function settingText(path, v) {
+    if (path === 'interestToPayment') return t(v ? 'yes' : 'no');
+    if (typeof v === 'number') return inputValueText(path, v, true);
+    if (typeof v === 'boolean') return t(v ? 'valueOn' : 'valueOff');
+    if (path === 'side') return t(v);
+    return String(v);
+  }
+
+  function importJson() {
+    const errorsList = $('io-errors');
+    errorsList.textContent = '';
+    let parsed;
+    try {
+      parsed = JSON.parse($('io-json').value);
+    } catch (e) {
+      status('io-status', t('ioBadJson'), 'bad');
+      return;
+    }
+    const candidate = parsed && typeof parsed === 'object' && parsed.input && typeof parsed.input === 'object' ? parsed.input : parsed;
+    const known = Object.keys(Engine.defaults());
+    if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate) || !known.some((k) => Object.prototype.hasOwnProperty.call(candidate, k))) {
+      status('io-status', t('ioNotScenario'), 'bad');
+      return;
+    }
+    // A version-1 export (one reversal chance per stage, no interestToPayment) validates with no
+    // error for those fields; a missing offer means no offer and is not reported either.
+    const checked = Engine.validate(candidate);
+    replaceInput(checked.input, null, false);
+    exportJson();
+    // Fields that were simply left out share one line, each named with the sample figure it
+    // took, so that (say) a missing offer is seen to be the sample offer, not one anybody made.
+    const missing = checked.errors.filter((err) => err.code === 'defaulted' && getPath(candidate, err.field) === undefined);
+    const shown = checked.errors.filter((err) => !missing.includes(err));
+    if (shown.length || missing.length) {
+      status('io-status', t('ioAdjusted'), 'bad');
+      shown.forEach((err) => {
+        errorsList.appendChild(el('li', { text: t(err.code === 'clamped' ? 'errClamped' : 'errDefaulted', { f: fieldName(err.field) }) }));
+      });
+      if (missing.length) {
+        const names = missing.map((err) => fieldName(err.field) + ' (' + settingText(err.field, getPath(checked.input, err.field)) + ')');
+        errorsList.appendChild(el('li', { text: t('ioMissingList', { f: names.join(t('listSep')) }) }));
+      }
+    } else {
+      status('io-status', t('ioOk'), 'good');
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Forget everything: remove this page's storage keys and go back to the sample.
+  // -------------------------------------------------------------------------
+  let forgetTimer = null;
+  function disarmForget() {
+    clearTimeout(forgetTimer);
+    forgetTimer = null;
+    const button = $('forget');
+    if (button) button.textContent = t('forget');
+  }
+  function forgetEverything() {
+    clearTimeout(commitTimer);
+    commitTimer = null;
+    const p = PRESETS.find((q) => q.id === 'balanced') || PRESETS[0];
+    state.input = Engine.validate(clone(p.input)).input;
+    state.preset = p.id;
+    state.lastOffer = state.input.offer !== null ? state.input.offer : 55000;
+    state.sample = true;
+    rememberedLang = null; // the page stays in its language for this visit, but it is not kept
+    // Nothing from before may come back: not by undo, not from storage.
+    undoStack.length = 0;
+    storage.clearAll();
+    $('scn-name').value = '';
+    $('io-errors').textContent = '';
+    status('io-status', '');
+    status('scn-status', '');
+    renderSavedList();
+    syncFields();
+    recompute();
+    exportJson();
+    committed = snapshotText();
+    setDisabled($('undo'), true, $('reset'));
+  }
+
+  async function copyText(text) {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('no clipboard');
+    await navigator.clipboard.writeText(text);
+  }
+
+  // -------------------------------------------------------------------------
+  // Events
+  // -------------------------------------------------------------------------
+  function onFieldInput(event) {
+    const node = event.target;
+    const key = keyOf(node);
+    if (!key) return;
+    readNumberField(node, key);
+    // The two offer fields and the slider show the offer actually used, never the raw text.
+    if (key === 'offer') syncOfferControls(node.id);
+    scheduleRecompute();
+    scheduleCommit();
+  }
+
+  function syncOfferControls(sourceId) {
+    const v = String(state.lastOffer);
+    ['f-offer', 'offer-amount'].forEach((id) => {
+      if (id === sourceId) return;
+      $(id).value = v;
+      clearWarn($(id));
+    });
+    if (sourceId !== 'offer-range') $('offer-range').value = v;
+  }
+
+  function onFieldChange(event) {
+    // On leaving a field, show the value actually used. Text that could not be read stays,
+    // with its warning, so a mistyped figure is never silently replaced by the old one.
+    const node = event.target;
+    const key = keyOf(node);
+    if (!key) return;
+    const raw = node.value.trim();
+    if (raw !== '' && !Number.isFinite(parseFigure(raw))) return;
+    const used = String(currentFigure(key));
+    if (used !== node.value) node.value = used;
+    clearWarn(node);
+  }
+
+  function setOfferFrom(sourceId, raw) {
+    const value = Number(raw);
+    if (raw === '' || !Number.isFinite(value)) return;
+    setFigure('offer', Math.min(Engine.LIMITS.money, Math.max(0, value)));
+    if (state.input.offer === null) state.input.offer = state.lastOffer;
+    syncOfferControls(sourceId);
+    scheduleCommit();
+  }
+
+  function bindEvents() {
+    $('groups').addEventListener('input', (e) => {
+      if (keyOf(e.target)) onFieldInput(e);
+    });
+    // Where an edit starts from: text that cannot be read falls back to this value.
+    document.addEventListener('focusin', (e) => {
+      const key = keyOf(e.target);
+      if (key) editOrigin.set(key, currentFigure(key));
+    });
+    $('groups').addEventListener('change', (e) => {
+      const node = e.target;
+      if (keyOf(node)) onFieldChange(e);
+      else if (node.id === 'f-currency') {
+        state.input.currency = node.value;
+        fmtCache.clear();
+        syncMoneyUnits();
+        recompute();
+        commit();
+      } else if (node.id === 'f-appeal-enabled' || node.id === 'f-cassation-enabled') {
+        setPath(state.input, node.id === 'f-appeal-enabled' ? 'appeal.enabled' : 'cassation.enabled', node.checked);
+        syncEnabledState();
+        recompute();
+        commit();
+      } else if (node.id === 'f-interestToPayment') {
+        state.input.interestToPayment = node.checked;
+        recompute();
+        commit();
+      } else if (node.id === 'f-offer-on') {
+        state.input.offer = node.checked ? state.lastOffer : null;
+        syncEnabledState();
+        syncFields();
+        recompute();
+        commit();
+      }
+    });
+
+    $('offer-range').addEventListener('input', (e) => {
+      setOfferFrom('offer-range', e.target.value);
+      sliding = true;
+      try { recompute(); } finally { sliding = false; }
+    });
+    $('offer-amount').addEventListener('input', onFieldInput);
+    $('offer-amount').addEventListener('change', onFieldChange);
+
+    ['side-claimant', 'side-defendant'].forEach((id) => {
+      $(id).addEventListener('change', (e) => {
+        if (!e.target.checked) return;
+        state.input.side = e.target.value;
+        recompute();
+        commit();
+      });
+    });
+
+    $('preset').addEventListener('change', (e) => {
+      const p = PRESETS.find((q) => q.id === e.target.value);
+      if (p) replaceInput(clone(p.input), p.id, true);
+    });
+    $('reset').addEventListener('click', () => {
+      const p = PRESETS.find((q) => q.id === state.preset) || PRESETS[0];
+      replaceInput(clone(p.input), p.id, true);
+    });
+    $('sample-mine').addEventListener('click', () => {
+      // Focus goes to the next control before the notice (and this button) disappears.
+      $('side-' + state.input.side).focus();
+      state.sample = false;
+      renderHero();
+      commit();
+    });
+    $('forget').addEventListener('click', () => {
+      // Two presses, no dialog: the first says what will go, the second (within 8 seconds) does it.
+      if (!forgetTimer) {
+        $('forget').textContent = t('forgetConfirm');
+        status('forget-status', t('forgetArmed'), 'bad');
+        forgetTimer = setTimeout(() => { disarmForget(); status('forget-status', ''); }, 8000);
+        return;
+      }
+      disarmForget();
+      forgetEverything();
+      status('forget-status', t('forgotten'), 'good');
+    });
+    $('undo').addEventListener('click', undo);
+    document.addEventListener('keydown', (e) => {
+      if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== 'z') return;
+      const target = e.target;
+      // Text boxes keep their own undo; the figure fields (text inputs too) undo the page.
+      if (target && (target.tagName === 'TEXTAREA' || (target.tagName === 'INPUT' && target.type === 'text' && !keyOf(target)))) return;
+      e.preventDefault();
+      undo();
+    });
+
+    $('lang').addEventListener('click', () => {
+      state.lang = state.lang === 'en' ? 'ar' : 'en';
+      rememberedLang = state.lang;
+      applyLang();
+      remember();
+    });
+
+    $('copy-summary').addEventListener('click', () => {
+      const text = summaryText();
+      const box = $('summary-text');
+      copyText(text).then(() => {
+        box.hidden = true;
+        status('summary-status', t('copied'), 'good');
+      }).catch(() => {
+        box.value = text;
+        box.hidden = false;
+        box.focus();
+        box.select();
+        status('summary-status', t('copyBlocked'), 'bad');
+      });
+    });
+
+    $('scn-save').addEventListener('click', () => {
+      if (!storage.available()) { status('scn-status', t('noStorage'), 'bad'); return; }
+      const name = $('scn-name').value.trim();
+      if (!name) { status('scn-status', t('needName'), 'bad'); return; }
+      const all = readSaved();
+      all[name] = { input: state.input, preset: state.preset };
+      if (!writeSaved(all)) { status('scn-status', t('noStorage'), 'bad'); return; }
+      renderSavedList(name);
+      status('scn-status', t('savedOk', { x: name }), 'good');
+    });
+    $('scn-load').addEventListener('click', () => {
+      const name = $('scn-list').value;
+      const item = readSaved()[name];
+      if (!item) return;
+      const presetId = PRESETS.some((q) => q.id === item.preset) ? item.preset : state.preset;
+      replaceInput(item.input || item, presetId, false);
+      $('scn-name').value = name;
+      status('scn-status', t('loadedOk', { x: name }), 'good');
+    });
+    $('scn-delete').addEventListener('click', () => {
+      const name = $('scn-list').value;
+      const all = readSaved();
+      if (!(name in all)) return;
+      delete all[name];
+      writeSaved(all);
+      renderSavedList();
+      status('scn-status', t('deletedOk', { x: name }), 'good');
+    });
+
+    $('io-export').addEventListener('click', () => {
+      exportJson();
+      $('io-errors').textContent = '';
+      status('io-status', '');
+    });
+    $('io-import').addEventListener('click', importJson);
+    // Tick count and the zone label depend on the bar's width.
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { if (result) renderHero(); }, 120);
+    });
+    $('io-json').addEventListener('input', () => { ioDirty = true; });
+    $('io-copy').addEventListener('click', () => {
+      const box = $('io-json');
+      // Copy the figures on screen, unless the user has typed or pasted into the box.
+      if (!ioDirty || !box.value.trim()) exportJson();
+      copyText(box.value).then(() => status('io-status', t('ioCopied'), 'good')).catch(() => {
+        box.focus();
+        box.select();
+        status('io-status', t('ioCopyBlocked'), 'bad');
+      });
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Start
+  // -------------------------------------------------------------------------
+  // The starting language: data-force-lang on <html> (set by a packager on some editions; it wins
+  // over anything remembered, and the language button still works for the visit), then the
+  // remembered language, then data-default-lang, then English.
+  const langCode = (v) => (v === 'en' || v === 'ar' ? v : null);
+  let rememberedLang = null;
+  function startingLang() {
+    const html = document.documentElement.dataset;
+    return langCode(html.forceLang) || rememberedLang || langCode(html.defaultLang) || 'en';
+  }
+
+  function restore() {
+    try {
+      const saved = JSON.parse(storage.get(STORE_LAST) || 'null');
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.input) state.input = Engine.validate(saved.input).input;
+      if (PRESETS.some((p) => p.id === saved.preset)) state.preset = saved.preset;
+      if (saved.lang === 'ar' || saved.lang === 'en') rememberedLang = saved.lang;
+      if (Number.isFinite(saved.lastOffer) && saved.lastOffer >= 0) state.lastOffer = Math.min(Engine.LIMITS.money, saved.lastOffer);
+      if (state.input.offer !== null) state.lastOffer = state.input.offer;
+      state.sample = typeof saved.sample === 'boolean' ? saved.sample : isPresetUnchanged();
+    } catch (e) { /* first visit or unreadable: keep the defaults */ }
+  }
+
+  if (!Engine) {
+    $('load-error').hidden = false;
+    document.querySelector('main').hidden = true;
+    document.querySelector('.toolbar').hidden = true;
+  } else {
+    buildGroups();
+    restore();
+    state.lang = startingLang();
+    applyLang();
+    syncFields();
+    recompute();
+    exportJson();
+    announced = $('verdict').textContent; // nothing to announce on arrival
+    committed = snapshotText();
+    if (!storage.available()) {
+      $('scn-save').disabled = true;
+      status('scn-status', t('noStorage'));
+    }
+    bindEvents();
+  }
+}
+</script>
+</body>
+</html>

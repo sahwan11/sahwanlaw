@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-default-lang="en" data-force-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words and figures | Sahwan Law</title>
+<meta name="description" content="Checks that a draft's words match its figures, its weekdays match its dates and its totals add up, and writes amounts and dates out in words.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.sahwanlaw.com/tools/words-and-figures/">
+<link rel="alternate" hreflang="en" href="https://www.sahwanlaw.com/tools/words-and-figures/">
+<link rel="alternate" hreflang="ar" href="https://www.sahwanlaw.com/ar/tools/words-and-figures/">
+<link rel="alternate" hreflang="x-default" href="https://www.sahwanlaw.com/tools/words-and-figures/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sahwan Law">
+<meta property="og:title" content="Words and figures | Sahwan Law">
+<meta property="og:description" content="Checks that a draft's words match its figures, its weekdays match its dates and its totals add up, and writes amounts and dates out in words.">
+<meta property="og:url" content="https://www.sahwanlaw.com/tools/words-and-figures/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_BH">
+<link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1a2b3c">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Arabic:wght@300..700&family=Outfit:wght@300..600&family=Playfair+Display:ital,wght@0,400..600;1,400&display=swap">
+<style>
+/* Layout: the draft is a sheet of paper with a proofreader's margin; the marks sit in a ledger beside it.
+   On a phone the ledger comes first and the sheet follows. Colours and type are the firm website's. */
+:root {
+  color-scheme: light;
+  --pearl: #f8f7f4;   /* the desk: page background */
+  --sheet: #ffffff;   /* the page of the draft, and the cards */
+  --navy: #1a3a5c;    /* headings, primary buttons, the figure side of a tie */
+  --ink: #14283f;     /* body text (a darker navy, for contrast) */
+  --muted: #5d6b7c;
+  --line: #e3e1da;
+  --gold: #c9a962;    /* brand accent: rules, the active tab, hover. Never small text on white */
+  --gold-ink: #8a6a24;/* gold that is readable as text on white and pearl */
+  --slip: #b3261e;    --slip-bg: #fbeae8;     /* proven wrong */
+  --look: #875600;    --look-bg: #fbf0d6;     /* needs a person */
+  --agree: #1f6f4a;   --agree-bg: #e5f3eb;    /* checked and fine */
+  --figure-bg: #e4ebf3;                        /* highlight behind a figure, date or total (navy tint) */
+  --words-bg: #f6eed9;                         /* highlight behind words, a weekday or a Hijri date (gold tint) */
+  --font-ui: "Outfit", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-head: "Playfair Display", "Amiri", Georgia, "Times New Roman", serif;
+  --font-doc: "Amiri", Georgia, "Times New Roman", serif;   /* the draft itself, both scripts */
+}
+:root[lang="ar"] {
+  --font-ui: "Noto Sans Arabic", "Outfit", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-head: "Amiri", "Playfair Display", Georgia, serif;
+}
+
+/* The page's own body class: the desk. Light only, whatever the host's theme. */
+.wf-body { margin: 0; background: var(--pearl); color: var(--ink); font-family: var(--font-ui); font-size: 16px;
+  line-height: 1.55; -webkit-text-size-adjust: 100%; }
+.wf, .wf *, .wf *::before, .wf *::after { box-sizing: border-box; }
+.wf { color: var(--ink); font-family: var(--font-ui); }
+.wf[hidden], .wf [hidden] { display: none !important; }
+.wf-wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.wf :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.wf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header: name block, tabs, language */
+.wf-head { padding-top: 22px; }
+:root[data-embedded] .wf-head { padding-top: 0; }
+.wf-head .wf-wrap { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 28px; }
+.wf-name { flex: 1 1 380px; min-width: 0; }
+.wf-name h1 { margin: 0; font-family: var(--font-head); font-weight: 400; font-size: 40px; line-height: 1.1;
+  color: var(--navy); text-wrap: balance; }
+.wf-name h1 em { font-style: italic; }
+:root[lang="ar"] .wf-name h1 { font-weight: 700; }
+.wf-name .wf-alt { font-size: 18px; color: var(--gold-ink); white-space: nowrap; }
+:root[dir="ltr"] .wf-name .wf-alt { margin-left: 16px; }
+:root[dir="rtl"] .wf-name .wf-alt { margin-right: 16px; }
+.wf-alt-ar { font-family: "Amiri", Georgia, serif; font-weight: 400; }
+.wf-alt-en { font-family: "Playfair Display", Georgia, serif; font-weight: 400; }
+.wf-rule { display: block; width: 48px; height: 1px; background: var(--gold); margin: 10px 0 8px; }
+.wf-tagline { margin: 0; color: var(--muted); font-size: 15px; max-width: 65ch; }
+.wf-nav { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.wf-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.wf-tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  min-height: 44px; padding: 10px 14px; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted);
+  cursor: pointer; text-transform: uppercase; letter-spacing: 0.14em; }
+.wf-tab[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--gold); }
+.wf-tab:hover { color: var(--navy); }
+:root[lang="ar"] .wf-tab, :root[lang="ar"] .wf-btn { text-transform: none; letter-spacing: 0; font-size: 14px; }
+
+/* Buttons: square rectangles, as on the website */
+.wf-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 18px; border-radius: 0; border: 1px solid #b9c6d4; background: var(--sheet);
+  color: var(--navy); font: inherit; font-size: 12px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.14em; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.wf-btn:hover { border-color: var(--gold); color: var(--gold-ink); }
+.wf-btn-primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.wf-btn-primary:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.wf-btn[disabled] { opacity: 0.45; cursor: default; border-color: var(--line); color: var(--muted); }
+.wf-btn-small { min-height: 44px; padding: 6px 12px; font-size: 12px; }
+.wf-btn-quiet { border-color: transparent; background: none; padding-inline: 8px; }
+.wf-label-btn { position: relative; }
+.wf-label-btn input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; font-size: 0; }
+.wf-label-btn:focus-within { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+.wf-main { padding: 26px 0 40px; }
+.wf-section-label { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--gold-ink);
+  text-transform: uppercase; letter-spacing: 0.14em; }
+:root[lang="ar"] .wf-section-label { text-transform: none; letter-spacing: 0; font-size: 14px; }
+
+/* Check panel: intake bar */
+.wf-intake { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.wf-hint { color: var(--muted); font-size: 14px; flex: 1 1 260px; margin: 0; }
+.wf-status { margin: 10px 0 0; font-size: 14px; color: var(--ink); min-height: 1.4em; }
+.wf-status.wf-bad { color: var(--slip); }
+
+/* Summary strip */
+.wf-strip { margin-top: 18px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.wf-counters { display: flex; gap: 8px; flex-wrap: wrap; }
+.wf-counter { appearance: none; display: inline-flex; align-items: baseline; gap: 8px; min-height: 48px;
+  padding: 6px 14px; border: 1px solid var(--line); border-radius: 0; background: var(--sheet); font: inherit;
+  cursor: pointer; color: var(--ink); }
+.wf-counter .wf-num { font-family: var(--font-head); font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+.wf-counter .wf-cl { font-size: 14px; }
+.wf-counter[data-v="mismatch"] .wf-num { color: var(--slip); }
+.wf-counter[data-v="check"] .wf-num { color: var(--look); }
+.wf-counter[data-v="ok"] .wf-num { color: var(--agree); }
+.wf-counter:hover { border-color: var(--gold); }
+.wf-counter[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 -3px 0 var(--gold); }
+.wf-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 300px; }
+.wf-chip { appearance: none; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 2px;
+  background: transparent; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
+.wf-chip .wf-cc { color: var(--muted); font-variant-numeric: tabular-nums; margin-inline-start: 4px; }
+.wf-chip:hover:not([disabled]) { border-color: var(--gold); }
+.wf-chip[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.wf-chip[aria-pressed="true"] .wf-cc { color: #dfe7f0; }
+.wf-chip[disabled] { color: var(--muted); opacity: 0.6; cursor: default; }
+.wf-strip-end { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wf-tag { display: inline-block; padding: 2px 8px; border: 1px solid var(--gold); color: var(--gold-ink);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+:root[lang="ar"] .wf-tag { letter-spacing: 0; font-size: 13px; }
+.wf-live { margin: 8px 0 0; font-size: 14px; color: var(--muted); width: 100%; }
+.wf-copyfb { width: 100%; margin: 8px 0 0; padding: 10px; background: var(--sheet); border: 1px solid var(--line);
+  font-family: var(--font-ui); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; }
+.wf-copynote { margin: 8px 0 0; font-size: 14px; color: var(--look); }
+
+/* Two columns: sheet | ledger */
+.wf-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 20px; align-items: start; }
+.wf-ledger { order: -1; min-width: 0; }
+.wf-sheet-col { min-width: 0; }
+@media (min-width: 1000px) {
+  .wf-cols { grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); gap: 28px; }
+  .wf-ledger { order: 0; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; padding-inline-end: 4px; }
+}
+
+/* The sheet */
+.wf-sheet-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.wf-switch { display: inline-flex; border: 1px solid #b9c6d4; }
+.wf-switch button { appearance: none; min-height: 44px; padding: 6px 14px; border: 0; background: var(--sheet);
+  color: var(--navy); font: inherit; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; cursor: pointer; border-radius: 0; }
+:root[lang="ar"] .wf-switch button { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.wf-switch button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.wf-switch button[disabled] { color: var(--muted); cursor: default; }
+.wf-sheet { background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 1px 3px rgba(20, 40, 63, 0.06);
+  padding: 28px 28px 32px 0; min-height: 420px; }
+:root[dir="rtl"] .wf-sheet { padding: 28px 0 32px 28px; }
+.wf-marked { font-family: var(--font-doc); font-size: 18px; line-height: 1.75; color: var(--ink); overflow-wrap: anywhere; }
+.wf-line { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: baseline; }
+.wf-line + .wf-line { margin-top: 2px; }
+.wf-line.wf-gap { margin-top: 14px; }
+.wf-gut { display: flex; justify-content: flex-end; align-items: baseline; gap: 6px; padding-inline-end: 12px;
+  border-inline-end: 1px solid var(--line); align-self: stretch; font-family: var(--font-ui); white-space: nowrap; }
+.wf-ln { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wf-gl { display: inline-block; width: 1em; text-align: center; font-family: var(--font-ui); font-weight: 700; font-size: 16px; }
+.wf-gl-mismatch { color: var(--slip); }
+.wf-gl-check { color: var(--look); }
+.wf-txt { margin: 0; padding-inline-start: 16px; white-space: pre-wrap; min-width: 0; }
+.wf-line.wf-wash > .wf-txt, .wf-tr.wf-wash > td { background: var(--slip-bg); }
+.wf-tblwrap { overflow-x: auto; margin: 8px 0; }
+.wf-tbl { border-collapse: collapse; min-width: 100%; font-size: 17px; }
+.wf-tbl td { padding: 4px 12px; border-bottom: 1px solid var(--line); vertical-align: baseline; white-space: pre-wrap; overflow-wrap: normal; word-break: keep-all;
+  font-variant-numeric: tabular-nums; }
+.wf-tbl td.wf-gut { border-bottom: 0; width: 56px; min-width: 56px; padding: 4px 12px 4px 0; display: table-cell; text-align: end; }
+:root[dir="rtl"] .wf-tbl td.wf-gut { padding: 4px 0 4px 12px; }
+.wf-sep { margin: 14px 0 14px 56px; border: 0; border-top: 1px dashed var(--line); }
+:root[dir="rtl"] .wf-sep { margin: 14px 56px 14px 0; }
+.wf-longnote { margin: 0 0 14px; padding-inline-start: 72px; font-family: var(--font-ui); font-size: 14px; color: var(--muted); }
+.wf-m { background: transparent; color: inherit; padding: 0 1px; cursor: pointer; border-radius: 1px; text-decoration-skip-ink: none; }
+.wf-r-figure, .wf-r-date, .wf-r-total { background: var(--figure-bg); }
+.wf-r-words, .wf-r-weekday, .wf-r-hijri { background: var(--words-bg); }
+.wf-m.wf-v-mismatch { text-decoration: underline wavy var(--slip); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.wf-m.wf-v-check { text-decoration: underline dotted var(--look); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.wf-m:hover { outline: 1px solid var(--gold); }
+.wf-pulse { animation: wf-pulse 1.2s ease-out 1; }
+@keyframes wf-pulse { 0% { box-shadow: 0 0 0 0 rgba(201, 169, 98, 0.9); } 100% { box-shadow: 0 0 0 10px rgba(201, 169, 98, 0); } }
+.wf-ink .wf-gl { animation: wf-ink 0.45s ease-out both; animation-delay: var(--d, 0ms); }
+@keyframes wf-ink { from { opacity: 0; transform: scale(1.8); } to { opacity: 1; transform: none; } }
+.wf-draft { display: block; width: 100%; min-height: calc(14 * 1.6em + 28px); padding: 14px 16px; border: 1px solid var(--line);
+  border-radius: 0; background: var(--sheet); color: var(--ink); font-family: var(--font-ui); font-size: 16px; line-height: 1.6; resize: vertical; }
+.wf-draft::placeholder { color: var(--muted); }
+
+/* The ledger */
+.wf-ledger-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.wf-empty { margin: 0; padding: 22px 20px; background: var(--sheet); border: 1px solid var(--line); color: var(--muted); max-width: 65ch; }
+.wf-cards { display: flex; flex-direction: column; gap: 10px; }
+.wf-card { background: var(--sheet); border: 1px solid var(--line); border-inline-start: 4px solid var(--line); padding: 14px 16px 12px; }
+.wf-card:focus { outline: 2px solid var(--navy); outline-offset: 2px; }
+.wf-card.wf-v-mismatch { border-inline-start-color: var(--slip); }
+.wf-card.wf-v-check { border-inline-start-color: var(--look); }
+.wf-card.wf-v-ok { border-inline-start-color: var(--agree); }
+.wf-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px; }
+.wf-verdict { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; }
+:root[lang="ar"] .wf-verdict { letter-spacing: 0; text-transform: none; font-size: 14px; }
+.wf-verdict-mismatch { color: var(--slip); }
+.wf-verdict-check { color: var(--look); }
+.wf-verdict-ok { color: var(--agree); }
+.wf-place { color: var(--muted); }
+.wf-tie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0; }
+.wf-tchip { font-family: var(--font-doc); font-size: 17px; line-height: 1.5; padding: 2px 8px; border-radius: 2px; overflow-wrap: anywhere; max-width: 100%; }
+.wf-tchip.wf-r-figure, .wf-tchip.wf-r-date, .wf-tchip.wf-r-total { color: var(--navy); }
+.wf-tglyph { font-weight: 700; font-size: 20px; line-height: 1; }
+.wf-v-mismatch .wf-tglyph { color: var(--slip); }
+.wf-v-check .wf-tglyph { color: var(--look); }
+.wf-v-ok .wf-tglyph { color: var(--agree); }
+.wf-card-title { margin: 0; font-family: var(--font-ui); font-size: 16px; font-weight: 600; color: var(--ink); }
+.wf-card-detail { margin: 4px 0 0; font-size: 15px; max-width: 65ch; }
+.wf-sugs { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.wf-sug { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center;
+  padding: 8px 10px; background: var(--pearl); border: 1px solid var(--line); }
+.wf-sug-label { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.wf-sug-text { font-family: var(--font-doc); font-size: 17px; overflow-wrap: anywhere; }
+.wf-card-foot { margin-top: 8px; }
+.wf-okbox { margin-top: 14px; background: var(--sheet); border: 1px solid var(--line); }
+.wf-okbox > summary { cursor: pointer; padding: 12px 16px; min-height: 44px; font-weight: 600; color: var(--agree); }
+.wf-okrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 16px; border-top: 1px solid var(--line); font-size: 14px; }
+.wf-okrow .wf-tie { margin: 0; }
+.wf-okrow .wf-tchip { font-size: 15px; }
+.wf-okrow-title { color: var(--muted); }
+
+/* Options */
+.wf-options { margin-top: 24px; background: var(--sheet); border: 1px solid var(--line); }
+.wf-options > summary { cursor: pointer; padding: 12px 16px; min-height: 44px; }
+.wf-options-body { display: flex; flex-wrap: wrap; gap: 16px 40px; padding: 4px 16px 16px; }
+.wf-fs { border: 0; margin: 0; padding: 0; min-width: 0; }
+.wf-fs legend { padding: 0; margin-bottom: 4px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.wf-choice { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer; }
+.wf-choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--navy); flex: none; }
+
+/* Write panel */
+.wf-wgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media (min-width: 900px) { .wf-wgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.wf-wcard { background: var(--sheet); border: 1px solid var(--line); padding: 22px 22px 18px; min-width: 0; }
+.wf-wcard h2 { margin: 0; font-family: var(--font-head); font-weight: 400; font-size: 28px; color: var(--navy); text-wrap: balance; }
+.wf-wcard .wf-rule { margin-bottom: 16px; }
+.wf-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; min-width: 0; }
+.wf-field label, .wf-flabel { font-size: 14px; font-weight: 600; }
+.wf-input, .wf-select { min-height: 44px; padding: 8px 10px; border: 1px solid #b9c6d4; border-radius: 0;
+  background: var(--sheet); color: var(--ink); font: inherit; font-size: 16px; width: 100%; min-width: 0; }
+.wf-input:focus, .wf-select:focus { border-color: var(--navy); }
+.wf-amount { font-size: 22px; font-variant-numeric: tabular-nums; }
+.wf-row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.wf-row3 { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: 10px; }
+.wf-custom { border: 1px dashed var(--line); padding: 12px; margin-bottom: 12px; }
+.wf-derived { margin: 0; font-size: 14px; color: var(--muted); }
+.wf-wopts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 24px; margin: 6px 0 14px; padding: 12px 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+@media (min-width: 560px) { .wf-wopts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.wf-wopts .wf-field { margin-bottom: 8px; }
+.wf-results { display: flex; flex-direction: column; gap: 10px; }
+.wf-res { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 10px 12px;
+  background: var(--pearl); border: 1px solid var(--line); }
+.wf-res-label { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.wf-res-text { font-family: var(--font-doc); font-size: 19px; line-height: 1.6; overflow-wrap: anywhere; }
+.wf-res-text[dir="ltr"] { text-align: left; }
+.wf-res-text[dir="rtl"] { text-align: right; }
+.wf-error { margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-inline-start: 4px solid var(--slip); background: var(--sheet); color: var(--slip); }
+.wf-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+
+/* Footer */
+.wf-foot { border-top: 1px solid var(--line); padding: 22px 0 32px; color: var(--muted); font-size: 14px; }
+.wf-foot p { margin: 0 0 6px; max-width: 75ch; }
+
+/* Drop outline */
+.wf-drop { position: fixed; inset: 10px; border: 2px dashed var(--navy); background: rgba(248, 247, 244, 0.92);
+  display: flex; align-items: center; justify-content: center; z-index: 50; pointer-events: none;
+  font-family: var(--font-head); font-size: 28px; color: var(--navy); text-align: center; padding: 20px; }
+
+@media (max-width: 640px) {
+  .wf-wrap { padding: 0 16px; }
+  .wf-name h1 { font-size: 28px; }
+  .wf-name .wf-alt { display: block; margin: 4px 0 0; font-size: 16px; }
+  .wf-nav { width: 100%; justify-content: space-between; }
+  .wf-tab { padding: 10px 8px; letter-spacing: 0.08em; }
+  .wf-sheet { padding: 18px 14px 22px 0; }
+  :root[dir="rtl"] .wf-sheet { padding: 18px 0 22px 14px; }
+  .wf-line { grid-template-columns: 48px minmax(0, 1fr); }
+  .wf-gut { padding-inline-end: 6px; gap: 2px; }
+  .wf-ln { font-size: 11px; }
+  .wf-tbl td.wf-gut { width: 48px; min-width: 48px; }
+  .wf-sep { margin-inline-start: 48px; }
+  .wf-txt { padding-inline-start: 10px; }
+  .wf-wcard { padding: 18px 14px 14px; }
+  .wf-row3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .wf-row3 > :first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf-ink .wf-gl, .wf-pulse { animation: none; }
+  .wf-pulse { outline: 2px solid var(--gold); }
+}
+</style>
+<style id="sl-chrome-css">
+/* Sahwan Law website chrome. Every rule is scoped under .sl-chrome so the tool is not touched. */
+.sl-chrome{--sl-navy:#1a3a5c;--sl-gold:#c9a962;--sl-pearl:#f8f7f4;--sl-sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;--sl-serif:"Playfair Display",Georgia,serif;
+  font-family:var(--sl-sans);font-size:16px;line-height:1.5;color:var(--sl-navy);text-align:start;letter-spacing:normal;-webkit-font-smoothing:antialiased;}
+.sl-chrome[lang="ar"]{--sl-sans:"Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;--sl-serif:"Amiri","Noto Sans Arabic",Georgia,serif;}
+.sl-chrome,.sl-chrome *,.sl-chrome *::before,.sl-chrome *::after{box-sizing:border-box;}
+.sl-chrome a{color:inherit;text-decoration:none;}
+.sl-chrome ul{list-style:none;margin:0;padding:0;}
+.sl-chrome p,.sl-chrome h2{margin:0;}
+.sl-chrome img{display:block;max-width:100%;}
+.sl-chrome :focus-visible{outline:2px solid var(--sl-navy);outline-offset:3px;}
+.sl-chrome .sl-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+.sl-chrome .sl-wrap{width:100%;margin:0 auto;padding:0 24px;}
+@media (min-width:640px){.sl-chrome .sl-wrap{max-width:640px;}}
+@media (min-width:768px){.sl-chrome .sl-wrap{max-width:768px;padding:0 48px;}}
+@media (min-width:1024px){.sl-chrome .sl-wrap{max-width:1024px;}}
+@media (min-width:1280px){.sl-chrome .sl-wrap{max-width:1280px;}}
+@media (min-width:1536px){.sl-chrome .sl-wrap{max-width:1536px;}}
+/* header */
+.sl-chrome .sl-header{position:relative;z-index:50;background:#fff;padding:16px 0;border-bottom:1px solid #f3f4f6;box-shadow:0 1px 2px rgba(0,0,0,.05);}
+.sl-chrome .sl-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.sl-chrome[dir="rtl"] .sl-bar{flex-direction:row-reverse;}
+.sl-chrome .sl-logo{flex:none;display:block;}
+.sl-chrome .sl-logo img{height:56px;width:auto;}
+@media (min-width:768px){.sl-chrome .sl-logo img{height:64px;}}
+.sl-chrome .sl-right{display:flex;align-items:center;gap:40px;}
+.sl-chrome .sl-links{display:flex;gap:32px;}
+.sl-chrome .sl-link{position:relative;display:block;padding:8px 0;font-size:12px;line-height:16px;text-transform:uppercase;letter-spacing:.1em;color:rgba(26,58,92,.6);transition:color .3s;}
+.sl-chrome[lang="ar"] .sl-link{font-size:13px;letter-spacing:0;}
+.sl-chrome .sl-link:hover,.sl-chrome .sl-link[aria-current]{color:var(--sl-navy);}
+.sl-chrome .sl-link[aria-current]{font-weight:500;}
+.sl-chrome .sl-ul{position:absolute;bottom:0;inset-inline-start:0;height:1px;width:0;background:var(--sl-gold);transition:width .3s;}
+.sl-chrome .sl-link:hover .sl-ul,.sl-chrome .sl-link[aria-current] .sl-ul{width:100%;}
+.sl-chrome .sl-actions{display:flex;align-items:center;gap:16px;}
+.sl-chrome .sl-contact{display:inline-block;padding:12px 24px;background:var(--sl-navy);color:#fff;font-size:10px;line-height:15px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;transition:background-color .3s;}
+.sl-chrome .sl-contact:hover{background:var(--sl-gold);}
+.sl-chrome .sl-lang{display:inline-block;padding:8px 12px;border:1px solid rgba(26,58,92,.2);color:rgba(26,58,92,.6);font-size:10px;line-height:15px;font-weight:500;text-transform:uppercase;letter-spacing:.2em;transition:color .3s,border-color .3s;}
+.sl-chrome .sl-lang[lang="ar"]{font-family:"Noto Sans Arabic",system-ui,sans-serif;font-size:12px;letter-spacing:0;}
+.sl-chrome .sl-lang[lang="en"]{font-family:"Outfit",system-ui,sans-serif;}
+.sl-chrome .sl-lang:hover{color:var(--sl-gold);border-color:var(--sl-gold);}
+.sl-chrome .sl-menu{display:none;}
+.sl-chrome .sl-menu-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--sl-navy);cursor:pointer;list-style:none;}
+.sl-chrome .sl-menu-btn::-webkit-details-marker{display:none;}
+.sl-chrome .sl-menu-btn::marker{content:"";}
+.sl-chrome .sl-panel{position:absolute;inset-inline:0;top:100%;background:#fff;border-top:1px solid #f3f4f6;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);}
+.sl-chrome .sl-panel ul{padding:12px 24px;}
+.sl-chrome .sl-mlink{display:block;padding:12px 0;font-size:14px;line-height:20px;font-weight:500;color:rgba(26,58,92,.6);}
+.sl-chrome .sl-mlink:hover,.sl-chrome .sl-mlink[aria-current]{color:var(--sl-navy);}
+@media (max-width:1023.98px){
+  .sl-chrome .sl-nav,.sl-chrome .sl-contact{display:none;}
+  .sl-chrome .sl-menu{display:block;}
+  .sl-chrome .sl-right{gap:8px;}
+  .sl-chrome .sl-actions{gap:8px;}
+}
+/* intro band */
+.sl-chrome .sl-intro{background:var(--sl-pearl);border-bottom:1px solid rgba(26,58,92,.08);padding:18px 0;}
+.sl-chrome .sl-intro-text{max-width:80ch;font-size:15px;line-height:1.6;color:rgba(26,58,92,.85);}
+.sl-chrome .sl-disclaimer{font-weight:400;color:#14283f;}
+.sl-chrome .sl-disclaimer a{color:var(--sl-navy);text-decoration:underline;text-underline-offset:3px;}
+.sl-chrome .sl-intro-note{max-width:80ch;margin-top:8px;font-size:14px;line-height:1.5;color:var(--sl-navy);font-weight:500;}
+/* contact band */
+.sl-chrome .sl-cta{background:var(--sl-pearl);padding:48px 0;border-top:1px solid rgba(26,58,92,.08);}
+.sl-chrome .sl-cta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;}
+.sl-chrome .sl-cta-title{font-family:var(--sl-serif);font-weight:400;font-size:clamp(24px,3.2vw,34px);line-height:1.25;color:var(--sl-navy);}
+.sl-chrome[lang="ar"] .sl-cta-title{font-weight:700;}
+.sl-chrome .sl-btn{display:inline-block;padding:14px 28px;background:var(--sl-navy);color:#fff;font-size:11px;line-height:16px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;transition:background-color .3s;}
+.sl-chrome[lang="ar"] .sl-btn{font-size:14px;letter-spacing:0;}
+.sl-chrome .sl-btn:hover{background:var(--sl-gold);}
+/* footer */
+.sl-chrome .sl-footer{background:var(--sl-navy);color:#fff;padding:64px 0;}
+.sl-chrome .sl-footer :focus-visible{outline-color:var(--sl-gold);}
+.sl-chrome .sl-foot-row{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:32px;text-align:center;}
+@media (min-width:768px){.sl-chrome .sl-foot-row{flex-direction:row;text-align:start;}}
+.sl-chrome .sl-foot-logo{height:48px;width:auto;filter:brightness(0) invert(1);opacity:.8;}
+@media (max-width:767.98px){.sl-chrome .sl-foot-logo{margin:0 auto;}}
+.sl-chrome .sl-foot-tag{margin-top:8px;font-size:14px;color:rgba(255,255,255,.6);}
+.sl-chrome .sl-foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 32px;font-size:14px;}
+.sl-chrome .sl-foot-nav a{color:rgba(255,255,255,.65);padding:4px 0;transition:color .2s;}
+.sl-chrome .sl-foot-nav a:hover{color:var(--sl-gold);}
+.sl-chrome .sl-copy{border-top:1px solid rgba(255,255,255,.1);margin-top:48px;padding-top:32px;text-align:center;font-size:13px;color:rgba(255,255,255,.55);}
+/* tools index */
+.sl-chrome .sl-index{background:var(--sl-pearl);padding:56px 0 64px;}
+.sl-chrome .sl-index h1{margin:0;font-family:var(--sl-serif);font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.15;color:var(--sl-navy);}
+.sl-chrome[lang="ar"] .sl-index h1{font-weight:700;}
+.sl-chrome .sl-lead{margin-top:14px;max-width:62ch;font-size:17px;line-height:1.6;color:rgba(26,58,92,.8);}
+.sl-chrome .sl-gold-rule{width:64px;height:1px;background:var(--sl-gold);margin-top:24px;}
+.sl-chrome .sl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px;margin-top:40px;}
+.sl-chrome .sl-card{display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid rgba(26,58,92,.1);padding:28px;}
+.sl-chrome .sl-card h2{font-family:var(--sl-serif);font-weight:400;font-size:26px;line-height:1.25;color:var(--sl-navy);}
+.sl-chrome[lang="ar"] .sl-card h2{font-weight:700;}
+.sl-chrome .sl-card p{font-size:15px;line-height:1.6;color:rgba(26,58,92,.8);flex:1;}
+.sl-chrome .sl-card .sl-btn{align-self:flex-start;}
+@media (prefers-reduced-motion:reduce){.sl-chrome *{transition:none !important;}}
+</style>
+</head>
+<body class="wf-body">
+<div id="site-top"><div class="sl-chrome sl-top" lang="en" dir="ltr"><header class="sl-header">
+<div class="sl-wrap sl-bar">
+<a class="sl-logo" href="/"><img src="/images/logo.png" alt="Sahwan Law, law firm in Bahrain since 1975" width="343" height="140"></a>
+<div class="sl-right">
+<nav class="sl-nav" aria-label="Main"><ul class="sl-links"><li><a class="sl-link" href="/">Home<span class="sl-ul" aria-hidden="true"></span></a></li><li><a class="sl-link" href="/#services">Services<span class="sl-ul" aria-hidden="true"></span></a></li><li><a class="sl-link" href="/#legacy">About<span class="sl-ul" aria-hidden="true"></span></a></li><li><a class="sl-link" href="/knowledge.html">Knowledge<span class="sl-ul" aria-hidden="true"></span></a></li><li><a class="sl-link" href="/tools/" aria-current="true">Tools<span class="sl-ul" aria-hidden="true"></span></a></li></ul></nav>
+<div class="sl-actions">
+<a class="sl-contact" href="/#contact">Contact</a>
+<a class="sl-lang" href="/ar/tools/words-and-figures/" hreflang="ar" lang="ar" dir="rtl">العربية</a>
+<details class="sl-menu">
+<summary class="sl-menu-btn"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="sl-sr">Menu</span></summary>
+<nav class="sl-panel" aria-label="Main"><ul><li><a class="sl-mlink" href="/">Home</a></li><li><a class="sl-mlink" href="/#services">Services</a></li><li><a class="sl-mlink" href="/#legacy">About</a></li><li><a class="sl-mlink" href="/knowledge.html">Knowledge</a></li><li><a class="sl-mlink" href="/tools/" aria-current="true">Tools</a></li><li><a class="sl-mlink" href="/#contact">Contact</a></li></ul></nav>
+</details>
+</div></div></div></header><div class="sl-intro"><div class="sl-wrap"><p class="sl-intro-text">Open a Word file or paste a draft, in Arabic or English, and the tool lists every amount whose words and figures disagree, every weekday or Hijri date that does not match its date, and every total that does not add up. It also writes any amount or date out in correct Arabic and English words, ready to copy into the draft.</p><p class="sl-intro-note sl-disclaimer">This tool is provided as is. You use it at your own risk, and our <a href="/terms/">Terms of Service</a> apply.</p></div></div></div></div>
+
+<header class="wf wf-head">
+  <div class="wf-wrap">
+    <div class="wf-name">
+      <h1 id="wf-h1"></h1>
+      <span class="wf-rule" aria-hidden="true"></span>
+      <p class="wf-tagline" data-t="tagline"></p>
+    </div>
+    <div class="wf-nav">
+      <div class="wf-tabs" role="tablist" id="wf-tablist" data-ta="tabsAria">
+        <button class="wf-tab" role="tab" id="tab-check" aria-controls="check" aria-selected="true" type="button" data-t="tabCheck"></button>
+        <button class="wf-tab" role="tab" id="tab-write" aria-controls="write" aria-selected="false" tabindex="-1" type="button" data-t="tabWrite"></button>
+      </div>
+      <button class="wf-btn wf-btn-quiet" type="button" id="lang"></button>
+    </div>
+  </div>
+</header>
+
+<main class="wf wf-main">
+  <div class="wf-wrap">
+
+    <section id="check" role="tabpanel" aria-labelledby="tab-check">
+      <div class="wf-intake">
+        <label class="wf-btn wf-btn-primary wf-label-btn"><span data-t="open"></span><input type="file" id="file" accept=".docx,.txt,.md,.text"></label>
+        <button class="wf-btn" type="button" id="load-sample" data-t="sample"></button>
+        <button class="wf-btn" type="button" id="clear" data-t="clear"></button>
+        <p class="wf-hint" data-t="hint"></p>
+      </div>
+      <p class="wf-status" id="status" aria-live="polite"></p>
+
+      <div class="wf-strip" id="strip">
+        <div class="wf-counters">
+          <button class="wf-counter" type="button" data-v="mismatch" aria-pressed="false"><span class="wf-num">0</span><span class="wf-cl"></span></button>
+          <button class="wf-counter" type="button" data-v="check" aria-pressed="false"><span class="wf-num">0</span><span class="wf-cl"></span></button>
+          <button class="wf-counter" type="button" data-v="ok" aria-pressed="false"><span class="wf-num">0</span><span class="wf-cl"></span></button>
+        </div>
+        <div class="wf-chips" id="chips" role="group"></div>
+        <div class="wf-strip-end">
+          <span class="wf-tag" id="sample-tag" data-t="sampleTag" hidden></span>
+          <button class="wf-btn" type="button" id="copy-list" data-t="copyList"></button>
+        </div>
+        <p class="wf-live" id="live" aria-live="polite"></p>
+        <pre class="wf-copyfb" id="copy-fallback" hidden></pre>
+      </div>
+
+      <div class="wf-cols">
+        <div class="wf-sheet-col">
+          <div class="wf-sheet-bar">
+            <p class="wf-section-label" data-t="sheetLabel"></p>
+            <div class="wf-switch" role="group" data-ta="viewAria">
+              <button type="button" id="view-marked" aria-pressed="true" data-t="viewMarked"></button>
+              <button type="button" id="view-text" aria-pressed="false" data-t="viewText"></button>
+            </div>
+          </div>
+          <div class="wf-sheet">
+            <div class="wf-marked" id="marked"></div>
+            <textarea class="wf-draft" id="draft" dir="auto" spellcheck="false" rows="16" data-tph="placeholder" data-ta="draftAria" hidden></textarea>
+          </div>
+        </div>
+        <aside class="wf-ledger" id="ledger" data-ta="ledgerAria">
+          <div class="wf-ledger-head"><p class="wf-section-label" data-t="ledgerLabel"></p></div>
+          <div id="ledger-body"></div>
+        </aside>
+      </div>
+
+      <details class="wf-options" id="options">
+        <summary data-t="options"></summary>
+        <div class="wf-options-body">
+          <fieldset class="wf-fs">
+            <legend data-t="orderLegend"></legend>
+            <label class="wf-choice"><input type="radio" name="order" id="order-day" value="day" checked><span data-t="dayFirst"></span></label>
+            <label class="wf-choice"><input type="radio" name="order" id="order-month" value="month"><span data-t="monthFirst"></span></label>
+          </fieldset>
+          <fieldset class="wf-fs">
+            <legend data-t="checksLegend"></legend>
+            <label class="wf-choice"><input type="checkbox" id="chk-words" data-check="words" checked><span data-t="chkWords"></span></label>
+            <label class="wf-choice"><input type="checkbox" id="chk-weekday" data-check="weekday" checked><span data-t="chkWeekday"></span></label>
+            <label class="wf-choice"><input type="checkbox" id="chk-hijri" data-check="hijri" checked><span data-t="chkHijri"></span></label>
+            <label class="wf-choice"><input type="checkbox" id="chk-totals" data-check="totals" checked><span data-t="chkTotals"></span></label>
+            <label class="wf-choice"><input type="checkbox" id="chk-dates" data-check="dates" checked><span data-t="chkDates"></span></label>
+          </fieldset>
+        </div>
+      </details>
+    </section>
+
+    <section id="write" role="tabpanel" aria-labelledby="tab-write" hidden>
+      <div class="wf-wgrid">
+        <div class="wf-wcard" id="amount-card">
+          <h2 data-t="amountCard"></h2>
+          <span class="wf-rule" aria-hidden="true"></span>
+          <div class="wf-row2">
+            <div class="wf-field"><label for="amount" data-t="amountLabel"></label>
+              <input class="wf-input wf-amount" type="text" id="amount" inputmode="decimal" dir="ltr" autocomplete="off" value="12,500.500"></div>
+            <div class="wf-field"><label for="unit" data-t="unitLabel"></label>
+              <select class="wf-select" id="unit"></select></div>
+          </div>
+          <div class="wf-custom" id="custom" hidden>
+            <div class="wf-row2">
+              <div class="wf-field"><label for="n-ar-s" data-t="nArS"></label><input class="wf-input" type="text" id="n-ar-s" dir="rtl" lang="ar" value="سيارة"></div>
+              <div class="wf-field"><label for="n-ar-d" data-t="nArD"></label><input class="wf-input" type="text" id="n-ar-d" dir="rtl" lang="ar" value="سيارتان"></div>
+              <div class="wf-field"><label for="n-ar-p" data-t="nArP"></label><input class="wf-input" type="text" id="n-ar-p" dir="rtl" lang="ar" value="سيارات"></div>
+              <div class="wf-field"><label for="n-ar-g" data-t="nArG"></label><select class="wf-select" id="n-ar-g"><option value="m" data-t="masc"></option><option value="f" data-t="fem" selected></option></select></div>
+              <div class="wf-field"><label for="n-en-s" data-t="nEnS"></label><input class="wf-input" type="text" id="n-en-s" dir="ltr" lang="en" value="car"></div>
+              <div class="wf-field"><label for="n-en-p" data-t="nEnP"></label><input class="wf-input" type="text" id="n-en-p" dir="ltr" lang="en" value="cars"></div>
+            </div>
+            <p class="wf-derived" id="derived"></p>
+          </div>
+          <div class="wf-wopts">
+            <div>
+              <p class="wf-section-label" data-t="grpArabic"></p>
+              <div class="wf-field"><label for="o-case" data-t="oCase"></label>
+                <select class="wf-select" id="o-case"><option value="nom" data-t="caseNom"></option><option value="obl" data-t="caseObl"></option></select></div>
+              <label class="wf-choice"><input type="checkbox" id="o-only"><span data-t="oOnly"></span></label>
+              <label class="wf-choice" id="row-nat"><input type="checkbox" id="o-nat" checked><span data-t="oNat"></span></label>
+              <div class="wf-row2">
+                <div class="wf-field"><label for="o-hundred" data-t="oHundred"></label>
+                  <select class="wf-select" id="o-hundred"><option value="مائة">مائة</option><option value="مئة">مئة</option></select></div>
+                <div class="wf-field"><label for="o-tanwin" data-t="oTanwin"></label>
+                  <select class="wf-select" id="o-tanwin"><option value="alif">ألفاً</option><option value="before">ألفًا</option><option value="none">ألفا</option></select></div>
+                <div class="wf-field"><label for="o-digits" data-t="oDigits"></label>
+                  <select class="wf-select" id="o-digits"><option value="latn">123</option><option value="arab">١٢٣</option></select></div>
+                <div class="wf-field" id="row-gender"><label for="o-gender" data-t="oGender"></label>
+                  <select class="wf-select" id="o-gender"><option value="m" data-t="masc"></option><option value="f" data-t="fem"></option></select></div>
+              </div>
+            </div>
+            <div>
+              <p class="wf-section-label" data-t="grpEnglish"></p>
+              <label class="wf-choice"><input type="checkbox" id="o-and" checked><span data-t="oAnd"></span></label>
+              <label class="wf-choice"><input type="checkbox" id="o-only-en"><span data-t="oOnlyEn"></span></label>
+              <label class="wf-choice" id="row-first"><input type="checkbox" id="o-first"><span data-t="oFirst"></span></label>
+              <div class="wf-field"><label for="o-encase" data-t="oCase2"></label>
+                <select class="wf-select" id="o-encase"><option value="auto" data-t="caseAuto"></option><option value="title" data-t="encTitle"></option><option value="lower" data-t="encLower"></option><option value="upper" data-t="encUpper"></option><option value="sentence" data-t="encSentence"></option></select></div>
+            </div>
+          </div>
+          <p class="wf-error" id="amount-error" role="status" hidden></p>
+          <div class="wf-results" id="amount-results"></div>
+        </div>
+
+        <div class="wf-wcard" id="date-card">
+          <h2 data-t="dateCard"></h2>
+          <span class="wf-rule" aria-hidden="true"></span>
+          <div class="wf-field"><label for="gdate" data-t="gdate"></label>
+            <input class="wf-input" type="date" id="gdate" dir="ltr" min="1900-01-01" max="2100-12-31"></div>
+          <fieldset class="wf-fs" id="hijri-fields">
+            <legend data-t="hdate"></legend>
+            <div class="wf-row3">
+              <div class="wf-field"><label for="hday" data-t="hDay"></label><select class="wf-select" id="hday"></select></div>
+              <div class="wf-field"><label for="hmonth" data-t="hMonth"></label><select class="wf-select" id="hmonth"></select></div>
+              <div class="wf-field"><label for="hyear" data-t="hYear"></label><input class="wf-input" type="number" id="hyear" inputmode="numeric" min="1318" max="1524" dir="ltr"></div>
+            </div>
+          </fieldset>
+          <p class="wf-note" id="no-hijri" data-t="noHijri" hidden></p>
+          <p class="wf-error" id="date-error" role="status" hidden></p>
+          <div class="wf-results" id="date-results"></div>
+          <p class="wf-note" id="hijri-note" data-t="hijriNote"></p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="wf wf-foot">
+  <div class="wf-wrap">
+    <p data-t="foot1"></p>
+    <p data-t="foot2"></p>
+  </div>
+</footer>
+
+<div class="wf wf-drop" id="drop" hidden><span data-t="drop"></span></div>
+<div id="site-bottom"><div class="sl-chrome sl-bottom" lang="en" dir="ltr"><section class="sl-cta" aria-labelledby="sl-cta-title"><div class="sl-wrap sl-cta-row"><h2 class="sl-cta-title" id="sl-cta-title">Talk to us about your case</h2><a class="sl-btn" href="/#contact">Contact us</a></div></section><footer class="sl-footer"><div class="sl-wrap"><div class="sl-foot-row"><div class="sl-foot-brand"><img class="sl-foot-logo" src="/images/logo.png" alt="Sahwan Law" width="343" height="140"><p class="sl-foot-tag">Established 1975 • Manama, Bahrain</p></div><nav class="sl-foot-nav" aria-label="Footer"><a href="/">Home</a><a href="/#services">Services</a><a href="/sijilat/">Sijilat</a><a href="/#contact">Contact</a></nav></div><p class="sl-copy">© 2025 Salman A. Sahwan Attorneys &amp; Legal Consultants. All rights reserved.</p></div></footer></div><script>
+(function () {
+  "use strict";
+  var TITLE = "Words and figures | Sahwan Law";
+  var FONTS = "";
+  if (FONTS) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = FONTS; document.head.appendChild(l); }
+  function keep() { if (document.title !== TITLE) document.title = TITLE; }
+  keep();
+  if (window.MutationObserver) new MutationObserver(keep).observe(document.head, { childList: true, subtree: true, characterData: true });
+  var menus = document.querySelectorAll(".sl-chrome details.sl-menu");
+  Array.prototype.forEach.call(menus, function (d) {
+    var s = d.querySelector("summary");
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.open) { d.open = false; s.focus(); } });
+    d.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) d.open = false; });
+    document.addEventListener("click", function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  });
+})();
+</script></div>
+<script src="/tools/words-and-figures/wf-data.js"></script>
+<script src="/tools/words-and-figures/wf-words.js"></script>
+<script src="/tools/words-and-figures/wf-parse.js"></script>
+<script src="/tools/words-and-figures/wf-dates.js"></script>
+<script src="/tools/words-and-figures/wf-scan.js"></script>
+<script src="/tools/words-and-figures/wf-docx.js"></script>
+<script>
+(function () {
+  'use strict';
+  var WF = window.WF;
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Words the interface shows, in both languages
+  // ---------------------------------------------------------------------------
+  var T = {
+    en: {
+      docTitle: 'Words and figures',
+      tagline: "Checks that a draft's words match its figures, its weekdays match its dates, and its totals add up.",
+      tabsAria: 'What to do', tabCheck: 'Check a draft', tabWrite: 'Write it out',
+      langBtn: 'عربي', langAria: 'Switch the interface to Arabic',
+      open: 'Open a Word file', sample: 'Load the sample', clear: 'Clear',
+      hint: 'Or paste the draft into the sheet, or drop a Word file anywhere on this page.',
+      drop: 'Drop the Word file to check it.',
+      noDecomp: 'This browser cannot open Word files. Paste the text instead.',
+      doc: 'Old .doc files are not supported. Save it as .docx in Word, or paste the text.',
+      pdf: 'PDF is not supported. Copy the text from the PDF and paste it.',
+      otherType: 'This kind of file cannot be read here. Open a .docx or .txt file, or paste the text.',
+      e_NOT_A_ZIP: 'This file is not a Word document this page can read. Save it again as .docx in Word, or paste the text.',
+      e_NOT_A_DOCX: 'This file is not a Word document. Open a .docx file, or paste the text.',
+      e_ENCRYPTED: 'This Word file is protected with a password. Remove the password in Word, or paste the text.',
+      e_UNSUPPORTED_ZIP: 'This file is packed in a way this page cannot read. Save it again in Word, or paste the text.',
+      e_TOO_LARGE: 'This file is too large to open here. Paste the text, or split the file.',
+      readFail: 'The file could not be read. Try again, or paste the text.',
+      readDocx: 'Read {name}: {p} paragraphs, {t} tables.', readTxt: 'Read {name}.',
+      n_HAS_FOOTNOTES: 'Footnotes and endnotes were added at the end.',
+      n_HAS_TRACKED_CHANGES: 'Deleted text in tracked changes was left out.',
+      n_HAS_TEXTBOXES: 'Text in text boxes was included.',
+      n_HAS_HIDDEN_TEXT: 'Hidden text was left out.',
+      tooLong: 'This draft is too long to check here.',
+      checking: 'Checking…',
+      sheetLabel: 'The draft', viewAria: 'How to show the draft', viewMarked: 'Marked', viewText: 'Text',
+      placeholder: 'Paste the draft here.', draftAria: 'The draft',
+      ledgerLabel: 'What the check found', ledgerAria: 'Findings',
+      cMismatch: 'slips', cMismatch1: 'slip', cCheck: 'to look at', cCheck1: 'to look at', cOk: 'agree', cOk1: 'agrees',
+      tWords: 'Words and figures', tWeekday: 'Weekdays', tHijri: 'Hijri dates', tTotal: 'Totals', tDate: 'Dates',
+      sWords: 'Words and figures', sWeekday: 'Weekday', sHijri: 'Hijri date', sTotal: 'Total', sDate: 'Date',
+      chipsAria: 'Show only these kinds',
+      copyList: 'Copy the list', sampleTag: 'Sample',
+      live: '{a} {al}, {b} to look at, {c} {cl}.',
+      line: 'line {n}', tableRow: 'table row',
+      vMismatch: 'Slip', vCheck: 'Look', vOk: 'Agrees',
+      okSummary: '{n} statements agree', okSummary1: '1 statement agrees',
+      emptyStart: 'Paste a draft or open a Word file to start.',
+      emptyNothing: 'Nothing here can be checked: no figure with its words, no weekday with a date, no Hijri and Gregorian pair, no table total.',
+      emptyClean: 'No slips. {n} statements were checked and they agree.',
+      emptyClean1: 'No slips. 1 statement was checked and it agrees.',
+      emptyFiltered: 'No finding matches these filters.',
+      rowsAddUp: 'rows add up to {x}', totalSays: 'total {y}',
+      showInDraft: 'Show in the draft', copy: 'Copy', copied: 'Copied',
+      copyBlocked: 'Copying was blocked. The text is selected: press Ctrl+C or Cmd+C.',
+      longNote: 'Long draft: showing the marked lines only ({n} of {m})',
+      listLine: 'Line {n}',
+      options: 'Options', orderLegend: 'A date like 03/04/2026 is read as',
+      dayFirst: '3 April (day first)', monthFirst: '4 March (month first)',
+      checksLegend: 'Check', chkWords: 'words against figures', chkWeekday: 'weekdays', chkHijri: 'Hijri dates',
+      chkTotals: 'table totals', chkDates: 'impossible dates',
+      amountCard: 'Amount or count', amountLabel: 'Amount or number', unitLabel: 'Currency, or what is counted',
+      gCurrency: 'Currency', gCounted: 'Counted in drafts', gOther: 'Other',
+      uPercent: 'per cent', uPlain: 'a plain number', uCustom: 'another noun',
+      nArS: 'Arabic singular', nArD: 'Arabic dual', nArP: 'Arabic plural', nArG: 'Gender',
+      nEnS: 'English singular', nEnP: 'English plural', masc: 'masculine', fem: 'feminine',
+      derived: 'Used: dual {d} / {d2}; accusative {a}.',
+      grpArabic: 'Arabic', grpEnglish: 'English',
+      oCase: 'Case', caseNom: 'خمسون، ألفان (nominative)', caseObl: 'خمسين، ألفين (accusative and genitive)',
+      oOnly: 'فقط … لا غير', oNat: 'Currency with its country (دينار بحريني)', oHundred: 'Spelling', oTanwin: 'Tanwin',
+      oDigits: 'Digits', oGender: 'Counting something',
+      oAnd: '"and" after hundreds', oOnlyEn: '"Only" at the end', oFirst: 'Currency first', oCase2: 'Capitals',
+      caseAuto: 'automatic', encTitle: 'Title Case', encLower: 'lower case', encUpper: 'UPPER CASE', encSentence: 'Sentence case',
+      rAr: 'In Arabic words', rArLine: 'Arabic, with the figure', rEn: 'In English words', rEnLine: 'English, with the figure',
+      eNum: 'Enter a number.', eDecCur: '{code} takes at most {n} decimal places.', eDecNoun: 'A count of {what} has no decimals.',
+      eDecPlain: 'At most {n} decimal places.', eLarge: 'Too large. The limit is 999,999,999,999,999.',
+      eNeg: 'Enter zero or a number above it.', eNoun: 'Fill in every form of the noun above.',
+      dateCard: 'Date', gdate: 'Gregorian date', hdate: 'Hijri date', hDay: 'Day', hMonth: 'Month', hYear: 'Year',
+      dWdAr: 'Weekday in Arabic', dWdEn: 'Weekday in English',
+      dArG: 'Arabic words (Gregorian)', dArH: 'Arabic words (Hijri)', dArL: 'Arabic line with both dates',
+      dEnG: 'English words (Gregorian)', dEnH: 'English words (Hijri)', dEnL: 'English line with both dates',
+      eDate: 'Enter a date.', eHijri30: 'This Hijri month has {n} days in the Umm al-Qura calendar.',
+      eRange: 'This date is outside the range this page can convert (1900 to 2100).',
+      hijriNote: 'Hijri dates follow the Umm al-Qura calendar. The official date can differ by a day.',
+      noHijri: 'This browser has no Hijri calendar, so Hijri dates are not shown.',
+      foot1: 'It checks only what arithmetic and the calendar can prove. It does not read the draft\'s meaning, and a clean result is not a review.',
+      foot2: 'The check runs inside this page, in your browser. The draft is not uploaded and not saved.'
+    },
+    ar: {
+      docTitle: 'رقماً وكتابةً',
+      tagline: 'يتحقق من مطابقة المبالغ بالحروف لأرقامها، وأيام الأسبوع لتواريخها، والمجاميع لبنودها.',
+      tabsAria: 'المهمة', tabCheck: 'تدقيق مسودة', tabWrite: 'الكتابة بالحروف',
+      langBtn: 'English', langAria: 'تحويل الواجهة إلى الإنجليزية',
+      open: 'فتح ملف Word', sample: 'تحميل النموذج', clear: 'مسح',
+      hint: 'أو الصق نص المسودة في الورقة، أو أفلت ملف Word في أي موضع من هذه الصفحة.',
+      drop: 'أفلت ملف Word لتدقيقه.',
+      noDecomp: 'لا يستطيع هذا المتصفح فتح ملفات Word. الصق النص بدلاً من ذلك.',
+      doc: 'ملفات ‎.doc‎ القديمة غير مدعومة. احفظ الملف بصيغة ‎.docx‎ في برنامج Word، أو الصق النص.',
+      pdf: 'ملفات PDF غير مدعومة. انسخ النص من ملف PDF والصقه هنا.',
+      otherType: 'لا يمكن قراءة هذا النوع من الملفات هنا. افتح ملفاً بصيغة ‎.docx‎ أو ‎.txt‎، أو الصق النص.',
+      e_NOT_A_ZIP: 'هذا الملف ليس مستند Word يمكن قراءته هنا. احفظه مجدداً بصيغة ‎.docx‎ في برنامج Word، أو الصق النص.',
+      e_NOT_A_DOCX: 'هذا الملف ليس مستند Word. افتح ملفاً بصيغة ‎.docx‎، أو الصق النص.',
+      e_ENCRYPTED: 'ملف Word هذا محمي بكلمة مرور. أزل كلمة المرور في برنامج Word، أو الصق النص.',
+      e_UNSUPPORTED_ZIP: 'هذا الملف محفوظ بطريقة لا تستطيع هذه الصفحة قراءتها. احفظه مجدداً في برنامج Word، أو الصق النص.',
+      e_TOO_LARGE: 'هذا الملف أكبر من أن يُفتح هنا. الصق النص، أو قسّم الملف.',
+      readFail: 'تعذّرت قراءة الملف. أعد المحاولة، أو الصق النص.',
+      readDocx: 'قُرئ الملف «{name}». عدد الفقرات: {p}، وعدد الجداول: {t}.', readTxt: 'قُرئ الملف «{name}».',
+      n_HAS_FOOTNOTES: 'أُضيفت الحواشي السفلية والختامية في آخر النص.',
+      n_HAS_TRACKED_CHANGES: 'استُبعد النص المحذوف في تعقّب التغييرات.',
+      n_HAS_TEXTBOXES: 'أُدرج النص الوارد في مربعات النص.',
+      n_HAS_HIDDEN_TEXT: 'استُبعد النص المخفي.',
+      tooLong: 'هذه المسودة أطول من أن تُدقَّق هنا.',
+      checking: 'جارٍ التدقيق…',
+      sheetLabel: 'المسودة', viewAria: 'طريقة عرض المسودة', viewMarked: 'مع العلامات', viewText: 'النص',
+      placeholder: 'الصق نص المسودة هنا.', draftAria: 'المسودة',
+      ledgerLabel: 'نتائج التدقيق', ledgerAria: 'النتائج',
+      cMismatch: 'اختلاف', cMismatch1: 'اختلاف', cCheck: 'للمراجعة', cCheck1: 'للمراجعة', cOk: 'مطابق', cOk1: 'مطابق',
+      tWords: 'الرقم والكتابة', tWeekday: 'أيام الأسبوع', tHijri: 'التواريخ الهجرية', tTotal: 'المجاميع', tDate: 'التواريخ',
+      sWords: 'الرقم والكتابة', sWeekday: 'اليوم والتاريخ', sHijri: 'التاريخ الهجري', sTotal: 'المجموع', sDate: 'التاريخ',
+      chipsAria: 'عرض هذه الأنواع وحدها',
+      copyList: 'نسخ القائمة', sampleTag: 'نموذج',
+      live: 'الاختلافات: {a}، وللمراجعة: {b}، والمطابق: {c}.',
+      line: 'السطر {n}', tableRow: 'صف في جدول',
+      vMismatch: 'اختلاف', vCheck: 'للمراجعة', vOk: 'مطابق',
+      okSummary: 'البيانات المطابقة: {n}', okSummary1: 'البيانات المطابقة: 1',
+      emptyStart: 'الصق نص مسودة أو افتح ملف Word للبدء.',
+      emptyNothing: 'لا يوجد هنا ما يمكن التحقق منه: لا رقم مقترن بكتابته بالحروف، ولا يوم مقترن بتاريخ، ولا تاريخ هجري مقترن بتاريخ ميلادي، ولا مجموع في جدول.',
+      emptyClean: 'لا اختلافات. عدد البيانات التي جرى التحقق منها: {n}، وجميعها مطابقة.',
+      emptyClean1: 'لا اختلافات. جرى التحقق من بيان واحد، وهو مطابق.',
+      emptyFiltered: 'لا توجد نتيجة توافق عوامل التصفية المختارة.',
+      rowsAddUp: 'حاصل جمع البنود {x}', totalSays: 'المجموع المذكور {y}',
+      showInDraft: 'عرض في المسودة', copy: 'نسخ', copied: 'تم النسخ',
+      copyBlocked: 'تعذّر النسخ. النص محدَّد: اضغط Ctrl+C أو Cmd+C.',
+      longNote: 'مسودة طويلة: تُعرض الأسطر المؤشَّر عليها فقط ({n} من {m})',
+      listLine: 'السطر {n}',
+      options: 'الخيارات', orderLegend: 'يُقرأ التاريخ المكتوب بصيغة 03/04/2026 على أنه',
+      dayFirst: '3 أبريل (اليوم أولاً)', monthFirst: '4 مارس (الشهر أولاً)',
+      checksLegend: 'التحقق من', chkWords: 'مطابقة الكتابة بالحروف للأرقام', chkWeekday: 'أيام الأسبوع', chkHijri: 'التواريخ الهجرية',
+      chkTotals: 'مجاميع الجداول', chkDates: 'التواريخ المستحيلة',
+      amountCard: 'مبلغ أو عدد', amountLabel: 'المبلغ أو العدد', unitLabel: 'العملة أو المعدود',
+      gCurrency: 'العملات', gCounted: 'معدودات شائعة في المحررات', gOther: 'أخرى',
+      uPercent: 'نسبة مئوية', uPlain: 'رقم مجرد', uCustom: 'معدود آخر',
+      nArS: 'المفرد بالعربية', nArD: 'المثنى بالعربية', nArP: 'الجمع بالعربية', nArG: 'التذكير والتأنيث',
+      nEnS: 'المفرد بالإنجليزية', nEnP: 'الجمع بالإنجليزية', masc: 'مذكر', fem: 'مؤنث',
+      derived: 'الصيغ المستعملة: المثنى {d} / {d2}، والمنصوب {a}.',
+      grpArabic: 'العربية', grpEnglish: 'الإنجليزية',
+      oCase: 'الإعراب', caseNom: 'خمسون، ألفان (الرفع)', caseObl: 'خمسين، ألفين (النصب والجر)',
+      oOnly: 'فقط … لا غير', oNat: 'ذكر بلد العملة (دينار بحريني)', oHundred: 'رسم «مائة»', oTanwin: 'التنوين',
+      oDigits: 'الأرقام', oGender: 'جنس المعدود',
+      oAnd: '«and» بعد المئات', oOnlyEn: '«Only» في آخر المبلغ', oFirst: 'تقديم العملة على المبلغ', oCase2: 'حالة الأحرف',
+      caseAuto: 'تلقائي', encTitle: 'أول كل كلمة كبير (Title Case)', encLower: 'أحرف صغيرة (lower case)', encUpper: 'أحرف كبيرة (UPPER CASE)', encSentence: 'أول الجملة كبير (Sentence case)',
+      rAr: 'بالحروف العربية', rArLine: 'بالعربية مع الرقم', rEn: 'بالحروف الإنجليزية', rEnLine: 'بالإنجليزية مع الرقم',
+      eNum: 'أدخل رقماً.', eDecCur: 'لا تزيد الخانات العشرية في {code} على {n}.', eDecNoun: 'لا يقبل عدد {what} الكسور.',
+      eDecPlain: 'لا تزيد الخانات العشرية على {n}.', eLarge: 'الرقم كبير جداً. الحد الأقصى 999,999,999,999,999.',
+      eNeg: 'أدخل صفراً أو رقماً أكبر منه.', eNoun: 'أكمل جميع صيغ المعدود أعلاه.',
+      dateCard: 'التاريخ', gdate: 'التاريخ الميلادي', hdate: 'التاريخ الهجري', hDay: 'اليوم', hMonth: 'الشهر', hYear: 'السنة',
+      dWdAr: 'اليوم بالعربية', dWdEn: 'اليوم بالإنجليزية',
+      dArG: 'بالحروف العربية (ميلادي)', dArH: 'بالحروف العربية (هجري)', dArL: 'بالعربية بالتاريخين معاً',
+      dEnG: 'بالحروف الإنجليزية (ميلادي)', dEnH: 'بالحروف الإنجليزية (هجري)', dEnL: 'بالإنجليزية بالتاريخين معاً',
+      eDate: 'أدخل تاريخاً.', eHijri30: 'عدد أيام هذا الشهر الهجري {n} يوماً وفق تقويم أم القرى.',
+      eRange: 'هذا التاريخ خارج النطاق الذي تستطيع هذه الصفحة تحويله (من 1900 إلى 2100).',
+      hijriNote: 'تتبع التواريخ الهجرية تقويم أم القرى، وقد يختلف التاريخ الرسمي عنها بيوم واحد.',
+      noHijri: 'لا يتوفر التقويم الهجري في هذا المتصفح، لذا لا تُعرض التواريخ الهجرية.',
+      foot1: 'لا تتحقق هذه الأداة إلا مما يمكن إثباته بالحساب والتقويم، ولا تقرأ مضمون المسودة، وخلوّ النتيجة من الاختلافات لا يُغني عن المراجعة.',
+      foot2: 'يجري التدقيق داخل هذه الصفحة في متصفحك، ولا تُرفع المسودة ولا تُحفظ.'
+    }
+  };
+  var NOUN_LABELS = {
+    hissa: ['shares in a W.L.L. (حصص)', 'حصص (شركة ذات مسؤولية محدودة)'],
+    sahm: ['company shares (أسهم)', 'أسهم (شركة مساهمة)'],
+    day: ['days', 'أيام'], week: ['weeks', 'أسابيع'], month: ['months', 'أشهر'], year: ['years', 'سنوات'],
+    instalment: ['instalments', 'أقساط'], cheque: ['cheques', 'شيكات'], sqm: ['square metres', 'أمتار مربعة']
+  };
+  var TYPES = ['words', 'weekday', 'hijri', 'total', 'date'];
+  var TYPE_KEY = { words: 'Words', weekday: 'Weekday', hijri: 'Hijri', total: 'Total', date: 'Date' };
+  var GLYPH = { mismatch: '≠', check: '?', ok: '=' };
+  var VKEY = { mismatch: 'vMismatch', check: 'vCheck', ok: 'vOk' };
+  var SEV = { ok: 0, check: 1, mismatch: 2 };
+  var MAX_CHARS = 2000000;
+  var LONG_LINES = 3000;
+  var STORE_KEY = 'words-and-figures:prefs';
+
+  var lang = 'en';
+  function t(key, vars) {
+    var s = T[lang][key];
+    if (s === undefined) s = T.en[key];
+    if (s === undefined) return '';
+    if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] === undefined ? m : String(vars[k]); });
+    return s;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Preferences: never the draft, a file name or a finding. Storage may be missing in a sandboxed frame.
+  // ---------------------------------------------------------------------------
+  var prefs = {};
+  try { prefs = JSON.parse(window.localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { prefs = {}; }
+  if (typeof prefs !== 'object' || Array.isArray(prefs)) prefs = {};
+  function savePrefs() {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(prefs)); } catch (e) { /* works without storage */ }
+  }
+
+  try { if (window.self !== window.top) document.documentElement.setAttribute('data-embedded', ''); }
+  catch (e) { document.documentElement.setAttribute('data-embedded', ''); }
+
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduceMotion = false; }
+
+  // ---------------------------------------------------------------------------
+  // Copying
+  // ---------------------------------------------------------------------------
+  function selectNode(node) {
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(node);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch (e) { /* nothing more to do */ }
+  }
+  function copyNote(btn, text) {
+    var box = btn.closest('.wf-card, .wf-wcard, .wf-strip') || btn.parentNode;
+    var note = box.querySelector('.wf-copynote');
+    if (!note) {
+      note = el('p', 'wf-copynote');
+      note.setAttribute('role', 'status');
+      box.appendChild(note);
+    }
+    note.textContent = text;
+  }
+  function copyText(btn, text, target) {
+    var done = function () {
+      var label = btn.dataset.label || btn.textContent;
+      btn.dataset.label = label;
+      btn.textContent = t('copied');
+      clearTimeout(btn._wfTimer);
+      btn._wfTimer = setTimeout(function () { btn.textContent = btn.dataset.label; }, 1500);
+    };
+    var refused = function () {
+      if (typeof target === 'function') target = target();
+      if (target) selectNode(target);
+      copyNote(btn, t('copyBlocked'));
+    };
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { refused(); return; }
+      navigator.clipboard.writeText(text).then(done, refused);
+    } catch (e) { refused(); }
+  }
+  function copyButton(getText, target) {
+    var b = el('button', 'wf-btn wf-btn-small', t('copy'));
+    b.type = 'button';
+    b.addEventListener('click', function () { copyText(b, getText(), target); });
+    return b;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Check panel
+  // ---------------------------------------------------------------------------
+  var draft = $('draft');
+  var marked = $('marked');
+  var S = { result: null, text: '', view: 'marked', verdicts: {}, types: {}, status: null, busy: false, token: 0, timer: 0, tooLong: false };
+
+  function checkOptions() {
+    var checks = {};
+    document.querySelectorAll('[data-check]').forEach(function (c) { checks[c.dataset.check] = c.checked; });
+    return { dayFirst: !$('order-month').checked, checks: checks };
+  }
+
+  function sampleLang() {
+    var v = draft.value;
+    if (v === WF.scan.SAMPLES.en) return 'en';
+    if (v === WF.scan.SAMPLES.ar) return 'ar';
+    return null;
+  }
+
+  function runCheck() {
+    clearTimeout(S.timer);
+    var text = draft.value;
+    var token = ++S.token;
+    S.text = text;
+    S.tooLong = text.length > MAX_CHARS;
+    if (S.tooLong || !text.trim()) {
+      S.result = null;
+      S.busy = false;
+      render(false);
+      return;
+    }
+    var go = function () {
+      if (token !== S.token) return;
+      S.result = WF.scan.check(text, checkOptions());
+      S.busy = false;
+      render(true);
+    };
+    if (text.length > 200000) {
+      S.busy = true;
+      $('live').textContent = t('checking');
+      var body = $('ledger-body');
+      body.replaceChildren(el('p', 'wf-empty', t('checking')));
+      requestAnimationFrame(function () { setTimeout(go, 0); });
+    } else go();
+  }
+
+  function setStatus(key, vars, bad, notes) {
+    S.status = key ? { key: key, vars: vars, bad: !!bad, notes: notes || [] } : null;
+    renderStatus();
+  }
+  function renderStatus() {
+    var st = $('status');
+    if (!S.status) { st.textContent = ''; st.classList.remove('wf-bad'); return; }
+    var parts = [t(S.status.key, S.status.vars)];
+    S.status.notes.forEach(function (n) { var s = t('n_' + n); if (s) parts.push(s); });
+    st.textContent = parts.join(' ');
+    st.classList.toggle('wf-bad', S.status.bad);
+  }
+
+  function setView(v) {
+    var empty = !draft.value.trim();
+    if (empty) v = 'text';
+    S.view = v;
+    var isMarked = v === 'marked';
+    marked.hidden = !isMarked;
+    draft.hidden = isMarked;
+    $('view-marked').setAttribute('aria-pressed', String(isMarked));
+    $('view-text').setAttribute('aria-pressed', String(!isMarked));
+    $('view-marked').disabled = empty;
+  }
+
+  function visible(f) {
+    var vs = Object.keys(S.verdicts).filter(function (k) { return S.verdicts[k]; });
+    var ts = Object.keys(S.types).filter(function (k) { return S.types[k]; });
+    return (!vs.length || vs.indexOf(f.verdict) >= 0) && (!ts.length || ts.indexOf(f.type) >= 0);
+  }
+
+  var descCache = {};
+  function desc(f) {
+    var k = f.id + ':' + lang;
+    if (!descCache[k]) descCache[k] = WF.scan.describe(f, lang);
+    return descCache[k];
+  }
+
+  function render(fresh) {
+    descCache = {};
+    renderSummary();
+    renderLedger();
+    renderSheet(fresh);
+    setView(S.view);
+  }
+
+  function plural(n, one, many) { return n === 1 ? t(one) : t(many); }
+
+  function renderSummary() {
+    var r = S.result;
+    var counts = r ? r.stats.counts : { mismatch: 0, check: 0, ok: 0 };
+    document.querySelectorAll('.wf-counter').forEach(function (b) {
+      var v = b.dataset.v;
+      var n = counts[v];
+      b.querySelector('.wf-num').textContent = String(n);
+      b.querySelector('.wf-cl').textContent = v === 'mismatch' ? plural(n, 'cMismatch1', 'cMismatch')
+        : v === 'check' ? plural(n, 'cCheck1', 'cCheck') : plural(n, 'cOk1', 'cOk');
+      b.setAttribute('aria-pressed', String(!!S.verdicts[v]));
+    });
+    var chips = $('chips');
+    chips.setAttribute('aria-label', t('chipsAria'));
+    chips.replaceChildren();
+    TYPES.forEach(function (type) {
+      var bt = r ? r.stats.byType[type] : null;
+      var n = bt ? bt.mismatch + bt.check + bt.ok : 0;
+      var b = el('button', 'wf-chip');
+      b.type = 'button';
+      b.dataset.type = type;
+      b.appendChild(document.createTextNode(t('t' + TYPE_KEY[type])));
+      b.appendChild(el('span', 'wf-cc', String(n)));
+      b.disabled = n === 0;
+      b.setAttribute('aria-pressed', String(!!S.types[type]));
+      chips.appendChild(b);
+    });
+    var live = $('live');
+    if (S.tooLong) live.textContent = t('tooLong');
+    else if (!r) live.textContent = '';
+    else live.textContent = t('live', { a: counts.mismatch, al: plural(counts.mismatch, 'cMismatch1', 'cMismatch'),
+      b: counts.check, c: counts.ok, cl: plural(counts.ok, 'cOk1', 'cOk') });
+    $('sample-tag').hidden = !sampleLang();
+    $('copy-list').disabled = !r || counts.mismatch + counts.check === 0;
+    $('copy-fallback').hidden = true;
+  }
+
+  function place(f) {
+    var s = t('s' + TYPE_KEY[f.type]) + ' · ' + t('line', { n: f.line });
+    var u = S.result.units[f.unit];
+    if (u && u.kind === 'row') s += ' · ' + t('tableRow');
+    return s;
+  }
+
+  function tie(f) {
+    var wrap = el('div', 'wf-tie');
+    var chip = function (text, role) {
+      var b = el('bdi', 'wf-tchip wf-r-' + role, text);
+      b.setAttribute('dir', 'auto');
+      wrap.appendChild(b);
+    };
+    var glyph = function () {
+      var g = el('span', 'wf-tglyph', GLYPH[f.verdict]);
+      g.setAttribute('aria-hidden', 'true');
+      wrap.appendChild(g);
+    };
+    if (f.type === 'total' && f.data && f.data.sum) {
+      chip(t('rowsAddUp', { x: f.data.sum }), 'figure');
+      glyph();
+      chip(t('totalSays', { y: f.data.total || S.text.slice(f.spans[0].start, f.spans[0].end) }), 'total');
+      return wrap;
+    }
+    f.spans.forEach(function (sp, i) {
+      if (i > 0) glyph();
+      chip(S.text.slice(sp.start, sp.end), sp.role || 'figure');
+    });
+    return wrap;
+  }
+
+  function verdictLabel(v) { return GLYPH[v] + ' ' + t(VKEY[v]); }
+
+  function card(f) {
+    var d = desc(f);
+    var art = el('article', 'wf-card wf-v-' + f.verdict);
+    art.id = 'wf-card-' + f.id;
+    art.tabIndex = -1;
+    var head = el('div', 'wf-card-head');
+    head.appendChild(el('span', 'wf-verdict wf-verdict-' + f.verdict, verdictLabel(f.verdict)));
+    head.appendChild(el('span', 'wf-place', place(f)));
+    art.appendChild(head);
+    art.appendChild(tie(f));
+    art.appendChild(el('h3', 'wf-card-title', d.title));
+    if (d.detail) {
+      var p = el('p', 'wf-card-detail', d.detail);
+      p.setAttribute('dir', 'auto');
+      art.appendChild(p);
+    }
+    if (d.suggestions.length) {
+      var ul = el('ul', 'wf-sugs');
+      d.suggestions.forEach(function (s) {
+        var li = el('li', 'wf-sug');
+        li.appendChild(el('span', 'wf-sug-label', s.label));
+        var tx = el('span', 'wf-sug-text', s.text);
+        tx.setAttribute('dir', 'auto');
+        li.appendChild(tx);
+        li.appendChild(copyButton(function () { return s.text; }, tx));
+        ul.appendChild(li);
+      });
+      art.appendChild(ul);
+    }
+    var foot = el('div', 'wf-card-foot');
+    var show = el('button', 'wf-btn wf-btn-small wf-btn-quiet', t('showInDraft'));
+    show.type = 'button';
+    show.addEventListener('click', function () { showInDraft(f.id); });
+    foot.appendChild(show);
+    art.appendChild(foot);
+    return art;
+  }
+
+  function okRow(f) {
+    var d = desc(f);
+    var row = el('div', 'wf-okrow wf-v-ok');
+    row.id = 'wf-card-' + f.id;
+    row.tabIndex = -1;
+    row.appendChild(el('span', 'wf-verdict wf-verdict-ok', verdictLabel('ok')));
+    row.appendChild(el('span', 'wf-place', place(f)));
+    row.appendChild(tie(f));
+    row.appendChild(el('span', 'wf-okrow-title', d.title));
+    return row;
+  }
+
+  function renderLedger() {
+    var body = $('ledger-body');
+    body.replaceChildren();
+    var r = S.result;
+    if (S.tooLong) { body.appendChild(el('p', 'wf-empty', t('tooLong'))); return; }
+    if (!r) { body.appendChild(el('p', 'wf-empty', t('emptyStart'))); return; }
+    var fs = r.findings;
+    if (!fs.length) { body.appendChild(el('p', 'wf-empty', t('emptyNothing'))); return; }
+    var slips = fs.filter(function (f) { return f.verdict === 'mismatch'; });
+    var looks = fs.filter(function (f) { return f.verdict === 'check'; });
+    var oks = fs.filter(function (f) { return f.verdict === 'ok'; });
+    var shown = slips.concat(looks).filter(visible);
+    var okShown = oks.filter(visible);
+    if (!slips.length && !looks.length) {
+      body.appendChild(el('p', 'wf-empty', oks.length === 1 ? t('emptyClean1') : t('emptyClean', { n: oks.length })));
+    } else if (!shown.length && !okShown.length) {
+      body.appendChild(el('p', 'wf-empty', t('emptyFiltered')));
+    }
+    if (shown.length) {
+      var list = el('div', 'wf-cards');
+      shown.forEach(function (f) { list.appendChild(card(f)); });
+      body.appendChild(list);
+    }
+    if (okShown.length) {
+      var det = el('details', 'wf-okbox');
+      det.id = 'ok-box';
+      if (S.verdicts.ok) det.open = true;
+      det.appendChild(el('summary', null, okShown.length === 1 ? t('okSummary1') : t('okSummary', { n: okShown.length })));
+      okShown.forEach(function (f) { det.appendChild(okRow(f)); });
+      body.appendChild(det);
+    }
+  }
+
+  // The unit that holds a text offset (units are in text order).
+  function unitAt(units, pos) {
+    var lo = 0, hi = units.length - 1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (units[mid].end < pos) lo = mid + 1;
+      else if (units[mid].start > pos) hi = mid - 1;
+      else return mid;
+    }
+    return -1;
+  }
+
+  // Draws text[a, b) with the marks that fall inside it; where two marks overlap the more severe one wins.
+  function fillRange(node, text, a, b, spans) {
+    var list = spans.filter(function (s) { return s.end > a && s.start < b; })
+      .sort(function (x, y) { return x.start - y.start || SEV[y.f.verdict] - SEV[x.f.verdict]; });
+    var out = [];
+    list.forEach(function (s) {
+      var last = out[out.length - 1];
+      if (last && s.start < last.end) {
+        if (SEV[s.f.verdict] > SEV[last.f.verdict]) out[out.length - 1] = s;
+        return;
+      }
+      out.push(s);
+    });
+    var pos = a;
+    out.forEach(function (s) {
+      var st = Math.max(a, s.start), en = Math.min(b, s.end);
+      if (st > pos) node.appendChild(document.createTextNode(text.slice(pos, st)));
+      if (st < pos) st = pos;
+      if (en <= st) return;
+      var m = el('mark', 'wf-m wf-r-' + (s.role || 'figure') + ' wf-v-' + s.f.verdict, text.slice(st, en));
+      m.tabIndex = 0;
+      m.setAttribute('role', 'button');
+      m.setAttribute('aria-label', t(VKEY[s.f.verdict]) + ': ' + desc(s.f).title);
+      m.dataset.fid = s.f.id;
+      node.appendChild(m);
+      pos = en;
+    });
+    if (pos < b) node.appendChild(document.createTextNode(text.slice(pos, b)));
+  }
+
+  function gutter(tag, unit, sev) {
+    var g = el(tag, 'wf-gut');
+    g.appendChild(el('span', 'wf-ln', String(unit.line)));
+    var gl = el('span', 'wf-gl');
+    gl.setAttribute('aria-hidden', 'true');
+    if (sev === 'mismatch' || sev === 'check') {
+      gl.textContent = GLYPH[sev];
+      gl.classList.add('wf-gl-' + sev);
+    }
+    g.appendChild(gl);
+    return g;
+  }
+
+  function renderSheet(fresh) {
+    marked.replaceChildren();
+    marked.classList.remove('wf-ink');
+    var r = S.result;
+    if (!r) return;
+    var text = S.text;
+    var units = r.units;
+    var spansBy = {};
+    var sevBy = {};
+    r.findings.forEach(function (f) {
+      f.spans.forEach(function (sp) {
+        var ui = unitAt(units, sp.start);
+        if (ui < 0) ui = f.unit;
+        (spansBy[ui] = spansBy[ui] || []).push({ start: sp.start, end: sp.end, role: sp.role, f: f });
+        if (sevBy[ui] === undefined || SEV[f.verdict] > SEV[sevBy[ui]]) sevBy[ui] = f.verdict;
+      });
+    });
+    var pick = null;
+    if (r.stats.lines > LONG_LINES) {
+      pick = {};
+      Object.keys(sevBy).forEach(function (k) {
+        if (sevBy[k] === 'ok') return;
+        var i = Number(k);
+        pick[i - 1] = pick[i] = pick[i + 1] = true;
+      });
+      var shownLines = Object.keys(pick).filter(function (k) { return units[k]; }).length;
+      marked.appendChild(el('p', 'wf-longnote', t('longNote', { n: shownLines, m: units.length })));
+    }
+    var glyphs = 0;
+    var prev = -2;
+    var table = null, tableId = null;
+    for (var i = 0; i < units.length; i++) {
+      if (pick && !pick[i]) continue;
+      var u = units[i];
+      if (pick && prev >= 0 && i !== prev + 1) { marked.appendChild(el('hr', 'wf-sep')); table = null; }
+      var gapped = !pick && prev >= 0 && units[prev].line < u.line - 1;
+      prev = i;
+      var sev = sevBy[i];
+      var spans = spansBy[i] || [];
+      if (u.kind === 'row') {
+        if (!table || tableId !== u.table) {
+          var wrap = el('div', 'wf-tblwrap');
+          var tb = el('table', 'wf-tbl');
+          table = el('tbody');
+          tb.appendChild(table);
+          wrap.appendChild(tb);
+          wrap.setAttribute('dir', 'auto');
+          marked.appendChild(wrap);
+          tableId = u.table;
+        }
+        var tr = el('tr', 'wf-tr');
+        if (sev === 'mismatch') tr.classList.add('wf-wash');
+        tr.appendChild(gutter('td', u, sev));
+        (u.cells || [{ start: u.start, end: u.end }]).forEach(function (c) {
+          var td = el('td');
+          td.setAttribute('dir', 'auto');
+          fillRange(td, text, c.start, c.end, spans);
+          tr.appendChild(td);
+        });
+        table.appendChild(tr);
+      } else {
+        table = null;
+        var line = el('div', 'wf-line');
+        if (gapped) line.classList.add('wf-gap');
+        if (sev === 'mismatch') line.classList.add('wf-wash');
+        line.appendChild(gutter('div', u, sev));
+        var p = el('p', 'wf-txt');
+        p.setAttribute('dir', 'auto');
+        fillRange(p, text, u.start, u.end, spans);
+        line.appendChild(p);
+        marked.appendChild(line);
+      }
+      if (sev === 'mismatch' || sev === 'check') {
+        var g = marked.lastElementChild.querySelectorAll('.wf-gl');
+        var last = g[g.length - 1];
+        if (last && glyphs < 60) last.style.setProperty('--d', (glyphs * 90) + 'ms');
+        glyphs++;
+      }
+    }
+    if (fresh && !reduceMotion) {
+      void marked.offsetWidth;
+      marked.classList.add('wf-ink');
+    }
+  }
+
+  function scrollOpts() { return { behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }; }
+
+  function goToCard(fid) {
+    var c = document.getElementById('wf-card-' + fid);
+    if (!c) {
+      S.verdicts = {};
+      S.types = {};
+      renderSummary();
+      renderLedger();
+      c = document.getElementById('wf-card-' + fid);
+    }
+    if (!c) return;
+    var box = c.closest('details');
+    if (box) box.open = true;
+    c.scrollIntoView(scrollOpts());
+    try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); }
+  }
+
+  function showInDraft(fid) {
+    setView('marked');
+    var m = marked.querySelector('[data-fid="' + fid + '"]');
+    if (!m) return;
+    m.scrollIntoView(scrollOpts());
+    try { m.focus({ preventScroll: true }); } catch (e) { m.focus(); }
+    m.classList.remove('wf-pulse');
+    void m.offsetWidth;
+    m.classList.add('wf-pulse');
+    setTimeout(function () { m.classList.remove('wf-pulse'); }, 1400);
+  }
+
+  marked.addEventListener('click', function (e) {
+    var m = e.target.closest('.wf-m');
+    if (m) goToCard(m.dataset.fid);
+  });
+  marked.addEventListener('keydown', function (e) {
+    var m = e.target.closest('.wf-m');
+    if (m && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); goToCard(m.dataset.fid); }
+  });
+
+  function listText() {
+    var r = S.result;
+    if (!r) return '';
+    var out = [];
+    ['mismatch', 'check'].forEach(function (v) {
+      r.findings.forEach(function (f) {
+        if (f.verdict !== v) return;
+        var d = desc(f);
+        out.push(t('listLine', { n: f.line }) + ' · ' + t(VKEY[v]) + ' · ' + t('s' + TYPE_KEY[f.type]) + ': ' + d.title);
+        if (d.detail) out.push(d.detail);
+        d.suggestions.forEach(function (s) { out.push('  ' + s.label + ': ' + s.text); });
+        out.push('');
+      });
+    });
+    return out.join('\n').trim() + '\n';
+  }
+
+  $('copy-list').addEventListener('click', function () {
+    var b = $('copy-list');
+    var text = listText();
+    copyText(b, text, function () {
+      var fb = $('copy-fallback');
+      fb.textContent = text;
+      fb.hidden = false;
+      return fb;
+    });
+  });
+
+  document.querySelectorAll('.wf-counter').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.dataset.v;
+      S.verdicts[v] = !S.verdicts[v];
+      renderSummary();
+      renderLedger();
+    });
+  });
+  $('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.wf-chip');
+    if (!b || b.disabled) return;
+    S.types[b.dataset.type] = !S.types[b.dataset.type];
+    renderSummary();
+    renderLedger();
+    var again = $('chips').querySelector('[data-type="' + b.dataset.type + '"]');
+    if (again) again.focus();
+  });
+
+  draft.addEventListener('input', function () {
+    clearTimeout(S.timer);
+    S.timer = setTimeout(runCheck, 350);
+  });
+
+  function loadText(text, view) {
+    draft.value = text;
+    draft.dispatchEvent(new Event('input', { bubbles: true }));
+    S.verdicts = {};
+    S.types = {};
+    S.view = view || 'marked';
+    runCheck();
+  }
+
+  $('view-marked').addEventListener('click', function () { setView('marked'); });
+  $('view-text').addEventListener('click', function () { setView('text'); });
+  $('load-sample').addEventListener('click', function () { setStatus(null); loadText(WF.scan.SAMPLES[lang]); });
+  $('clear').addEventListener('click', function () {
+    setStatus(null);
+    loadText('', 'text');
+    draft.focus();
+  });
+
+  document.querySelectorAll('#options input').forEach(function (c) {
+    c.addEventListener('change', function () {
+      prefs.dayFirst = !$('order-month').checked;
+      prefs.checks = checkOptions().checks;
+      savePrefs();
+      runCheck();
+    });
+  });
+
+  // Opening files ----------------------------------------------------------------
+  function inflateRaw(u8) {
+    return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+  }
+
+  function openFile(file) {
+    var name = file.name || '';
+    var m = /\.([^.]+)$/.exec(name);
+    var ext = m ? m[1].toLowerCase() : '';
+    var fail = function (key) { setStatus(key, null, true); };
+    if (ext === 'doc') return fail('doc');
+    if (ext === 'pdf') return fail('pdf');
+    if (ext === 'docx') {
+      if (typeof DecompressionStream === 'undefined') return fail('noDecomp');
+      return file.arrayBuffer().then(function (buf) {
+        return WF.docx.toText(new Uint8Array(buf), inflateRaw);
+      }).then(function (res) {
+        if (!res.ok) return fail(T.en['e_' + res.error] ? 'e_' + res.error : 'readFail');
+        if (res.text.length > MAX_CHARS) return fail('tooLong');
+        setStatus('readDocx', { name: name, p: res.paragraphs, t: res.tables }, false, res.notes || []);
+        loadText(res.text);
+      }).catch(function () { fail('readFail'); });
+    }
+    if (ext === 'txt' || ext === 'md' || ext === 'text') {
+      return file.text().then(function (txt) {
+        if (txt.length > MAX_CHARS) return fail('tooLong');
+        setStatus('readTxt', { name: name });
+        loadText(txt.replace(/^\uFEFF/, ''));
+      }).catch(function () { fail('readFail'); });
+    }
+    return fail('otherType');
+  }
+
+  $('file').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (f) Promise.resolve(openFile(f)).then(function () { e.target.value = ''; });
+  });
+
+  var drop = $('drop');
+  var dragDepth = 0;
+  function hasFiles(e) {
+    var dt = e.dataTransfer;
+    return !!dt && Array.prototype.indexOf.call(dt.types || [], 'Files') >= 0;
+  }
+  window.addEventListener('dragenter', function (e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragDepth++;
+    drop.hidden = false;
+  });
+  window.addEventListener('dragover', function (e) { if (hasFiles(e)) e.preventDefault(); });
+  window.addEventListener('dragleave', function (e) {
+    if (!hasFiles(e)) return;
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) drop.hidden = true;
+  });
+  window.addEventListener('drop', function (e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragDepth = 0;
+    drop.hidden = true;
+    var f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) {
+      showTab('check', false, true);
+      openFile(f);
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // Write panel: amount
+  // ---------------------------------------------------------------------------
+  var unitList = WF.words.units();
+  var unitSel = $('unit');
+  function buildUnits() {
+    var keep = unitSel.value || (prefs.write && prefs.write.unit) || 'BHD';
+    unitSel.replaceChildren();
+    var k = lang === 'ar' ? 1 : 0;
+    var gCur = el('optgroup'); gCur.label = t('gCurrency');
+    var gCnt = el('optgroup'); gCnt.label = t('gCounted');
+    var gOth = el('optgroup'); gOth.label = t('gOther');
+    unitList.forEach(function (u) {
+      var o = el('option');
+      o.value = u.id;
+      if (u.kind === 'currency') { o.textContent = u.id + ' · ' + (lang === 'ar' ? u.ar : u.en); gCur.appendChild(o); }
+      else if (u.kind === 'noun') { o.textContent = NOUN_LABELS[u.id] ? NOUN_LABELS[u.id][k] : (lang === 'ar' ? u.ar : u.en); gCnt.appendChild(o); }
+      else { o.textContent = u.kind === 'percent' ? t('uPercent') : t('uPlain'); gOth.appendChild(o); }
+    });
+    var c = el('option', null, t('uCustom'));
+    c.value = 'custom';
+    gOth.appendChild(c);
+    unitSel.appendChild(gCur);
+    unitSel.appendChild(gCnt);
+    unitSel.appendChild(gOth);
+    unitSel.value = keep;
+    if (unitSel.value !== keep) unitSel.value = 'BHD';
+  }
+
+  var W_IDS = ['o-case', 'o-only', 'o-nat', 'o-hundred', 'o-tanwin', 'o-digits', 'o-gender', 'o-and', 'o-only-en', 'o-first', 'o-encase'];
+  function val(id) { var e = $(id); return e.type === 'checkbox' ? e.checked : e.value; }
+
+  function customNoun() {
+    var s = $('n-ar-s').value.trim(), dl = $('n-ar-d').value.trim(), p = $('n-ar-p').value.trim(), g = $('n-ar-g').value;
+    var es = $('n-en-s').value.trim(), ep = $('n-en-p').value.trim();
+    // The oblique dual and the accusative singular follow from the forms given, so the user types only three.
+    var d2 = /ان$/.test(dl) ? dl.slice(0, -2) + 'ين' : dl;
+    var a = g === 'f' || /ة$/.test(s) ? s : (s ? s + 'اً' : '');
+    $('derived').textContent = s || dl ? t('derived', { d: dl || '…', d2: d2 || '…', a: a || '…' }) : '';
+    var u = {};
+    if (s || dl || p) u.ar = { g: g, s: s, d: [dl, d2], p: p, a: a };
+    if (es || ep) u.en = [es || ep, ep || es];
+    return u;
+  }
+
+  function resultRow(label, text, dir, langTag) {
+    var row = el('div', 'wf-res');
+    row.appendChild(el('span', 'wf-res-label', label));
+    var tx = el('span', 'wf-res-text', text);
+    tx.setAttribute('dir', dir);
+    tx.setAttribute('lang', langTag);
+    row.appendChild(tx);
+    row.appendChild(copyButton(function () { return text; }, tx));
+    return row;
+  }
+
+  function renderAmount() {
+    var id = unitSel.value;
+    var u = unitList.filter(function (x) { return x.id === id; })[0];
+    var kind = id === 'custom' ? 'noun' : (u ? u.kind : 'currency');
+    $('custom').hidden = id !== 'custom';
+    $('row-gender').hidden = id !== 'plain';
+    $('row-nat').hidden = kind !== 'currency';
+    $('row-first').hidden = kind !== 'currency';
+    var unit = id === 'custom' ? customNoun() : id;
+    var o = {
+      kase: val('o-case'), only: val('o-only'), nationality: val('o-nat'), hundred: val('o-hundred'),
+      tanwin: val('o-tanwin'), digits: val('o-digits'), gender: val('o-gender'), enAnd: val('o-and'),
+      enCase: val('o-encase'), enCurrencyFirst: val('o-first')
+    };
+    var raw = $('amount').value.trim();
+    var r = raw ? WF.words.amount(raw, unit, o) : { ok: false, error: 'NOT_A_NUMBER' };
+    var err = $('amount-error');
+    var box = $('amount-results');
+    box.replaceChildren();
+    if (!r.ok) {
+      var msg;
+      if (r.error === 'TOO_MANY_DECIMALS') {
+        if (kind === 'currency') msg = t('eDecCur', { code: id, n: u.decimals });
+        else if (kind === 'noun') {
+          var what = id === 'custom' ? (lang === 'ar' ? $('n-ar-p').value.trim() : $('n-en-p').value.trim())
+            : (NOUN_LABELS[id] ? NOUN_LABELS[id][lang === 'ar' ? 1 : 0].replace(/ \(.*\)$/, '') : id);
+          msg = t('eDecNoun', { what: what || '…' });
+        } else msg = t('eDecPlain', { n: u ? u.decimals : 6 });
+      } else if (r.error === 'TOO_LARGE') msg = t('eLarge');
+      else if (r.error === 'NEGATIVE') msg = t('eNeg');
+      else if (r.error === 'UNKNOWN_UNIT') msg = t('eNoun');
+      else msg = t('eNum');
+      err.textContent = msg;
+      err.hidden = false;
+      return;
+    }
+    err.hidden = true;
+    if (r.ar) box.appendChild(resultRow(t('rAr'), r.ar, 'rtl', 'ar'));
+    if (r.lineAr) box.appendChild(resultRow(t('rArLine'), r.lineAr, 'rtl', 'ar'));
+    if (r.en) box.appendChild(resultRow(t('rEn'), r.en, 'ltr', 'en'));
+    if (r.lineEn) box.appendChild(resultRow(t('rEnLine'), r.lineEn, 'ltr', 'en'));
+  }
+
+  function saveWrite() {
+    var w = { unit: unitSel.value };
+    W_IDS.forEach(function (id) { w[id] = val(id); });
+    prefs.write = w;
+    savePrefs();
+  }
+
+  $('amount-card').addEventListener('input', function (e) {
+    if (e.target.id === 'o-only') $('o-only-en').checked = e.target.checked;
+    if (e.target.id === 'o-only-en') $('o-only').checked = e.target.checked;
+    renderAmount();
+    if (e.target.id !== 'amount' && !/^n-/.test(e.target.id)) saveWrite();
+  });
+  $('amount-card').addEventListener('change', function (e) {
+    if (e.target.id === 'o-only') $('o-only-en').checked = e.target.checked;
+    if (e.target.id === 'o-only-en') $('o-only').checked = e.target.checked;
+    renderAmount();
+    if (e.target.id !== 'amount' && !/^n-/.test(e.target.id)) saveWrite();
+  });
+
+  // ---------------------------------------------------------------------------
+  // Write panel: date
+  // ---------------------------------------------------------------------------
+  var hijriOK = WF.dates.hijriSupported();
+  var pad = function (n, w) { var s = String(n); while (s.length < w) s = '0' + s; return s; };
+  var iso = function (g) { return pad(g.y, 4) + '-' + pad(g.m, 2) + '-' + pad(g.d, 2); };
+
+  function buildHijriSelects() {
+    var hd = $('hday'), hm = $('hmonth');
+    var keepD = hd.value, keepM = hm.value;
+    if (!hd.options.length) {
+      for (var i = 1; i <= 30; i++) { var o = el('option', null, String(i)); o.value = String(i); hd.appendChild(o); }
+    }
+    hm.replaceChildren();
+    var names = WF.data.CAL.hijri[lang === 'ar' ? 'ar' : 'en'];
+    names.forEach(function (n, i) { var o = el('option', null, n); o.value = String(i + 1); hm.appendChild(o); });
+    if (keepD) hd.value = keepD;
+    if (keepM) hm.value = keepM;
+  }
+
+  function dateError(msg) {
+    var e = $('date-error');
+    e.textContent = msg || '';
+    e.hidden = !msg;
+    if (msg) $('date-results').replaceChildren();
+  }
+
+  function renderDate(g) {
+    var d = g ? WF.dates.describe(g) : null;
+    if (!d) { dateError(t('eDate')); return; }
+    dateError('');
+    var box = $('date-results');
+    box.replaceChildren();
+    box.appendChild(resultRow(t('dWdAr'), d.ar.weekday, 'rtl', 'ar'));
+    box.appendChild(resultRow(t('dWdEn'), d.en.weekday, 'ltr', 'en'));
+    box.appendChild(resultRow(t('dArG'), d.ar.gregorianWords, 'rtl', 'ar'));
+    if (d.ar.hijriWords) box.appendChild(resultRow(t('dArH'), d.ar.hijriWords, 'rtl', 'ar'));
+    box.appendChild(resultRow(t('dArL'), d.ar.line, 'rtl', 'ar'));
+    box.appendChild(resultRow(t('dEnG'), d.en.gregorianWords, 'ltr', 'en'));
+    if (d.en.hijriWords) box.appendChild(resultRow(t('dEnH'), d.en.hijriWords, 'ltr', 'en'));
+    box.appendChild(resultRow(t('dEnL'), d.en.line, 'ltr', 'en'));
+  }
+
+  function readG() {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($('gdate').value);
+    return m ? { y: +m[1], m: +m[2], d: +m[3] } : null;
+  }
+
+  function fromGregorian() {
+    var g = readG();
+    if (!g) { dateError(t('eDate')); return; }
+    if (hijriOK) {
+      var h = WF.dates.toHijri(g);
+      if (h) { $('hday').value = String(h.d); $('hmonth').value = String(h.m); $('hyear').value = String(h.y); }
+      else { dateError(t('eRange')); return; }
+    }
+    renderDate(g);
+  }
+
+  function fromHijriFields() {
+    var y = parseInt($('hyear').value, 10), m = +$('hmonth').value, d = +$('hday').value;
+    if (!y) { dateError(t('eDate')); return; }
+    var len = WF.dates.hijriMonthLength(y, m);
+    if (len === null) { dateError(t('eRange')); return; }
+    if (d > len) { dateError(t('eHijri30', { n: len })); return; }
+    var g = WF.dates.fromHijri({ y: y, m: m, d: d });
+    if (!g) { dateError(t('eRange')); return; }
+    $('gdate').value = iso(g);
+    renderDate(g);
+  }
+
+  $('gdate').addEventListener('input', fromGregorian);
+  $('gdate').addEventListener('change', fromGregorian);
+  ['hday', 'hmonth', 'hyear'].forEach(function (id) {
+    $(id).addEventListener('change', fromHijriFields);
+    if (id === 'hyear') $(id).addEventListener('input', fromHijriFields);
+  });
+
+  // ---------------------------------------------------------------------------
+  // Tabs, language, start-up
+  // ---------------------------------------------------------------------------
+  var TABS = ['check', 'write'];
+  function showTab(name, focus, setHash) {
+    if (TABS.indexOf(name) < 0) name = 'check';
+    TABS.forEach(function (n) {
+      var tab = $('tab-' + n);
+      var on = n === name;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      $(n).hidden = !on;
+    });
+    if (focus) $('tab-' + name).focus();
+    if (setHash && location.hash !== '#' + name) {
+      try { history.pushState(null, '', '#' + name); } catch (e) {
+        try { location.hash = name; } catch (e2) { /* the tab still shows */ }
+      }
+    }
+    prefs.tab = name;
+    savePrefs();
+  }
+  TABS.forEach(function (n) {
+    $('tab-' + n).addEventListener('click', function () { showTab(n, false, true); });
+  });
+  $('wf-tablist').addEventListener('keydown', function (e) {
+    var i = TABS.indexOf(e.target.id.replace('tab-', ''));
+    if (i < 0) return;
+    var next = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') next = TABS[(i + 1) % 2];
+    else if (e.key === 'Home') next = TABS[0];
+    else if (e.key === 'End') next = TABS[1];
+    if (next) { e.preventDefault(); showTab(next, true, true); }
+  });
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.slice(1);
+    if (TABS.indexOf(h) >= 0) showTab(h, false, false);
+  });
+
+  function renderName() {
+    var h1 = $('wf-h1');
+    h1.replaceChildren();
+    if (lang === 'ar') {
+      h1.appendChild(document.createTextNode('رَقْماً وكِتابةً'));
+      var s = el('span', 'wf-alt wf-alt-en', 'Words and figures');
+      s.setAttribute('lang', 'en');
+      s.setAttribute('dir', 'ltr');
+      h1.appendChild(s);
+    } else {
+      h1.appendChild(document.createTextNode('Words '));
+      h1.appendChild(el('em', null, 'and'));
+      h1.appendChild(document.createTextNode(' figures'));
+      var a = el('span', 'wf-alt wf-alt-ar', 'رَقْماً وكِتابةً');
+      a.setAttribute('lang', 'ar');
+      a.setAttribute('dir', 'rtl');
+      h1.appendChild(a);
+    }
+  }
+
+  function applyLang(next) {
+    var wasSample = sampleLang();
+    lang = next === 'ar' ? 'ar' : 'en';
+    var root = document.documentElement;
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t('docTitle');
+    document.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = t(n.dataset.t); });
+    document.querySelectorAll('[data-tph]').forEach(function (n) { n.placeholder = t(n.dataset.tph); });
+    document.querySelectorAll('[data-ta]').forEach(function (n) { n.setAttribute('aria-label', t(n.dataset.ta)); });
+    var lb = $('lang');
+    lb.textContent = t('langBtn');
+    lb.setAttribute('aria-label', t('langAria'));
+    lb.setAttribute('lang', lang === 'ar' ? 'en' : 'ar');
+    renderName();
+    buildUnits();
+    buildHijriSelects();
+    renderAmount();
+    var g = readG();
+    if (g) renderDate(g);
+    renderStatus();
+    prefs.lang = lang;
+    savePrefs();
+    if (wasSample && wasSample !== lang) loadText(WF.scan.SAMPLES[lang], S.view);
+    else render(false);
+  }
+  $('lang').addEventListener('click', function () { applyLang(lang === 'ar' ? 'en' : 'ar'); });
+
+  function restore() {
+    if (typeof prefs.dayFirst === 'boolean') { $('order-day').checked = prefs.dayFirst; $('order-month').checked = !prefs.dayFirst; }
+    if (prefs.checks && typeof prefs.checks === 'object') {
+      document.querySelectorAll('[data-check]').forEach(function (c) {
+        if (typeof prefs.checks[c.dataset.check] === 'boolean') c.checked = prefs.checks[c.dataset.check];
+      });
+    }
+    var w = prefs.write;
+    if (w && typeof w === 'object') {
+      W_IDS.forEach(function (id) {
+        if (!(id in w)) return;
+        var e = $(id);
+        if (e.type === 'checkbox') e.checked = !!w[id];
+        else {
+          e.value = String(w[id]);
+          if (e.value !== String(w[id]) && e.options && e.options.length) e.selectedIndex = 0;
+        }
+      });
+    }
+  }
+
+  if (!hijriOK) {
+    $('hijri-fields').hidden = true;
+    $('hijri-note').hidden = true;
+    $('no-hijri').hidden = false;
+  }
+  restore();
+  // An edition that is published in one language (data-force-lang) always opens in it;
+  // otherwise the remembered choice, then the edition's default, then English.
+  var forcedLang = document.documentElement.dataset.forceLang;
+  var startLang = forcedLang === 'ar' || forcedLang === 'en' ? forcedLang
+    : prefs.lang === 'ar' || prefs.lang === 'en' ? prefs.lang
+    : (document.documentElement.dataset.defaultLang === 'ar' ? 'ar' : 'en');
+  lang = startLang;
+  buildUnits();
+  buildHijriSelects();
+  $('gdate').value = iso(WF.dates.today());
+  if (!draft.value) draft.value = WF.scan.SAMPLES[startLang];
+  applyLang(startLang);
+  fromGregorian();
+  runCheck();
+  var startHash = location.hash.slice(1);
+  showTab(TABS.indexOf(startHash) >= 0 ? startHash : (prefs.tab === 'write' ? 'write' : 'check'), false, false);
+})();
+</script>
+</body>
+</html>
