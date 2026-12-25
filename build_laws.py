@@ -332,7 +332,7 @@ def render_breadcrumbs(lang: str, title: str, relpath: str) -> str:
     if lang == "ar":
         return f"""
         <nav class="mb-8 text-sm" dir="rtl">
-          <a href="{relpath}../" class="text-navy/50 hover:text-gold">الرئيسية</a>
+          <a href="{relpath}" class="text-navy/50 hover:text-gold">الرئيسية</a>
           <span class="text-navy/30 mx-2">/</span>
           <a href="{relpath}../../ar/blog/" class="text-navy/50 hover:text-gold">المعرفة</a>
           <span class="text-navy/30 mx-2">/</span>
